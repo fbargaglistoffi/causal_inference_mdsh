@@ -57,6 +57,91 @@
       "omitted_unrelated_columns": [
         "flu_vaccination_pct"
       ]
+    },
+    "pm25_gl03_county_year.csv.gz": {
+      "rows": 80808,
+      "columns": 5,
+      "year_range": [
+        1999,
+        2024
+      ],
+      "source_git_blob": "3cf16e259e04add0cf8fe8ec44216de2a987c6ce",
+      "source_sha256": "e5df66e40a73d0272de94c1bfae7abcef6da1eb13a157bd92a700824b8627e2b",
+      "sha256": "e5df66e40a73d0272de94c1bfae7abcef6da1eb13a157bd92a700824b8627e2b",
+      "bytes": 916207,
+      "omitted_unrelated_columns": []
+    },
+    "pm25_na01_centroid_county_year.csv.gz": {
+      "rows": 21756,
+      "columns": 5,
+      "year_range": [
+        2017,
+        2023
+      ],
+      "source_git_blob": "b69dc5a82ab391c1e0622c339722b1abc17c36e9",
+      "source_sha256": "b62553cf66d31ee9beed880a02a1a0091223423f29b17e6d3598717c67b77796",
+      "sha256": "b62553cf66d31ee9beed880a02a1a0091223423f29b17e6d3598717c67b77796",
+      "bytes": 146283,
+      "omitted_unrelated_columns": []
+    },
+    "county_weather_pm25.csv.gz": {
+      "rows": 80808,
+      "columns": 10,
+      "year_range": null,
+      "source_git_blob": "6c08657ea24f800e50a06b00113a6941cc1ae5af",
+      "source_sha256": "8d1f57eb39702ffc8d697338c744ab9c389b6ba5517135ade28aeb6c23fa4a1b",
+      "sha256": "8d1f57eb39702ffc8d697338c744ab9c389b6ba5517135ade28aeb6c23fa4a1b",
+      "bytes": 2119333,
+      "omitted_unrelated_columns": []
+    },
+    "county_ses_2000_2024.csv.gz": {
+      "rows": 77700,
+      "columns": 18,
+      "year_range": [
+        2000,
+        2024
+      ],
+      "source_git_blob": "e62f42bce226485217274236a37697e7b1e46be1",
+      "source_sha256": "1196c7b5fdc207629e913e064ee548413270be30c037a23f051325f8886a4787",
+      "sha256": "1196c7b5fdc207629e913e064ee548413270be30c037a23f051325f8886a4787",
+      "bytes": 2238110,
+      "omitted_unrelated_columns": []
+    },
+    "county_chr_baseline.csv.gz": {
+      "rows": 40404,
+      "columns": 24,
+      "year_range": [
+        2012,
+        2024
+      ],
+      "source_git_blob": "e3b2e6286d466ed84911fb4856fcc1e30e348cf3",
+      "source_sha256": "21d92f3f19fbc8cf4666ce0ce44b74a4aaea1a3fcd4d85ef17e79f76c1159d10",
+      "sha256": "21d92f3f19fbc8cf4666ce0ce44b74a4aaea1a3fcd4d85ef17e79f76c1159d10",
+      "bytes": 2975896,
+      "omitted_unrelated_columns": []
+    },
+    "county_chr_periods.csv.gz": {
+      "rows": 497280,
+      "columns": 9,
+      "year_range": null,
+      "source_git_blob": "8c9a9ebf26f381d4f2f81956a40e9d89a1372776",
+      "source_sha256": "97c347be785cd7b443c193bbc6123194571e3c7dd0d0e16bc579f06fed829f47",
+      "sha256": "97c347be785cd7b443c193bbc6123194571e3c7dd0d0e16bc579f06fed829f47",
+      "bytes": 5262204,
+      "omitted_unrelated_columns": []
+    },
+    "ca_asthma_extended.csv": {
+      "rows": 522,
+      "columns": 68,
+      "year_range": [
+        2015,
+        2023
+      ],
+      "source_git_blob": "f8ca467cbb106ba626e884d1320894137cda26ea",
+      "source_sha256": "b2f7e4d121f7e4177b9450560df29f167fad8e8a68b653e2664aefdc9cc0ec8e",
+      "sha256": "b2f7e4d121f7e4177b9450560df29f167fad8e8a68b653e2664aefdc9cc0ec8e",
+      "bytes": 306391,
+      "omitted_unrelated_columns": []
     }
   }
 }
