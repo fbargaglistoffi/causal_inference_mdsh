@@ -7,11 +7,11 @@ Choose a real health question. Review existing evidence, develop a study design 
 
 | Track | Materials |
 | --- | --- |
-| 1. Air pollution and healthcare utilization | In preparation |
+| 1. [Air pollution and healthcare utilization](01-air-pollution/) | Validated research and no-code files |
 | 2. [Wildfire smoke and respiratory health](02-wildfire-smoke/) | Validated research and no-code files |
 | 3. [Extreme heat and health disparities](03-extreme-heat/) | Validated research and no-code files |
-| 4. Environmental exposures and maternal health | In preparation |
-| 5. Healthcare access and preventable hospitalizations | In preparation |
+| 4. [Environmental exposures and maternal health](04-maternal-health/) | Validated research and no-code files |
+| 5. [Healthcare access and preventable hospitalizations](05-healthcare-access/) | Validated research and no-code files |
 | 6. Targeting healthcare interventions — Camden hotspotting | [Public study replication data](https://doi.org/10.7910/DVN/ZJVVQZ); retrieval pending |
 | 7. Health communication and behavioral interventions — Czech vaccine information | [Public study replication data](https://doi.org/10.7910/DVN/RH0T6R); retrieval pending |
 | 8. Personalized medicine — SUPPORT | In preparation |
@@ -32,10 +32,15 @@ These are candidate baseline variables, not a prescribed adjustment set. County-
 | `age65plus_pct` | Percent of county population aged 65+ |
 | `smoking_pct` | Estimated percent adult smokers |
 | `nh_black_pct`, `hispanic_pct` | County population non-Hispanic Black and Hispanic percentages; county-level context, not individual race/ethnicity |
+| `female_pct` | Percent female in county population |
+| `uninsured_under65_pct` | Percent residents under 65 without insurance |
+| `unemployment_pct` | Percent unemployed in the labor force |
 | `baseline_tmax_c` | Annual average daily maximum temperature in °C, baseline year |
 | `baseline_specific_humidity_g_kg` | Annual average specific humidity (g/kg), baseline year |
 
 The research files retain notes on measurement timing in year columns. Do not include identifiers, constant year labels, treatment-defining exposures, other outcomes or outcome denominators as automatic adjustment variables.
+
+Baseline county characteristics from UW Population Health Institute County Health Rankings & Roadmaps are provided for educational, non-profit research use with source attribution; see [their terms](https://www.countyhealthrankings.org/terms-use).
 
 ## Reproducibility
 

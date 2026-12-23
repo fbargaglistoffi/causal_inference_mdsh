@@ -1,0 +1,71 @@
+{
+  "source_repository": "https://github.com/fbargaglistoffi/discoverHTE-applications",
+  "source_commit": "33787203e2315cc9321078261b5e819243c23181",
+  "input_sha256": {
+    "births_annual_pm25.csv.gz": "7a83e4aba87698ab5590ba89aa6474c12a3fd27573440aa11b5353fff98f929c",
+    "climate_extremes_county_year.csv.gz": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0"
+  },
+  "design": "2018 annual exposures and 2019 births in the 574 named counties in source; baseline cutoff 2016; no individual gestational exposure.",
+  "treatment": "pm25_mean_gt7",
+  "outcome": "preterm_birth_pct",
+  "candidate_covariates": [
+    "saipe_median_household_income_usd",
+    "saipe_poverty_pct_all_ages",
+    "acs5_bachelors_plus_pct_25plus",
+    "smoking_pct",
+    "nh_black_pct",
+    "hispanic_pct",
+    "female_pct",
+    "baseline_tmax_c",
+    "baseline_specific_humidity_g_kg"
+  ],
+  "research_rows": 574,
+  "no_code_rows": 574,
+  "excluded_in_no_code": 0,
+  "treatment_counts_no_code": {
+    "1": 338,
+    "0": 236
+  },
+  "missing_by_field_research": {
+    "county_fips": 0,
+    "year": 0,
+    "county_name": 0,
+    "state": 0,
+    "preterm_birth_pct": 0,
+    "preterm_birth_denom": 0,
+    "low_birth_weight_pct": 0,
+    "low_birth_weight_denom": 0,
+    "gestational_hypertension_pct": 0,
+    "gestational_hypertension_denom": 0,
+    "gestational_diabetes_pct": 0,
+    "gestational_diabetes_denom": 0,
+    "pm25_lag1_exposure_year": 0,
+    "pm25_lag1_ug_m3": 0,
+    "ses_reference_year": 0,
+    "saipe_median_household_income_usd": 0,
+    "saipe_poverty_pct_all_ages": 0,
+    "acs5_bachelors_plus_pct_25plus": 0,
+    "baseline_year": 0,
+    "female_pct": 0,
+    "hispanic_pct": 0,
+    "nh_black_pct": 0,
+    "smoking_pct": 0,
+    "baseline_weather_year": 0,
+    "baseline_tmax_c": 0,
+    "baseline_specific_humidity_g_kg": 0,
+    "maternal_reference_year": 0,
+    "prior_prepregnancy_obesity_pct": 0,
+    "prior_prepregnancy_overweight_obesity_pct": 0,
+    "prior_smoking_during_pregnancy_pct": 3,
+    "exposure_year": 0,
+    "heat_tmax_rel95_days": 0,
+    "heat_tmax_abs95f_days": 0,
+    "heat_index_abs100f_days": 0,
+    "pm25_mean_gt7": 0,
+    "heat_rel95_ge15": 0
+  },
+  "file_sha256": {
+    "research.csv.gz": "6689bdecca26a3b884a79b5195062e6657b1ab7dee13e9b4de06f169e509949f",
+    "no_code.csv": "afab0ecb28c065674871005ee2fe886c3d8d8b0be0c4a1cb8c5ebe33479df5fc"
+  }
+}

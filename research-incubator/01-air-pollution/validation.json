@@ -1,0 +1,56 @@
+{
+  "source_repository": "https://github.com/fbargaglistoffi/discoverHTE-applications",
+  "source_commit": "33787203e2315cc9321078261b5e819243c23181",
+  "input_sha256": {
+    "national_county_year.csv.gz": "810a906b98597ed0cc732304d75fdc68090f72d6535d8e4e73ffe2a22cfde414"
+  },
+  "design": "2018 GL03 PM2.5 and 2019 Medicare utilization; baseline cutoff 2016; >7 ug/m3 is illustrative, not a regulatory standard.",
+  "treatment": "pm25_mean_gt7",
+  "outcome": "ed_visits_per_1000",
+  "candidate_covariates": [
+    "saipe_median_household_income_usd",
+    "saipe_poverty_pct_all_ages",
+    "acs5_bachelors_plus_pct_25plus",
+    "age65plus_pct",
+    "smoking_pct",
+    "nh_black_pct",
+    "hispanic_pct",
+    "baseline_tmax_c",
+    "baseline_specific_humidity_g_kg"
+  ],
+  "research_rows": 3108,
+  "no_code_rows": 3102,
+  "excluded_in_no_code": 6,
+  "treatment_counts_no_code": {
+    "0": 1801,
+    "1": 1301
+  },
+  "missing_by_field_research": {
+    "county_fips": 0,
+    "year": 0,
+    "pm25_lag1_exposure_year": 0,
+    "pm25_lag1_ug_m3": 0,
+    "ses_reference_year": 0,
+    "saipe_median_household_income_usd": 0,
+    "saipe_poverty_pct_all_ages": 0,
+    "acs5_bachelors_plus_pct_25plus": 0,
+    "om_beneficiaries": 1,
+    "ed_visits_per_1000": 3,
+    "inpatient_stays_per_1000": 6,
+    "ed_check": 0,
+    "inpatient_check": 0,
+    "baseline_year": 0,
+    "age65plus_pct": 0,
+    "hispanic_pct": 0,
+    "nh_black_pct": 0,
+    "smoking_pct": 0,
+    "baseline_weather_year": 0,
+    "baseline_tmax_c": 3,
+    "baseline_specific_humidity_g_kg": 3,
+    "pm25_mean_gt7": 0
+  },
+  "file_sha256": {
+    "research.csv.gz": "0883965c0c0f74a4404ea577b8463229e1ef822f548ca61953161348a862c657",
+    "no_code.csv": "d7b692a5c5f15442bc9c6f22cbee4e5135cff5d4104f6c8b7e9de264c62f7b70"
+  }
+}

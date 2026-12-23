@@ -83,9 +83,56 @@ def climate(source, slug):
     publish(source,slug,d,tx,outcome,CANDIDATES,[NATIONAL,CLIMATE],
         'US contiguous counties: baseline ends by 2016, exposure 2018, outcome 2019. Equal unit weight; threshold is an illustrative binary comparison, not a health standard.')
 
+def pm(source):
+    timing=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year']
+    outcomes=['ed_visits_per_1000','inpatient_stays_per_1000','om_beneficiaries','ed_check','inpatient_check']
+    d=read(source,NATIONAL,timing+CANDIDATES+['pm25_lag1_ug_m3']+outcomes,2019)
+    assert d.pm25_lag1_exposure_year.eq(2018).all() and d[['ses_reference_year','baseline_year','baseline_weather_year']].eq(2016).all().all()
+    d.loc[~d.ed_check.eq(True),outcomes[0]]=np.nan
+    d.loc[~d.inpatient_check.eq(True),outcomes[1]]=np.nan
+    d['pm25_mean_gt7']=binary(d.pm25_lag1_ug_m3,lambda v:v>7)
+    publish(source,'01-air-pollution',d,'pm25_mean_gt7',outcomes[0],CANDIDATES,[NATIONAL],
+      '2018 GL03 PM2.5 and 2019 Medicare utilization; baseline cutoff 2016; >7 ug/m3 is illustrative, not a regulatory standard.')
+
+def maternal(source):
+    timing=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year','maternal_reference_year']
+    covars=SES+['smoking_pct','nh_black_pct','hispanic_pct','female_pct']+WEATHER
+    outcomes=['preterm_birth_pct','preterm_birth_denom','low_birth_weight_pct','low_birth_weight_denom',
+              'gestational_diabetes_pct','gestational_diabetes_denom','gestational_hypertension_pct','gestational_hypertension_denom']
+    extra=['prior_prepregnancy_obesity_pct','prior_prepregnancy_overweight_obesity_pct','prior_smoking_during_pregnancy_pct']
+    d=read(source,BIRTHS,timing+covars+outcomes+extra+['pm25_lag1_ug_m3','county_name','state'],2019)
+    # read() selects source county-year before merging exactly one exposure row.
+    assert len(d)==574 and d.pm25_lag1_exposure_year.eq(2018).all()
+    assert d[['ses_reference_year','baseline_year','baseline_weather_year','maternal_reference_year']].eq(2016).all().all()
+    h=read(source,CLIMATE,['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days'],2018,'exposure_year')
+    d=d.merge(h,on='county_fips',validate='one_to_one',how='left')
+    assert d.heat_tmax_rel95_days.notna().all()
+    d['pm25_mean_gt7']=binary(d.pm25_lag1_ug_m3,lambda v:v>7)
+    d['heat_rel95_ge15']=binary(d.heat_tmax_rel95_days,lambda v:v>=15)
+    publish(source,'04-maternal-health',d,'pm25_mean_gt7','preterm_birth_pct',covars,[BIRTHS,CLIMATE],
+        '2018 annual exposures and 2019 births in the 574 named counties in source; baseline cutoff 2016; no individual gestational exposure.')
+
+def access(source):
+    covars=SES+DEM+['uninsured_under65_pct','unemployment_pct']
+    timing=['ses_reference_year','baseline_year']
+    # 2016 access exposure, covariates ending 2015, 2019 utilization outcome.
+    b=read(source,NATIONAL,timing+covars,2018).drop(columns='year')
+    assert b[timing].eq(2015).all().all()
+    x=read(source,TRENDS,['primary_care_per_100k'],2016).rename(columns={'year':'exposure_year'})
+    y=read(source,NATIONAL,['preventable_stays_per_100k'],2019)
+    d=y.merge(x,on='county_fips',how='left',validate='one_to_one').merge(b,on='county_fips',how='left',validate='one_to_one')
+    assert len(d)==3108 and d.exposure_year.eq(2016).all() and d.primary_care_per_100k.notna().sum()==2899
+    d['primary_care_lt60']=binary(d.primary_care_per_100k,lambda v:v<60)
+    publish(source,'05-healthcare-access',d,'primary_care_lt60','preventable_stays_per_100k',covars,[NATIONAL,TRENDS],
+        '2016 primary care provider density, baseline cutoff 2015 (earlier than exposure), 2019 preventable stays. <60 per 100k is illustrative, not a shortage designation.')
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=pathlib.Path,required=True)
-    p.add_argument('--tracks',nargs='+',choices=['02-wildfire-smoke','03-extreme-heat'],required=True)
+    p.add_argument('--tracks',nargs='+',choices=['01-air-pollution','02-wildfire-smoke','03-extreme-heat','04-maternal-health','05-healthcare-access'],required=True)
     a=p.parse_args()
-    for slug in a.tracks: climate(a.source,slug)
+    for slug in a.tracks:
+        if slug=='01-air-pollution': pm(a.source)
+        elif slug=='04-maternal-health': maternal(a.source)
+        elif slug=='05-healthcare-access': access(a.source)
+        else: climate(a.source,slug)
 if __name__=='__main__':main()
