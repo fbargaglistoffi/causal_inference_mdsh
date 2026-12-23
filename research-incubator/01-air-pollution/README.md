@@ -26,4 +26,4 @@ Exposure: 2018 GL03 annual county mean PM₂.₅, `pm25_lag1_ug_m3` (µg/m³). B
 
 ## Sources
 
-[ACAG PM₂.₅](https://sites.wustl.edu/acag/datasets/surface-pm2-5/); [CMS Geographic Variation](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county); US Census SAIPE/ACS, UW Population Health Institute County Health Rankings & Roadmaps, and gridMET. [Upstream methods and full panels](https://github.com/fbargaglistoffi/discoverHTE-applications/tree/33787203e2315cc9321078261b5e819243c23181/docs). Public aggregated data for education and research; retain all source attributions.
+[ACAG PM₂.₅](https://sites.wustl.edu/acag/datasets/surface-pm2-5/); [CMS Geographic Variation](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county); US Census SAIPE/ACS, UW Population Health Institute County Health Rankings & Roadmaps, and gridMET. [Upstream methods and full panels](../panels/). Public aggregated data for education and research; retain all source attributions.

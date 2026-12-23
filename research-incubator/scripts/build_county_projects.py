@@ -1,4 +1,4 @@
-"""Rebuild compact, auditable teaching extracts from discoverHTE-applications."""
+"""Rebuild compact, auditable teaching extracts from local course panels."""
 import argparse, hashlib, json, pathlib
 import pandas as pd
 import numpy as np
@@ -57,8 +57,8 @@ def publish(source, slug, data, tx, outcome, covars, source_files, design):
     reread=pd.read_csv(dest/'no_code.csv',float_precision='round_trip')
     assert reread.shape==model.shape and not reread.isna().any().any()
     assert reread[tx].value_counts().to_dict()==model[tx].value_counts().to_dict()
-    result={'source_repository':'https://github.com/fbargaglistoffi/discoverHTE-applications',
-            'source_commit':SOURCE_COMMIT,'input_sha256':{f:digest(source/'data/processed'/f) for f in source_files},
+    result={'source_repository':'course-local panels/data/processed',
+            'source_provenance_revision':SOURCE_COMMIT,'input_sha256':{f:digest(source/'data/processed'/f) for f in source_files},
             'design':design,'treatment':tx,'outcome':outcome,'candidate_covariates':model_covars,'research_candidate_covariates':covars,
             'no_code_unit_conversion':{'saipe_median_household_income_kusd':'saipe_median_household_income_usd / 1000'},
             'research_rows':len(data),'no_code_rows':len(model),'excluded_in_no_code':int((~n).sum()),
@@ -137,7 +137,7 @@ def access(source):
         '2016 primary care provider density, baseline cutoff 2015 (earlier than exposure), 2019 preventable stays. <60 per 100k is illustrative, not a shortage designation.')
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--source',type=pathlib.Path,required=True)
+    p=argparse.ArgumentParser();p.add_argument('--source',type=pathlib.Path,default=ROOT/'panels')
     p.add_argument('--tracks',nargs='+',choices=['01-air-pollution','02-wildfire-smoke','03-extreme-heat','04-maternal-health','05-healthcare-access'],required=True)
     a=p.parse_args()
     for slug in a.tracks:

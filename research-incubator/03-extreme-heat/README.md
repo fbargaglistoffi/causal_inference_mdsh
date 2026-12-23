@@ -14,7 +14,7 @@
 - [No-code CSV](no_code.csv): 3,099 records complete for the example contrast, inpatient utilization and nine candidate covariates; 516 high-burden and 2,583 lower-burden counties.
 - [Validation and provenance](validation.json): source checksums, missingness and sample counts.
 
-Unit of analysis: county. Five-digit FIPS in the research data; a string `unit_id` in the no-code file. Exposure is measured during May–September 2018, outcomes in 2019, baseline covariates end by 2016. The full upstream heat series for 1999–2023 is available [here](https://github.com/fbargaglistoffi/discoverHTE-applications/blob/33787203e2315cc9321078261b5e819243c23181/docs/climate_extremes.md).
+Unit of analysis: county. Five-digit FIPS in the research data; a string `unit_id` in the no-code file. Exposure is measured during May–September 2018, outcomes in 2019, baseline covariates end by 2016. The full upstream heat series for 1999–2023 is available [here](../panels/docs/climate_extremes.md).
 
 | Variable | Definition |
 | --- | --- |
@@ -40,4 +40,4 @@ For the [Causal Inference app](https://causalapp.streamlit.app/), select `heat_r
 
 ## Attribution
 
-CDC [National Environmental Public Health Tracking Network](https://www.cdc.gov/environmental-health-tracking/php/data-research/heat-heat-related-illness.html), historical NLDAS-based heat indicator 423; [CMS Geographic Variation public use data](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county). [Upstream sources and definitions](https://github.com/fbargaglistoffi/discoverHTE-applications/tree/33787203e2315cc9321078261b5e819243c23181/docs). No individual health records are included.
+CDC [National Environmental Public Health Tracking Network](https://www.cdc.gov/environmental-health-tracking/php/data-research/heat-heat-related-illness.html), historical NLDAS-based heat indicator 423; [CMS Geographic Variation public use data](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county). [Upstream sources and definitions](../panels/). No individual health records are included.

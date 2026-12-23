@@ -1,6 +1,6 @@
 {
-  "source_repository": "https://github.com/fbargaglistoffi/discoverHTE-applications",
-  "source_commit": "33787203e2315cc9321078261b5e819243c23181",
+  "source_repository": "course-local panels/data/processed",
+  "source_provenance_revision": "33787203e2315cc9321078261b5e819243c23181",
   "input_sha256": {
     "births_annual_pm25.csv.gz": "7a83e4aba87698ab5590ba89aa6474c12a3fd27573440aa11b5353fff98f929c",
     "climate_extremes_county_year.csv.gz": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0"

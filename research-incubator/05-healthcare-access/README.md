@@ -27,4 +27,4 @@
 
 ## Attribution
 
-UW Population Health Institute [County Health Rankings & Roadmaps](https://www.countyhealthrankings.org/) (educational, nonprofit research use; [terms](https://www.countyhealthrankings.org/terms-use)), CMS underlying Medicare measures, Census SAIPE/ACS. Retain source attributions. [Upstream methods and periods](https://github.com/fbargaglistoffi/discoverHTE-applications/blob/33787203e2315cc9321078261b5e819243c23181/docs/county_health_rankings.md).
+UW Population Health Institute [County Health Rankings & Roadmaps](https://www.countyhealthrankings.org/) (educational, nonprofit research use; [terms](https://www.countyhealthrankings.org/terms-use)), CMS underlying Medicare measures, Census SAIPE/ACS. Retain source attributions. [Upstream methods and periods](../panels/docs/county_health_rankings.md).

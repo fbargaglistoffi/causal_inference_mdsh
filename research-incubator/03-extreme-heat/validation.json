@@ -1,8 +1,8 @@
 {
-  "source_repository": "https://github.com/fbargaglistoffi/discoverHTE-applications",
-  "source_commit": "33787203e2315cc9321078261b5e819243c23181",
+  "source_repository": "course-local panels/data/processed",
+  "source_provenance_revision": "33787203e2315cc9321078261b5e819243c23181",
   "input_sha256": {
-    "national_county_year.csv.gz": "810a906b98597ed0cc732304d75fdc68090f72d6535d8e4e73ffe2a22cfde414",
+    "national_county_year.csv.gz": "5780db957197b70feea9d83e5f9fe3b9f771ba21190403702eafb111a148daba",
     "climate_extremes_county_year.csv.gz": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0"
   },
   "design": "US contiguous counties: baseline ends by 2016, exposure 2018, outcome 2019. Equal unit weight; threshold is an illustrative binary comparison, not a health standard.",

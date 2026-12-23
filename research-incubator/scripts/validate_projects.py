@@ -2,12 +2,36 @@
 
 No effect estimates are printed or saved.
 """
-import argparse, hashlib, json, pathlib, sys, warnings
+import argparse, csv, gzip, hashlib, json, pathlib, sys, warnings
 import numpy as np
 import pandas as pd
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-def check(p,app):
+def digest(path):
+    with path.open('rb') as f:
+        h=hashlib.sha256()
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+def check_panels():
+    base=ROOT/'panels'
+    manifest=json.loads((base/'manifest.json').read_text())['files']
+    for name,info in manifest.items():
+        path=base/'data'/'processed'/name
+        assert path.stat().st_size==info['bytes'] and digest(path)==info['sha256'],name
+        op=gzip.open if name.endswith('.gz') else open
+        with op(path,'rt',newline='') as f:
+            reader=csv.reader(f);head=next(reader)
+            assert len(head)==info['columns'],name
+            n=0
+            for row in reader:
+                assert len(row)==len(head),name
+                n+=1
+            assert n==info['rows'],name
+        print(f'{name}: verified {n} rows and checksum',flush=True)
+    return manifest
+def check(p,app,manifest):
     j=json.loads((p/'validation.json').read_text())
+    for f,h in j.get('input_sha256',{}).items():
+        assert manifest[f]['sha256']==h,(p,f)
     for f,h in j['file_sha256'].items():
         assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h,(p,f)
     raw=pd.read_csv(p/'research.csv.gz',dtype={'county_fips':str},float_precision='round_trip')
@@ -51,6 +75,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--app',type=pathlib.Path,help='Optional local causal_app checkout; requires its dependencies')
     a=p.parse_args()
     if a.app:sys.path.insert(0,str(a.app.resolve()))
+    manifest=check_panels()
     for p in sorted(ROOT.glob('0*')):
-        if (p/'validation.json').exists():check(p,a.app)
+        if (p/'validation.json').exists():check(p,a.app,manifest)
 if __name__=='__main__':main()

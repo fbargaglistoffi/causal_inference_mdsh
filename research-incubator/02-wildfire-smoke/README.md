@@ -14,7 +14,7 @@
 - [No-code CSV](no_code.csv): 3,104 records complete for the example contrast, asthma discharge rate and nine candidate covariates; 1,325 high-exposure and 1,779 lower-exposure counties.
 - [Validation and provenance](validation.json): source checksums, missingness and sample counts.
 
-Identifier: five-digit county FIPS in the research file; no-code file prefixes it with `county_` so the analysis app will not interpret the identifier as numeric. Unit of analysis is a county, not an individual patient. Exposure is 2018; the outcome is 2019; baseline covariate periods end no later than 2016. This pre-pandemic single-year design avoids duplicate county rows. The full published smoke source spans 2006–2020; broader designs can use the [linked upstream panel](https://github.com/fbargaglistoffi/discoverHTE-applications/blob/33787203e2315cc9321078261b5e819243c23181/docs/climate_extremes.md).
+Identifier: five-digit county FIPS in the research file; no-code file prefixes it with `county_` so the analysis app will not interpret the identifier as numeric. Unit of analysis is a county, not an individual patient. Exposure is 2018; the outcome is 2019; baseline covariate periods end no later than 2016. This pre-pandemic single-year design avoids duplicate county rows. The full published smoke source spans 2006–2020; broader designs can use the [linked upstream panel](../panels/docs/climate_extremes.md).
 
 | Variable | Definition |
 | --- | --- |
@@ -40,4 +40,4 @@ For the [Causal Inference app](https://causalapp.streamlit.app/), upload the no-
 
 ## Attribution and permitted use
 
-Wildfire data: Childs et al., [Harvard Dataverse V1](https://doi.org/10.7910/DVN/DJVMTV), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); these adapted wildfire fields and files containing them are distributed under CC BY-SA 4.0, with the source attribution retained. Respiratory outcomes: [CMS Mapping Medicare Disparities](https://data.cms.gov/mmd-population/map.html). Baseline sources and methods are linked in the [upstream documentation](https://github.com/fbargaglistoffi/discoverHTE-applications/tree/33787203e2315cc9321078261b5e819243c23181/docs). Data are public aggregate observations, not Medicare patient microdata.
+Wildfire data: Childs et al., [Harvard Dataverse V1](https://doi.org/10.7910/DVN/DJVMTV), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); these adapted wildfire fields and files containing them are distributed under CC BY-SA 4.0, with the source attribution retained. Respiratory outcomes: [CMS Mapping Medicare Disparities](https://data.cms.gov/mmd-population/map.html). Baseline sources and methods are linked in the [upstream documentation](../panels/). Data are public aggregate observations, not Medicare patient microdata.
