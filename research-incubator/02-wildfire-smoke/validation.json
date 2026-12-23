@@ -1,0 +1,62 @@
+{
+  "source_repository": "https://github.com/fbargaglistoffi/discoverHTE-applications",
+  "source_commit": "33787203e2315cc9321078261b5e819243c23181",
+  "input_sha256": {
+    "national_county_year.csv.gz": "810a906b98597ed0cc732304d75fdc68090f72d6535d8e4e73ffe2a22cfde414",
+    "climate_extremes_county_year.csv.gz": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0"
+  },
+  "design": "US contiguous counties: baseline ends by 2016, exposure 2018, outcome 2019. Equal unit weight; threshold is an illustrative binary comparison, not a health standard.",
+  "treatment": "smoke_mean_ge_0_5",
+  "outcome": "asthma_discharges_per_1000",
+  "candidate_covariates": [
+    "saipe_median_household_income_usd",
+    "saipe_poverty_pct_all_ages",
+    "acs5_bachelors_plus_pct_25plus",
+    "age65plus_pct",
+    "smoking_pct",
+    "nh_black_pct",
+    "hispanic_pct",
+    "baseline_tmax_c",
+    "baseline_specific_humidity_g_kg"
+  ],
+  "research_rows": 3108,
+  "no_code_rows": 3104,
+  "excluded_in_no_code": 4,
+  "treatment_counts_no_code": {
+    "0": 1779,
+    "1": 1325
+  },
+  "missing_by_field_research": {
+    "county_fips": 0,
+    "year": 0,
+    "pm25_lag1_exposure_year": 0,
+    "ses_reference_year": 0,
+    "saipe_median_household_income_usd": 0,
+    "saipe_poverty_pct_all_ages": 0,
+    "acs5_bachelors_plus_pct_25plus": 0,
+    "asthma_discharges_per_1000": 1,
+    "asthma_discharges_per_1000_denom_group": 1,
+    "copd_discharges_per_1000": 1,
+    "copd_discharges_per_1000_denom_group": 1,
+    "baseline_year": 0,
+    "age65plus_pct": 0,
+    "hispanic_pct": 0,
+    "nh_black_pct": 0,
+    "smoking_pct": 0,
+    "baseline_weather_year": 0,
+    "baseline_tmax_c": 3,
+    "baseline_specific_humidity_g_kg": 3,
+    "exposure_year": 0,
+    "wildfire_pm25_mean_ug_m3": 0,
+    "wildfire_pm25_max_daily_ug_m3": 0,
+    "wildfire_modeled_smoke_days": 0,
+    "wildfire_positive_days": 0,
+    "wildfire_days_ge5": 0,
+    "wildfire_days_ge10": 0,
+    "smoke_mean_ge_0_5": 0
+  },
+  "file_sha256": {
+    "research.csv.gz": "356c17c7a447cb27b0e9c438fccf5655179f5199ec2146e43ce1f5f1869a7865",
+    "no_code.csv": "942be96c8f5077628344f786a27568631acac752d464a3fecbf071169f829263"
+  }
+}
