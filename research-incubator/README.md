@@ -12,9 +12,9 @@ Choose a real health question. Review existing evidence, develop a study design 
 | 3. [Extreme heat and health disparities](03-extreme-heat/) | Validated research and no-code files |
 | 4. [Environmental exposures and maternal health](04-maternal-health/) | Validated research and no-code files |
 | 5. [Healthcare access and preventable hospitalizations](05-healthcare-access/) | Validated research and no-code files |
-| 6. Targeting healthcare interventions — Camden hotspotting | [Public study replication data](https://doi.org/10.7910/DVN/ZJVVQZ); retrieval pending |
-| 7. Health communication and behavioral interventions — Czech vaccine information | [Public study replication data](https://doi.org/10.7910/DVN/RH0T6R); retrieval pending |
-| 8. Personalized medicine — SUPPORT | In preparation |
+| 6. [Targeting healthcare interventions — Camden hotspotting](06-camden-hotspotting/) | Brief and source link; CSV pending Dataverse access |
+| 7. [Health communication and behavioral interventions — Czech vaccine information](07-vaccine-communication/) | Brief and source link; CSV pending Dataverse access |
+| 8. [Personalized medicine — SUPPORT](08-personalized-medicine/) | Validated research and no-code files |
 
 ## Working with data
 
@@ -49,5 +49,7 @@ Use [the builder](scripts/build_county_projects.py) with a local checkout of the
 ```sh
 python3 research-incubator/scripts/build_county_projects.py --source /path/to/discoverHTE-applications --tracks 02-wildfire-smoke 03-extreme-heat
 ```
+
+The [SUPPORT builder](scripts/build_support_project.py) reproduces the clinical extract from the verified public Causal Inference app RHC file. The two Dataverse trial CSVs remain pending; their briefs explicitly document the retrieval blocker.
 
 Per-track validation JSON records input and output SHA-256 and treatment counts. Source rights remain as documented within each track. Only public county aggregates and verified public-use participant datasets are to be shared; do not upload restricted records.

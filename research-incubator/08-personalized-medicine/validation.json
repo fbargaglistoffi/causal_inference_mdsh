@@ -1,0 +1,71 @@
+{
+  "source": "https://hbiostat.org/data/repo/rhc",
+  "mirror": "https://github.com/fbargaglistoffi/causal_app/blob/69f6e80d106f5b992652a3ef0cb2f470cd21ddbc/data/rhc.csv",
+  "mirror_git_blob_sha": "c579c42f9be60290ad653eac1fe17ea299a35883",
+  "source_sha256": "9ef4ab578be4b40ad5d97d3a7e08ffdc1f9f76aeeefee51b4996e4221556f8e8",
+  "research_rows": 5735,
+  "no_code_rows": 2737,
+  "design": "Observational SUPPORT RHC cohort; day-1 RHC vs no RHC; 30-day mortality. No-code target is recorded age >=65.",
+  "no_code_excluded_age_lt65": 2998,
+  "no_code_excluded_missing": 0,
+  "treatment": "rhc_day1",
+  "outcome": "death_30d",
+  "candidate_covariates": [
+    "age",
+    "male",
+    "cardiohx",
+    "chfhx",
+    "dementhx",
+    "chrpulhx",
+    "renalhx",
+    "liverhx",
+    "malighx",
+    "dx_chf",
+    "dx_copd",
+    "dx_cirrhosis",
+    "dx_coma",
+    "dx_mosf_sepsis",
+    "dx_malignancy_related"
+  ],
+  "treatment_counts_no_code": {
+    "0": 1747,
+    "1": 990
+  },
+  "event_counts_no_code": {
+    "0": 1727,
+    "1": 1010
+  },
+  "missing_by_field_research": {
+    "unit_id": 0,
+    "cat1": 0,
+    "cat2": 4535,
+    "cardiohx": 0,
+    "chfhx": 0,
+    "dementhx": 0,
+    "chrpulhx": 0,
+    "renalhx": 0,
+    "liverhx": 0,
+    "malighx": 0,
+    "age": 0,
+    "edu": 0,
+    "aps1": 0,
+    "scoma1": 0,
+    "meanbp1": 0,
+    "rhc_day1": 0,
+    "death_30d": 0,
+    "male": 0,
+    "dx_chf": 0,
+    "dx_copd": 0,
+    "dx_cirrhosis": 0,
+    "dx_coma": 0,
+    "dx_colon_cancer": 0,
+    "dx_lung_cancer": 0,
+    "dx_mosf_malignancy": 0,
+    "dx_mosf_sepsis": 0,
+    "dx_malignancy_related": 0
+  },
+  "file_sha256": {
+    "research.csv.gz": "6bd48a36d0af08fd1615456cb576d16297b05f750ad65e37629b131449a8e089",
+    "no_code.csv": "24dfdc23602bb3274d7715d9c12a2d12198dcd2b6accf4189cd15cae4067517c"
+  }
+}
