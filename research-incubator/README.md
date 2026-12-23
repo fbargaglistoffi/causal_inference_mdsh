@@ -26,7 +26,7 @@ These are candidate baseline variables, not a prescribed adjustment set. County-
 
 | Variable | Definition |
 | --- | --- |
-| `saipe_median_household_income_usd` | Census SAIPE median household income |
+| `saipe_median_household_income_usd` (research), `saipe_median_household_income_kusd` (no-code) | Census SAIPE median household income, in dollars or thousands of dollars respectively; equivalent information, rescaled for numerical conditioning |
 | `saipe_poverty_pct_all_ages` | Percent of all ages living in poverty |
 | `acs5_bachelors_plus_pct_25plus` | ACS five-year estimate of percent aged 25+ with bachelor's degree or higher |
 | `age65plus_pct` | Percent of county population aged 65+ |
@@ -52,4 +52,4 @@ python3 research-incubator/scripts/build_county_projects.py --source /path/to/di
 
 The [SUPPORT builder](scripts/build_support_project.py) reproduces the clinical extract from the verified public Causal Inference app RHC file. The two Dataverse trial CSVs remain pending; their briefs explicitly document the retrieval blocker.
 
-Per-track validation JSON records input and output SHA-256 and treatment counts. Source rights remain as documented within each track. Only public county aggregates and verified public-use participant datasets are to be shared; do not upload restricted records.
+Per-track validation JSON records input and output SHA-256 and treatment counts. Run `python3 research-incubator/scripts/validate_projects.py` to check the distributed data, sample derivations and binary mappings. Optional `--app /path/to/causal_app` runs small numerical propensity-score and regression smoke tests with the existing app estimators (tested against app revision `69f6e80d106f5b992652a3ef0cb2f470cd21ddbc`). This is not a validation of the web UI, all modeling methods or causal identification. Source rights remain as documented within each track. Only public county aggregates and verified public-use participant datasets are to be shared; do not upload restricted records.

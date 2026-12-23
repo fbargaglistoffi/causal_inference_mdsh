@@ -9,6 +9,17 @@
   "treatment": "heat_rel95_ge15",
   "outcome": "inpatient_stays_per_1000",
   "candidate_covariates": [
+    "saipe_median_household_income_kusd",
+    "saipe_poverty_pct_all_ages",
+    "acs5_bachelors_plus_pct_25plus",
+    "age65plus_pct",
+    "smoking_pct",
+    "nh_black_pct",
+    "hispanic_pct",
+    "baseline_tmax_c",
+    "baseline_specific_humidity_g_kg"
+  ],
+  "research_candidate_covariates": [
     "saipe_median_household_income_usd",
     "saipe_poverty_pct_all_ages",
     "acs5_bachelors_plus_pct_25plus",
@@ -19,6 +30,9 @@
     "baseline_tmax_c",
     "baseline_specific_humidity_g_kg"
   ],
+  "no_code_unit_conversion": {
+    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
+  },
   "research_rows": 3108,
   "no_code_rows": 3099,
   "excluded_in_no_code": 9,
@@ -55,6 +69,6 @@
   },
   "file_sha256": {
     "research.csv.gz": "2fdf8167bccebbd1f738cd14506051f647a1942574f8d7440f6b1f1a4f958bbc",
-    "no_code.csv": "394f2fff2fb1e88aed0dd3fbf05651a4ffa54f01fe182b2bd018d72bddf4440e"
+    "no_code.csv": "0078d10e68d01a1e5aa69b3742c1c24f94b1e74ca3901cf2328520b591685a87"
   }
 }

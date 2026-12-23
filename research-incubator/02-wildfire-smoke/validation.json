@@ -9,6 +9,17 @@
   "treatment": "smoke_mean_ge_0_5",
   "outcome": "asthma_discharges_per_1000",
   "candidate_covariates": [
+    "saipe_median_household_income_kusd",
+    "saipe_poverty_pct_all_ages",
+    "acs5_bachelors_plus_pct_25plus",
+    "age65plus_pct",
+    "smoking_pct",
+    "nh_black_pct",
+    "hispanic_pct",
+    "baseline_tmax_c",
+    "baseline_specific_humidity_g_kg"
+  ],
+  "research_candidate_covariates": [
     "saipe_median_household_income_usd",
     "saipe_poverty_pct_all_ages",
     "acs5_bachelors_plus_pct_25plus",
@@ -19,6 +30,9 @@
     "baseline_tmax_c",
     "baseline_specific_humidity_g_kg"
   ],
+  "no_code_unit_conversion": {
+    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
+  },
   "research_rows": 3108,
   "no_code_rows": 3104,
   "excluded_in_no_code": 4,
@@ -57,6 +71,6 @@
   },
   "file_sha256": {
     "research.csv.gz": "356c17c7a447cb27b0e9c438fccf5655179f5199ec2146e43ce1f5f1869a7865",
-    "no_code.csv": "942be96c8f5077628344f786a27568631acac752d464a3fecbf071169f829263"
+    "no_code.csv": "86423bbd52b62c4201734ef312cb7ee70929724c5c894b954ae03fbf9be9e29c"
   }
 }

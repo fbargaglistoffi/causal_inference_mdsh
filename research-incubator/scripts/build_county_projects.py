@@ -42,6 +42,15 @@ def publish(source, slug, data, tx, outcome, covars, source_files, design):
     model['county_fips']='county_'+model.county_fips
     model=model.rename(columns={'county_fips':'unit_id'})
     model[tx]=model[tx].astype(int)
+    # The existing app fits unscaled logistic regression. Express income in $1000
+    # (same information, improved numerical conditioning); preserve dollars in
+    # research data. The unit conversion is recorded explicitly.
+    income='saipe_median_household_income_usd'
+    new_income='saipe_median_household_income_kusd'
+    assert income in model
+    model[income]=model[income]/1000
+    model=model.rename(columns={income:new_income})
+    model_covars=[new_income if v==income else v for v in covars]
     assert 20<=len(model)<=5000 and model[tx].nunique()==2 and not model.isna().any().any()
     assert model.unit_id.is_unique and np.isfinite(model.select_dtypes('number')).all().all()
     model.to_csv(dest/'no_code.csv',index=False)
@@ -50,7 +59,8 @@ def publish(source, slug, data, tx, outcome, covars, source_files, design):
     assert reread[tx].value_counts().to_dict()==model[tx].value_counts().to_dict()
     result={'source_repository':'https://github.com/fbargaglistoffi/discoverHTE-applications',
             'source_commit':SOURCE_COMMIT,'input_sha256':{f:digest(source/'data/processed'/f) for f in source_files},
-            'design':design,'treatment':tx,'outcome':outcome,'candidate_covariates':covars,
+            'design':design,'treatment':tx,'outcome':outcome,'candidate_covariates':model_covars,'research_candidate_covariates':covars,
+            'no_code_unit_conversion':{'saipe_median_household_income_kusd':'saipe_median_household_income_usd / 1000'},
             'research_rows':len(data),'no_code_rows':len(model),'excluded_in_no_code':int((~n).sum()),
             'treatment_counts_no_code':{str(k):int(v) for k,v in model[tx].value_counts().items()},
             'missing_by_field_research':{k:int(v) for k,v in data.isna().sum().items()},

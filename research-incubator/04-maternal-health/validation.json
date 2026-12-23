@@ -9,6 +9,17 @@
   "treatment": "pm25_mean_gt7",
   "outcome": "preterm_birth_pct",
   "candidate_covariates": [
+    "saipe_median_household_income_kusd",
+    "saipe_poverty_pct_all_ages",
+    "acs5_bachelors_plus_pct_25plus",
+    "smoking_pct",
+    "nh_black_pct",
+    "hispanic_pct",
+    "female_pct",
+    "baseline_tmax_c",
+    "baseline_specific_humidity_g_kg"
+  ],
+  "research_candidate_covariates": [
     "saipe_median_household_income_usd",
     "saipe_poverty_pct_all_ages",
     "acs5_bachelors_plus_pct_25plus",
@@ -19,6 +30,9 @@
     "baseline_tmax_c",
     "baseline_specific_humidity_g_kg"
   ],
+  "no_code_unit_conversion": {
+    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
+  },
   "research_rows": 574,
   "no_code_rows": 574,
   "excluded_in_no_code": 0,
@@ -66,6 +80,6 @@
   },
   "file_sha256": {
     "research.csv.gz": "6689bdecca26a3b884a79b5195062e6657b1ab7dee13e9b4de06f169e509949f",
-    "no_code.csv": "afab0ecb28c065674871005ee2fe886c3d8d8b0be0c4a1cb8c5ebe33479df5fc"
+    "no_code.csv": "6dc47c6062f42531a9b638e5dd5a181d157fbc76049c759069221b48d28518b0"
   }
 }

@@ -9,6 +9,17 @@
   "treatment": "primary_care_lt60",
   "outcome": "preventable_stays_per_100k",
   "candidate_covariates": [
+    "saipe_median_household_income_kusd",
+    "saipe_poverty_pct_all_ages",
+    "acs5_bachelors_plus_pct_25plus",
+    "age65plus_pct",
+    "smoking_pct",
+    "nh_black_pct",
+    "hispanic_pct",
+    "uninsured_under65_pct",
+    "unemployment_pct"
+  ],
+  "research_candidate_covariates": [
     "saipe_median_household_income_usd",
     "saipe_poverty_pct_all_ages",
     "acs5_bachelors_plus_pct_25plus",
@@ -19,6 +30,9 @@
     "uninsured_under65_pct",
     "unemployment_pct"
   ],
+  "no_code_unit_conversion": {
+    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
+  },
   "research_rows": 3108,
   "no_code_rows": 2891,
   "excluded_in_no_code": 217,
@@ -47,6 +61,6 @@
   },
   "file_sha256": {
     "research.csv.gz": "d325d5f4fe4eff8a4b66c9e949356b7047c56136f516a6d6a497b3950fad803d",
-    "no_code.csv": "0246db9d28b8f014faa13a63a1e1b4c4467ae12601702047e40a7b63ac76be4f"
+    "no_code.csv": "5fe0e5455a50c849d7127e84d74595ef1667e3930d0aaa25a8db4190af425736"
   }
 }
