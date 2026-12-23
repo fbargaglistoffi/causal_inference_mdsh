@@ -1,0 +1,62 @@
+{
+  "source_revision": "33787203e2315cc9321078261b5e819243c23181",
+  "source_description": "Pinned instructor repository processed public-use county aggregates",
+  "files": {
+    "national_county_year.csv.gz": {
+      "rows": 40404,
+      "columns": 96,
+      "year_range": [
+        2012,
+        2024
+      ],
+      "source_git_blob": "b54b8be834207b27ccd57ad5033bfff67b65cbd1",
+      "source_sha256": "810a906b98597ed0cc732304d75fdc68090f72d6535d8e4e73ffe2a22cfde414",
+      "sha256": "5780db957197b70feea9d83e5f9fe3b9f771ba21190403702eafb111a148daba",
+      "bytes": 6996012,
+      "omitted_unrelated_columns": [
+        "flu_vaccination_pct"
+      ]
+    },
+    "climate_extremes_county_year.csv.gz": {
+      "rows": 77700,
+      "columns": 11,
+      "year_range": [
+        1999,
+        2023
+      ],
+      "source_git_blob": "ac44381ff3be8ddc308accb33b54b9c75aadcf61",
+      "source_sha256": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0",
+      "sha256": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0",
+      "bytes": 1469986,
+      "omitted_unrelated_columns": []
+    },
+    "births_annual_pm25.csv.gz": {
+      "rows": 5166,
+      "columns": 81,
+      "year_range": [
+        2016,
+        2024
+      ],
+      "source_git_blob": "66a81043afaf679eb97787808892c1d05890e055",
+      "source_sha256": "7a83e4aba87698ab5590ba89aa6474c12a3fd27573440aa11b5353fff98f929c",
+      "sha256": "7a83e4aba87698ab5590ba89aa6474c12a3fd27573440aa11b5353fff98f929c",
+      "bytes": 1123351,
+      "omitted_unrelated_columns": []
+    },
+    "county_chr_trends.csv.gz": {
+      "rows": 68376,
+      "columns": 11,
+      "year_range": [
+        2002,
+        2023
+      ],
+      "source_git_blob": "5d8c85ef0e45d8e55941a6e06936da82de1bd79e",
+      "source_sha256": "3cc56be0dd1263490108145a6e9918d980bfd2e893edfaa708afbe4f9fcaf217",
+      "sha256": "958d7be661ac25368ccfb3c4562b9cd6c38ffe5c794fe34ce4f003cbe1b4fbea",
+      "bytes": 1312734,
+      "omitted_unrelated_columns": [
+        "flu_vaccination_pct"
+      ]
+    }
+  }
+}
