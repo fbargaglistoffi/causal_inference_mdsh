@@ -3,6 +3,10 @@
 
 Choose a real health question. Review existing evidence, develop a study design and DAG, define a causal estimand and its identification assumptions, assess data and overlap, analyze, critique, and communicate results. Your final product may be a scientific manuscript or a professional decision report. The datasets below support research and practical evidence assessment; they do not prescribe an answer, guarantee unconfoundedness, or guarantee a publishable finding.
 
+## Assignment 1 reading pool
+
+[Choose one of six studies for the individual critical appraisal](peer-review-studies/). Full article texts and formatted reading links are included.
+
 ## Research tracks
 
 | Track | Materials |

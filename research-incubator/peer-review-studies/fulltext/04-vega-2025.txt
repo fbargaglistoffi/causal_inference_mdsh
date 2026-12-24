@@ -1,0 +1,311 @@
+
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: JAMA Netw Open
+Journal ID: JAMA Netw Open
+NLM Journal ID: 101729235
+
+JAMA Network Open
+
+EISSN: 2574-3805
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC12044514
+PMID: 40305019
+DOI: 10.1001/jamanetworkopen.2025.7956
+Article ID: zoi250292
+Article version: 1
+Subjects: Research, Original Investigation, Online Only, Environmental Health
+
+Wildfire Smoke Exposure and Cause-Specific Hospitalization in Older Adults
+
+Wildfire Smoke Exposure and Cause-Specific Hospitalization in Older Adults
+
+Wildfire Smoke Exposure and Cause-Specific Hospitalization in Older Adults
+
+Vega Sofia L. AM 1
+Childs Marissa L. PhD 2
+Aggarwal Sarika AM 1
+Nethery Rachel C. PhD 1
+1 Department of Biostatistics, Harvard T.H. Chan School of Public Health, Boston, Massachusetts
+2 Center for the Environment, Harvard University, Boston, Massachusetts
+Article Information
+
+Accepted for Publication: February 28, 2025.
+
+Published: April 30, 2025. doi:10.1001/jamanetworkopen.2025.7956
+
+Open Access: This is an open access article distributed under the terms of the CC-BY License. © 2025 Vega SL et al. JAMA Network Open.
+
+Corresponding Author: Rachel C. Nethery, PhD, Department of Biostatistics, Harvard T.H. Chan School of Public Health, 655 Huntington Ave, Bldg 2, 4th Floor, Boston, MA 02115 (rnethery@hsph.harvard.edu).Author Contributions: Ms Vega and Dr Nethery had full access to all of the data in the study and take responsibility for the integrity of the data and the accuracy of the data analysis.
+
+Concept and design: Vega, Childs, Nethery.
+
+Acquisition, analysis, or interpretation of data: Vega, Aggarwal, Nethery.
+
+Drafting of the manuscript: Vega, Nethery.
+
+Critical review of the manuscript for important intellectual content: All authors.
+
+Statistical analysis: All authors.
+
+Obtained funding: Nethery.
+
+Supervision: Nethery.
+
+Conflict of Interest Disclosures: None reported.
+
+Funding/Support: This study was supported by the Harvard Climate Change Solutions Fund and by grants K01ES032458 and T32ES007142 from the National Institutes of Health. Dr Childs was supported by an environmental fellowship at the Harvard University Center.
+
+Role of the Funder/Sponsor: The funders had no role in the design and conduct of the study; collection, management, analysis, and interpretation of the data; preparation, review, or approval of the manuscript; and decision to submit the manuscript for publication.
+
+Data Sharing Statement: See Supplement 2.
+
+Additional Contributions: The authors thank the National Studies of Air Pollution and Health group at Harvard for their feedback and helpful discussions. The computations in this paper were performed on Faculty of Arts and Sciences Secure Environment cluster, supported by the Faculty of Arts and Sciences Division of Science Research Computing Group at Harvard University.
+
+Electronic publication date: 2025 Apr 30
+Publication date: 2025 Apr
+Volume: 8
+Issue: 4
+Electronic Location ID: e257956
+Received 2024 Dec 11; Accepted 2025 Feb 28
+Copyright: Copyright 2025 Vega SL et al. JAMA Network Open.
+License: This is an open access article distributed under the terms of the CC-BY License.
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+jamanetwopen-e257956.pdf
+
+==============================
+Key Points
+
+Question
+
+Is short-term exposure to air pollution from wildfire smoke associated with cause-specific hospitalizations among older adults in the western US from 2006 to 2016?
+
+Findings
+
+In this cohort study of 10 369 361 Medicare beneficiaries, smoke pollution exposure was nonlinearly associated with respiratory hospitalization rates, with elevated rates occurring at higher concentrations. Increases for cardiovascular disease hospitalizations were not statistically significant, and no associations were observed for other causes of hospitalization.
+
+Meaning
+
+These findings suggest that exposure to high concentrations of smoke pollution may be associated with respiratory, and possibly cardiovascular, health risks in older adults, highlighting the need for interventions to reduce exposures.
+
+This cohort study examines the association of exposure to smoke fine particulate matter and cause-specific hospitalizations among adults aged 65 years and older residing in the western US during wildfire season from 2006 to 2016.
+
+Importance
+
+The escalating intensity of wildfires in the western US is increasing exposure to smoke pollution. Previous studies of wildfire smoke and health have primarily focused on mortality and respiratory and cardiovascular events, with limited research on broader health impacts or on the shape of concentration-response curves.
+
+Objective
+
+To characterize the associations between exposure to smoke-specific fine particulate matter (PM2.5) and cause-specific hospitalizations among older adults in the western US.
+
+Design, Setting, and Participants
+
+This retrospective cohort study used Medicare inpatient claims data from 2006 to 2016 linked with machine learning–derived smoke-specific PM2.5 to assess associations between smoke PM2.5 and hospitalization rates. Participants included Medicare beneficiaries aged 65 years or older who lived in a western US state (ie, Arizona, California, Colorado, Idaho, Montana, Nevada, New Mexico, Oregon, Utah, Washington, or Wyoming). Analyses were conducted from October 2023 to February 2025.
+
+Exposures
+
+Daily county-level smoke-specific PM2.5 concentrations were estimated from machine learning models trained on monitor and satellite data.
+
+Main Outcomes and Measures
+
+Daily county-level rates of unscheduled hospitalization for each of 13 broad cause categories. To characterize the association between each cause of hospitalization and smoke PM2.5, distributed lag models were fitted with hospitalization rates modeled as a function of same-day smoke PM2.5 exposure and exposures on each day of the preceding week, using splines on exposure to allow for nonlinearity.
+
+Results
+
+The study included 10 369 361 individuals (mean [SD] age, 74.7 [7.9] years; 4 862 826 male [46.9%]; 5 506 535 female [53.1%]; 373 252 Black [3.6%]; 420 577 Hispanic [4.1%]; and 8 365 607 White [80.7%]), 57 million person-months of follow-up, and 4.7 million unscheduled hospitalizations. Smoke PM2.5 concentration-response curves for respiratory hospitalizations and cardiovascular hospitalizations were flat at lower concentrations but showed increasing trends at concentrations above 25 μg/m3. On average, daily hospitalizations (per 100 000) increased by 2.40 (95% CI, 0.17 to 4.63) for respiratory concerns when increasing same-day and preceding week smoke PM2.5 concentrations from 0 to 40 μg/m3; hospitalizations for cardiovascular concerns increased by 2.61 (95% CI, –0.09 to 5.30), a difference that was not statistically significant. No associations were observed for other causes of hospitalization.
+
+Conclusions and Relevance
+
+In this cohort study, exposure to high levels of smoke pollution was associated with an increase in hospitalizations for respiratory diseases. These findings underscore the need for interventions to mitigate the health impacts of wildfire smoke exposure.
+
+Introduction
+
+In recent years, the western US has faced devastating consequences as wildfires have surged in frequency and intensity.1 Due to the influence of climate change, continued escalation of wildfires in the western US is expected throughout the 21st century.2 In addition to the destruction brought directly by wildfires themselves, their smoke plumes can extend for thousands of miles, adversely affecting the well-being of far-flung communities. Indeed, wildfire smoke is the predominant source of hazardous fine particulate matter (PM2.5) exposure in many parts of the western US today.3 It is responsible for offsetting 50% or more of the PM2.5 reductions achieved in many western US states by the Clean Air Act and other policies.4
+
+Despite the ubiquity of wildfire smoke exposure in the western US in the past decade, our understanding of the scope of wildfire smoke health burdens remains limited. The majority of previous wildfire epidemiological research has examined the effects of wildfire smoke exposure on mortality and respiratory and cardiovascular outcomes, finding adverse associations of wildfire smoke exposure and each of these outcomes.5,6,7,8,9 Some research has additionally explored connections with maternal and child health, diabetes, diarrhea, and various biomarkers.6,10,11 However, a broader understanding of wildfire smoke health impacts is needed to inform clinical preparedness and climate resilience-building efforts.
+
+Recognizing the need for a more comprehensive examination of wildfire smoke health burdens, we investigated the association of smoke-specific PM2.5 exposure with each of 13 causes of hospitalization among older adults in the US. Our study leveraged records for all unscheduled inpatient hospitalizations among Medicare Fee-for-Service beneficiaries aged 65 years or older in 11 western US states during 2006 to 2016. These data were linked with newly developed, spatially resolved estimates of daily surface PM2.5 concentrations originating from smoke.12 We then assessed the associations between daily smoke PM2.5 concentrations and each of 13 causes of hospitalization using panel data models that (1) allowed for nonlinear associations; (2) accounted for lagged effects of smoke; and (3) adjusted for spatial, temporal, and meteorological confounders. Compared with a recent study13 of associations between daily smoke PM2.5 and cause-specific emergency department visits in California, our work contributes evidence regarding associations between smoke PM2.5 and hospitalization outcomes, which are more severe and costly events that exert greater weight in policy decisions, and places a focus on vulnerable older adults across the entire western US.
+
+Methods
+
+This cohort study followed the Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) reporting guideline. This study was approved by the institutional review board at the Harvard T.H. Chan School of Public Health, and informed consent was waived because obtaining consent from individual Medicare beneficiaries is not required for secondary analyses of deidentified Medicare claims data.
+
+Study Area and Population
+
+Our study area included 11 states in the contiguous western US (ie, Arizona, California, Colorado, New Mexico, Nevada, Utah, Montana, Idaho, Oregon, Washington, and Wyoming), which were selected due to increasing trends in PM2.5 in this region.14,15,16 Our study period included only days during wildfire season, defined as May 1 to October 31 of each year from 2006 to 2016.17
+
+Using Medicare inpatient claims data from the US Centers for Medicare & Medicaid Services, we collected data from Medicare beneficiaries aged 65 years or older who were enrolled in the Fee-For-Service program for at least 1 month during the study period and resided in the study area. For each enrollee, the county of residence was extracted from the Medicare enrollee record file, while admission date and principal International Classification of Diseases, Ninth Revision, Clinical Modification (ICD-9-CM) or International Statistical Classification of Diseases, Tenth Revision, Clinical Modification (ICD-10-CM) code for each unscheduled hospitalization were extracted from the Medicare Provider Analysis and Review file.
+
+Outcome Assessment
+
+Our approach to defining hospitalization cause categories follows that of several recent studies.18,19 We categorized each ICD-9-CM and ICD-10-CM code using the Clinical Classifications Software (CCS) hierarchy algorithm20 to obtain 18 distinct and clinically meaningful level 1 disease categories. We excluded 5 categories that are infrequent among older adults, such as pregnancy or fertility issues, as well as those that were ambiguously defined. The following 13 cause categories remained: cardiovascular diseases, respiratory diseases, cancers, injuries, neuropsychiatric disorders, blood diseases, digestive system diseases, endocrine disorders, genitourinary diseases, infectious and parasitic diseases, musculoskeletal and connective tissue diseases, nervous system diseases, and skin and subcutaneous tissue diseases. For each cause of hospitalization, we constructed time series of daily admissions rates by county, which were based on enrollees’ county of residence.
+
+For broad causes found to be associated with smoke PM2.5, we further investigated associations between subcause categories, known as CCS level 3 causes, and smoke PM2.5. To ensure reliability and stability of the model results, we limited this secondary analysis to subcauses that accounted for more than 25 000 hospitalizations across the study area and study period.
+
+Exposure Assessment
+
+We obtained estimates of daily surface-level smoke-specific PM2.5 concentrations on a 10-km grid across the contiguous US from Childs et al,12 which have been used in prior epidemiologic research.13 These were estimated from a machine learning model trained on data from ground measurements, satellite observations, and reanalysis data sources. In the western US, these smoke-specific PM2.5 concentrations are expected to primarily capture wildfire smoke PM2.5, but may capture smoke PM2.5 from other sources, such as prescribed burns, as well. Daily gridded exposures were aggregated to the county level for linkage with the hospitalization data using population-weighted averages (eAppendix 1 in Supplement 1).
+
+Covariate Data
+
+We sourced temperature data from the Parameter-elevation Regressions on Independent Slopes Model,21 which compiles climate observations from monitoring networks and applies quality control procedures to create a comprehensive nationwide temperature dataset. We used gridded daily mean temperature estimates at a 4 km resolution and computed population-weighted averages to obtain county-level estimates.
+
+Statistical Analysis
+
+For each cause of hospitalization separately, we fit linear regression models using a distributed lag structure on smoke PM2.5; that is, we model daily county-level hospitalization rates as a function of same-day smoke PM2.5 exposure and exposures on each day of the preceding week. The inclusion of these lagged exposure terms allows for both health outcomes and the decision to seek treatment to manifest some time after an initial exposure. Natural cubic spline terms were placed on the smoke PM2.5 exposures to allow for nonlinear associations following the findings of Heft-Neal et al.13 Due to the presence of some extreme and influential exposure values, county-days with smoke PM2.5 greater than the 99.9th percentile (50 μg/m3) were excluded from the model fitting for the primary analyses. All models were adjusted for a spline on county-day mean temperature, an indicator of federal holiday status, and included fixed effects for year, county, county-month (year-agnostic), and day-of-week. Models were weighted using Medicare Fee-for-Service population size weights to account for differential stability in counties’ hospitalization rates due to population size differences. We used clustered standard errors, with counties as the unit of clustering. We report estimated concentration-response curves and 95% uniform confidence bands to characterize the change in daily cause-specific hospitalization rates associated with a range of smoke PM2.5 concentrations experienced each day in the preceding week (relative to 0 smoke PM2.5 each day). We conducted tests for residual autocorrelation. More details on the model specification and concentration-response curve estimation are provided in eAppendix 2 of Supplement 1.
+
+While our estimated concentration-response curves allow for nonlinearity, we also computed on-average changes in cause-specific hospitalization rates per 10 μg/m3 (computed empirically by averaging the estimates of the nonlinear curves across the exposure range) for comparison with studies that estimate linear associations. To assess nonlinearity in the curves, we also estimated pointwise concentration-response curve derivatives and their 95% CIs for each outcome (eAppendix 2 of Supplement 1).
+
+As secondary analyses, we investigated associations between smoke PM2.5 and subcauses of hospitalization (with more than 25 000 hospitalizations) within each broad cause for which a significant association was found. These analyses used the same modeling approach as the broad causes. Furthermore, to compare with previous literature investigating the association between smoke PM2.5 and cause-specific emergency department visits in California,13 we also fit models for each broad cause using only California counties.
+
+We conducted numerous sensitivity analyses (eAppendix 3 in Supplement 2). Our primary analyses set spline knots at 10 μg/m3, 25 μg/m3, and 40 μg/m3, informed by the curve shapes in Heft-Neal et al.13 As sensitivity analyses, we assessed alternative numbers and placements of knots. We also fit models using categorized smoke PM2.5 exposures. Although our primary analyses are limited to county-days with smoke PM2.5 of less than 50 μg/m3, in sensitivity analyses, we fit models to the full data without this restriction. While May to October represents the traditional western US fire season, we also conducted sensitivity analyses, including data from November and December in our models, as large fires have occurred in those months in recent years. We fit analogous distributed lag models using quasi-Poisson regression to examine sensitivity to the linear regression modeling approach.
+
+Analyses were conducted from October 2023 to February 2025 using R version 4.3.0 (R Project for Statistical Computing)22 with the assistance of the R fixest package.23 Statistical significance was determined based on whether the null value was contained in the 95% CI.
+
+Results
+
+Our analyses included all 414 counties from the 11 western US states. For the purpose of generating descriptive statistics, a county-day was defined as a smoke day if the county intersected with an overhead smoke plume on that day.12 Across the counties in our sample, the mean (SD) number of smoke days during the study period was 498 (160). The county with the fewest smoke days during the study had 178 smoke days, and the county with the most smoke days had 894 smoke days. Figure 1 displays the distribution of the mean smoke PM2.5 during smoke days across counties per year. Additionally,165 890 smoke days (80.5%) had concentrations less than 5 μg/m3, and an additional 24 294 smoke days (11.8%) had concentrations between 5 to 10 μg/m3 (Panel A in Figure 2). Smoke PM2.5 concentrations were between 10 to 25 μg/m3 on 12 445 smoke days (6%), between 25 to 40 μg/m3 on 2175 smoke days (1.1%), and 40 μg/m3 or more on 1377 smoke days (0.6%) The number of smoke days varied substantially by year with the most occurring in 2012 (Panel B in Figure 2).
+
+Figure 1. Mean Smoke-Specific Fine Particulate Matter (PM2.5) During Smoke Days by County and Year in the Western US, 2006 to 2016
+
+Figure 2. Smoke Fine Particulate Matter (PM2.5) Concentration on Smoke Days, Number of Smoke Days by Year, and Number of Unscheduled Hospitalizations Among Medicare Fee-for-Service Beneficiaries Residing in the Western US During Wildfire Seasons From 2006 to 2016
+
+(A) Histogram of smoke PM2.5 (μg/m3) concentration on smoke days; (B) number of smoke days by year in the western US color coded by concentration of smoke PM2.5 (μg/m3); (C) number of unscheduled hospitalizations by cause among Medicare Fee-for-Service beneficiaries residing in the western US, wildfire seasons 2006 to 2016. The western US states include Arizona, California, Colorado, New Mexico, Nevada, Utah, Montana, Idaho, Oregon, Washington, and Wyoming.
+
+The cohort included 10 369 361 individuals, of which 4 862 826 were male (46.9%), 5 506 535 were female (53.1%), 373 252 were Black (3.6%), 420 577 were Hispanic (4.1%), 8 365 607 were White (80.7%) individuals. The mean (SD) age was 74.7 (7.9) years, with 57 974 120 person-months of follow-up (eTable 2 in Supplement 1). The study included 4 760 651 unscheduled inpatient hospitalizations among 1 333 143 unique individuals. The 3 most prominent causes of unscheduled hospitalization were cardiovascular disease (mean [SD] daily rate, 7.92 [6.90] per 100 000 persons), digestive system disease (mean [SD] daily rate, 3.62 [4.39] per 100 000 persons), and respiratory disease (mean [SD] daily rate, 3.53 [4.39] per 100 000 persons) (Panel C in Figure 2 and eTable 1 in Supplement 1). The mean daily rate of unscheduled hospitalizations for each of the 13 broad cause categories can be found in eTable 1 in Supplement 1.
+
+The shapes of the estimated concentration-response curve for county-level smoke PM2.5 and unscheduled hospitalizations varied considerably across causes (Figure 3 and eFigures 1-13, 16, and 17 in Supplement 1). These curves display the estimated change in daily, county-level hospitalization rates comparing a scenario in which a given smoke PM2.5 concentration was experienced on each day in the preceding week vs a scenario with 0 smoke PM2.5 on each day, and associated 95% uniform confidence bands. The mean change in hospitalization rates for each cause per 10 μg/m3 increase in smoke PM2.5 (absolute and percentage changes) are shown in eTable 4 in Supplement 1. For cardiovascular and respiratory disease hospitalizations, the concentration-response curves were generally flat at low exposure levels, began to increase around 25 μg/m3, and plateaued around 40 μg/m3 (Figure 3A and 3F). For respiratory disease hospitalizations, the confidence bands exceed 0 in parts of the exposure range, indicating a statistically significant increase in hospitalization rates at those smoke PM2.5 concentrations. On average, daily hospitalizations per 100 000 persons increased by 2.40 (95% CI, 0.17 to 4.63) for respiratory disease hospitalizations when increasing same-day and preceding week smoke PM2.5 concentrations from 0 to 40 μg/m3. The confidence bands for cardiovascular disease fully contain 0, but come very close to exceeding 0 at around 40 μg/m3. On average, daily hospitalizations per 100 000 persons increased by 2.61 (95% CI, −0.09 to 5.30) for cardiovascular hospitalizations when increasing same-day and preceding week smoke PM2.5 concentrations from 0 to 40 μg/m3. Curves for injury, neuropsychiatric, digestive system, and endocrine hospitalizations were also flat at low exposure levels but modestly decreased at high exposure levels; however the confidence bands fully contained 0. Estimated concentration-response curves were largely flat for all other causes of hospitalization. Point-wise derivatives and 95% CIs for each curve (eFigure 15 in Supplement 1) showed that curves for respiratory, cardiovascular, and injury hospitalizations have significant nonlinearity. P values from residual auto-correlation tests on each model are shown in eTable 3 in Supplement 1.
+
+Figure 3. Estimated Changes in Daily Unscheduled Hospitalizations (Per 100 000) for 6 Causes Associated With a Given Smoke Fine Particulate Matter (PM2.5) Concentration, Relative to 0, Experienced on the Same Day and Each of the Preceding 7 Days
+
+Lines are point estimates and shaded areas are 95% CIs, constructed using cluster robust standard errors.
+
+Respiratory disease was the only broad cause that showed a statistically significant association with smoke PM2.5, and we analyzed smoke PM2.5 associations with each respiratory subcause with more than 25 000 unscheduled inpatient admissions (Figure 4). eFigure 14 in Supplement 1 shows the percentage of total respiratory hospitalizations contributed by each subcause, with pneumonia (217 546 unscheduled hospitalizations, 36.9% of all respiratory), chronic obstructive pulmonary disease (119 990 unscheduled hospitalizations, 20.4% of all respiratory), and respiratory failure (91 425 unscheduled hospitalizations, 15.5% of all respiratory) accounting for the largest proportions. Pneumonia, asthma, and respiratory failure demonstrated a similar curve shapes to the overall respiratory curve. The concentration-response curve for chronic obstructive pulmonary disease hospitalization was flat below 20 μg/m3, with an increased risk of hospitalization between 20 to 40 μg/m3 followed by a decreasing risk above 40 μg/m3. However, confidence bands were wide above 40 μg/m3.
+
+Figure 4. Estimated Changes in Daily Unscheduled Hospitalizations (Per 100 000) for Respiratory Subcauses Associated With a Given Smoke Fine Particulate Matter (PM2.5) Concentration, Relative to 0, Experienced on the Same Day and Each of the Preceding 7 Days
+
+Lines are point estimates and shaded areas are 95% CIs, constructed using cluster robust standard errors.
+
+When analyzing California data only (Panel C in eFigures 1 to 13 in Supplement 1), a significant positive association was observed for cardiovascular hospitalizations at high smoke PM2.5 concentrations. Meanwhile stronger, but not statistically significant, decreases were observed at high smoke PM2.5 concentrations for nervous system and infectious disease hospitalizations.
+
+In sensitivity analyses with alternate spline knot placements and categorized smoke PM2.5 exposures, overall patterns and conclusions were found to be robust (Panels F-H in eFigures 1-13 in Supplement 1). In spline models fitted without restricting the exposure range, the shapes of the curves below 50 μg/m3 for many causes changed (Panels D and E in eFigures 1-13 in Supplement 1). These discrepancies are likely partly due to the extreme values of a small number of observed exposures above 50 μg/m3 (0.01% of county-days), which have large influence and lead to instability in the curves. When the binned exposure models were fitted with or without restricting the exposure range (Panels K and L in eFigures 1-13 in Supplement 1), patterns were generally consistent with our primary results. Conclusions from sensitivity analyses including data from November to December were consistent with the main analyses (Panel I in eFigures 1-13 in Supplement 1). Curves estimated via quasi-Poisson regression also generally resembled those from the main analyses (Panel J in eFigures 1-13 in Supplement 1).
+
+Discussion
+
+This study, to our knowledge the largest study of smoke PM2.5 and hospitalization to date, found strong evidence of a nonlinear association between daily, county-level smoke PM2.5 and respiratory hospitalizations and weaker but suggestive evidence for cardiovascular hospitalizations. In our respiratory and cardiovascular analyses, hospitalization rates were largely unrelated to smoke PM2.5 at levels less than 20 μg/m3, with a positive association observed at higher concentrations. For several other causes (injuries, neuropsychiatric disorders, and digestive system diseases), we observed modest, nonsignificant decreases in hospitalization rates associated with high smoke PM2.5.
+
+Nonlinearity in total PM2.5 concentration-response curves for certain outcomes, which has been widely reported,24,25,26,27,28,29 is often attributed to variability in particle compositions. Variability in particle composition may also partly explain nonlinear associations for smoke PM2.5. Recent literature has also identified biological mechanisms that may underpin nonlinearity in PM2.5-health associations.30 However, the nonlinearity detected in our estimated smoke PM2.5 concentration-response curves is likely due, at least in part, to health-protective behavioral changes that take place when the public is aware that smoke pollution concentrations are high. Previous studies have found that many individuals limit outdoor activity and seek information about protection from poor air quality during wildfire smoke episodes.13,31 This may explain the leveling off or decreases in curves at high concentrations. This phenomenon may also complicate comparisons of estimated toxicity of smoke PM2.5 relative to total PM2.5.
+
+Previous wildfire smoke epidemiologic studies have emerged primarily from the US and Australia and have largely investigated only a single year, state, or wildfire event. These studies have consistently observed associations between wildfire smoke and respiratory hospitalizations, while the evidence for associations with cardiovascular hospitalizations has been mixed.6,7,8 For respiratory, numerous studies have found strong positive associations with respiratory disease hospitalizations overall and with subcauses including asthma, chronic obstructive pulmonary disease, and pneumonia.32,33,34,35,36,37,38,39,40 Our findings, representing a larger and more diverse population, reinforce these previous findings and provide further insights about the shapes of concentration-response curves for respiratory hospitalization and smoke PM2.5. Our estimated curve was flat below 25 μg/m3 with an increasing trend between 25 to 40 μg/m3, and an apparent leveling off between 40 to 50 μg/m3. Evidence of similar nonlinearity was reported by Liu et al.32
+
+The association between wildfire smoke exposure and cardiovascular hospitalization is less well established, with previous research yielding mixed results. Most studies have found no association between wildfire smoke exposure and cardiovascular hospitalization overall,32,34,35,37,38,39 although a few have found positive associations.40,41 Mixed findings have also been reported for cardiovascular subcauses.33,34,37,39,42 Our findings offer weak but suggestive evidence of a nonlinear association between cardiovascular disease hospitalizations and smoke PM2.5 in older adults in the US, with curve shape and magnitude similar to those for respiratory hospitalizations but wider confidence bands.
+
+To our knowledge, only one prior study by Heft-Neal et al13 has undertaken a comparably wide-ranging investigation of smoke PM2.5 health burdens, focused on associations with cause-specific zip code-level emergency department visit rates in California from 2006 to 2017. They found that respiratory emergency department visits consistently increased with smoke PM2.5. In contrast, visits for other causes increased at lower concentrations of smoke PM2.5 but decreased at higher concentrations. Further investigation suggested that this decrease was attributable to health-protective behavioral responses to extreme smoke pollution. Here, in analyses of the entire western US and restricted to California, we only observed modest evidence of decreases in hospitalization rates at high smoke PM2.5 concentrations for a few causes. This may suggest that hospitalization outcomes are less dramatically impacted by behavioral modifications than emergency department visits.
+
+Strengths and Limitations
+
+Strengths of this work include the large population and long study period and the use of new machine learning–derived smoke-specific PM2.5 exposure estimates. However, this study has limitations. Despite reliance on state-of-the-art exposure measures, exposure measurement error is likely still present. Smoke-specific PM2.5 concentrations are challenging to estimate because they are not directly measured. Moreover, because intra-county pollution concentrations can vary considerably, county-level exposure measures are an imperfect proxy of the exposures experienced by residents of the county. The resulting exposure misclassification could bias estimated associations; yet it would likely result in bias toward the null.43 Our use of a time series analysis, which accounts for county-level time-invariant confounders through fixed effects and adjusts for numerous time-varying factors, is a strength; however, we cannot rule out the possibility of residual confounding. Because our data extend only through 2016, we were unable to incorporate information from more recent years during which western US wildfires have intensified. Additionally, due to the sparsity of county-level exposures greater than 50 μg/m3, we were unable to reliably characterize the associations at higher concentrations. Further research is needed to understand the effect of these extreme events.
+
+Conclusions
+
+In this cohort study of older adults in the US, exposure to high levels of smoke pollution was associated with an increase in hospitalizations for respiratory diseases. Findings for cardiovascular disease were not statistically significant, but suggest the need for further investigation. This information can be used by both policymakers and clinicians to design policies and guidelines to protect vulnerable older adults from the escalating health threats posed by wildfire smoke.
+
+Supplement 1. eAppendix 1. Smoke PM2.5 exposure
+
+eAppendix 2. Statistical models
+
+eAppendix 3. Sensitivity analyses
+
+eFigure 1. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for cardiovascular disease
+
+eFigure 2. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for respiratory disease
+
+eFigure 3. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for cancer
+
+eFigure 4. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for injury
+
+eFigure 5. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for neuropsychiatric disorders
+
+eFigure 6. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for blood diseases
+
+eFigure 7. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for digestive system diseases
+
+eFigure 8. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for endocrine disorders
+
+eFigure 9. Changes in unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for genitourinary diseases
+
+eFigure 10. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for infectious and parasitic diseases
+
+eFigure 11. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for musculoskeletal and connective tissue diseases
+
+eFigure 12. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for nervous system diseases
+
+eFigure 13. Changes in daily unscheduled hospitalizations per 100 000 as smoke PM2.5 concentration increases for skin and subcutaneous tissue diseases
+
+eFigure 14. Percentage of total unscheduled hospitalizations each subcause contributes to the respiratory disease broad cause
+
+eFigure 15. Point-wise derivatives of the estimated concentration-response curves for each outcome, and their 95% CIs
+
+eFigure 16. Main model results plotted on the same y-axis
+
+eFigure 17. Estimated changes in daily unscheduled hospitalizations (per 100 000) for 13 causes associated with a given smoke PM2.5 concentration, relative to 0, experienced on the same day and each of the preceding 7 days
+
+eTable 1. Average daily rate of hospitalization (per 100 000 population) for each cause among the study population and time-period
+
+eTable 2. Summary demographic information
+
+eTable 3. The P values from tests of residual autocorrelation for the primary model for each cause of hospitalization
+
+eTable 4. On-average change in rates of hospitalization for each cause (on both absolute and percent change scales) per 10 µg/m3 increase in smoke PM2.5 across the exposure range computed empirically from the nonlinear curve estimates in Figure 3
+
+Supplement 2. Data Sharing Statement
+
+
+References
+
+1 Dennison PE, Brewer SC, Arnold JD, Moritz MA. Large wildfire trends in the western United States, 1984–2011. Geophys Res Lett. 2014;41(8):2928-2933. doi:10.1002/2014GL059576
+2 Vose JM, Peterson DL, Patel-Weynand T. Effects of climatic variability and change on forest ecosystems: a comprehensive science synthesis for the US. US Department of Agriculture. Accessed March 20, 2025. https://research.fs.usda.gov/treesearch/42610
+3 McDuffie EE, Martin RV, Spadaro JV, . Source sector and fuel contributions to ambient PM2.5 and attributable mortality across multiple spatial scales. Nat Commun. 2021;12(1):3594. doi:10.1038/s41467-021-23853-y 34127654 PMC8203641
+4 Burke M, Childs ML, de la Cuesta B, . The contribution of wildfire to PM2.5 trends in the USA. Nature. 2023;622:761-766. doi:10.1038/s41586-023-06522-6 37730996
+5 Xu R, Yu P, Abramson MJ, . Wildfires, global climate change, and human health. N Engl J Med. 2020;383(22):2173-2181. doi:10.1056/NEJMsr2028985 33034960
+6 Liu JC, Pereira G, Uhl SA, Bravo MA, Bell ML. A systematic review of the physical health impacts from non-occupational exposure to wildfire smoke. Environ Res. 2015;136:120-132. doi:10.1016/j.envres.2014.10.015 25460628 PMC4262561
+7 Reid CE, Brauer M, Johnston FH, Jerrett M, Balmes JR, Elliott CT. Critical review of health impacts of wildfire smoke exposure. Environ Health Perspect. 2016;124(9):1334-1343. doi:10.1289/ehp.1409277 27082891 PMC5010409
+8 Gould CF, Heft-Neal S, Johnson M, Aguilera J, Burke M, Nadeau K. Health Effects of wildfire smoke exposure. Annu Rev Med. 2024;75:277-292. doi:10.1146/annurev-med-052422-020909 37738508 PMC12183787
+9 Chen G, Guo Y, Yue X, . Mortality risk attributable to wildfire-related PM2·5 pollution: a global time series study in 749 locations. Lancet Planet Health. 2021;5(9):e579-e587. doi:10.1016/S2542-5196(21)00200-X 34508679
+10 Holm SM, Miller MD, Balmes JR. Health effects of wildfire smoke in children and public health tools: a narrative review. J Expo Sci Environ Epidemiol. 2021;31(1):1-20. doi:10.1038/s41370-020-00267-4 32952154 PMC7502220
+11 Evans J, Bansal A, Schoenaker DAJM, Cherbuin N, Peek MJ, Davis DL. Birth outcomes, health, and health care needs of childbearing women following wildfire disasters: an integrative, state-of-the-science review. Environ Health Perspect. 2022;130(8):86001. doi:10.1289/EHP10544 35980335 PMC9387511
+12 Childs ML, Li J, Wen J, . Daily local-level estimates of ambient wildfire smoke PM2.5 for the contiguous US. Environ Sci Technol. 2022;56(19):13607-13621. doi:10.1021/acs.est.2c02934 36134580
+13 Heft-Neal S, Gould CF, Childs ML, . Emergency department visits respond nonlinearly to wildfire smoke. Proc Natl Acad Sci U S A. 2023;120(39):e2302409120. doi:10.1073/pnas.2302409120 37722035 PMC10523589
+14 Reid CE, Considine EM, Maestas MM, Li G. Daily PM2.5 concentration estimates by county, zip code, and census tract in 11 western states 2008-2018. Sci Data. 2021;8(1):112. doi:10.1038/s41597-021-00891-1 33875665 PMC8055869
+15 McClure CD, Jaffe DA. US particulate matter air quality improves except in wildfire-prone areas. Proc Natl Acad Sci U S A. 2018;115(31):7901-7906. doi:10.1073/pnas.1804353115 30012611 PMC6077721
+16 O’Dell K, Ford B, Fischer EV, Pierce JR. Contribution of wildland-fire smoke to US PM2.5 and its influence on recent trends. Environ Sci Technol. 2019;53(4):1797-1804. doi:10.1021/acs.est.8b05430 30681842
+17 Westerling AL, Gershunov A, Brown TJ, Cayan DR, Dettinger MD. Climate and wildfire in the western United States. Bull Am Meteorol Soc. 2003;84(5):595-604. doi:10.1175/BAMS-84-5-595
+18 Parks RM, Anderson GB, Nethery RC, Navas-Acien A, Dominici F, Kioumourtzoglou MA. Tropical cyclone exposure is associated with increased hospitalization rates in older adults. Nat Commun. 2021;12(1):1545. doi:10.1038/s41467-021-21777-1 33750775 PMC7943804
+19 Aggarwal S, Hu JK, Sullivan JA, Parks RM, Nethery RC. Severe flooding and cause-specific hospitalization in the United States. arXiv. Preprint posted online September 22, 2023. doi:10.48550/arXiv.2309.13142
+20 Healthcare cost and utilization project: clinical classifications software (CCS). Agency for Healthcare Quality and Research. Accessed March 20, 2025. https://hcup-us.ahrq.gov/toolssoftware/ccsr/ccs_refined.jsp
+21 Daly C, Bryant K. The PRISM climate and weather system—an introduction. Corvallis PRISM Clim Group. Accessed February 13, 2025. https://prism.oregonstate.edu/documents/PRISM_history_jun2013.pdf
+22 R Core Team. R: a language and environment for statistical computing. Accessed April 14, 2025. https://www.R-project.org/
+23 Bergé L. Efficient estimation of maximum likelihood models with multiple fixed-effects: the R package FENmlm. DEM Discussion Paper Series 18-13, Department of Economics at the University of Luxembourg. Accessed February 13, 2025. https://ideas.repec.org//p/luc/wpaper/18-13.html
+24 Cohen AJ, Brauer M, Burnett R, . Estimates and 25-year trends of the global burden of disease attributable to ambient air pollution: an analysis of data from the Global Burden of Diseases Study 2015. Lancet. 2017;389(10082):1907-1918. doi:10.1016/S0140-6736(17)30505-6 28408086 PMC5439030
+25 Burnett R, Chen H, Szyszkowicz M, . Global estimates of mortality associated with long-term exposure to outdoor fine particulate matter. Proc Natl Acad Sci U S A. 2018;115(38):9592-9597. doi:10.1073/pnas.1803222115 30181279 PMC6156628
+26 Pope CA III, Cropper M, Coggins J, Cohen A. Health benefits of air pollution abatement policy: role of the shape of the concentration-response function. J Air Waste Manag Assoc. 2015;65(5):516-522. doi:10.1080/10962247.2014.993004 25947311
+27 Vodonos A, Awad YA, Schwartz J. The concentration-response between long-term PM2.5 exposure and mortality: a meta-regression approach. Environ Res. 2018;166:677-689. doi:10.1016/j.envres.2018.06.021 30077140
+28 Apte JS, Marshall JD, Cohen AJ, Brauer M. Addressing global mortality from ambient PM2.5. Environ Sci Technol. 2015;49(13):8057-8066. doi:10.1021/acs.est.5b01236 26077815
+29 Burnett R, Cohen A. Relative risk functions for estimating excess mortality attributable to outdoor PM2.5 air pollution: evolution and state-of-the-art. Atmosphere. 2020;11(6):589. doi:10.3390/atmos11060589
+30 Shen F, Niu M, Chen H, . Nonlinear proinflammatory effect of short-term PM2.5 exposure: a potential role of lipopolysaccharide. J Environ Sci (China). 2024;136:292-300. doi:10.1016/j.jes.2022.10.021 37923439
+31 Burke M, Heft-Neal S, Li J, . Exposures and behavioural responses to wildfire smoke. Nat Hum Behav. 2022;6(10):1351-1361. doi:10.1038/s41562-022-01396-6 35798884
+32 Liu JC, Wilson A, Mickley LJ, . Wildfire-specific fine particulate matter and risk of hospital admissions in urban and rural counties. Epidemiology. 2017;28(1):77-85. doi:10.1097/EDE.0000000000000556 27648592 PMC5130603
+33 Delfino RJ, Brummel S, Wu J, . The relationship of respiratory and cardiovascular hospital admissions to the southern California wildfires of 2003. Occup Environ Med. 2009;66(3):189-197. doi:10.1136/oem.2008.041376 19017694 PMC4176821
+34 Morgan G, Sheppeard V, Khalaj B, . Effects of bushfire smoke on daily mortality and hospital admissions in Sydney, Australia. Epidemiology. 2010;21(1):47-55. doi:10.1097/EDE.0b013e3181c15d5a 19907335
+35 Johnston FH, Bailie RS, Pilotto LS, Hanigan IC. Ambient biomass smoke and cardio-respiratory hospital admissions in Darwin, Australia. BMC Public Health. 2007;7(1):240. doi:10.1186/1471-2458-7-240 17854481 PMC2220001
+36 Arbex MA, Martins LC, de Oliveira RC, . Air pollution from biomass burning and asthma hospital admissions in a sugar cane plantation area in Brazil. J Epidemiol Community Health. 2007;61(5):395-400. doi:10.1136/jech.2005.044743 17435205 PMC2465679
+37 Martin KL, Hanigan IC, Morgan GG, Henderson SB, Johnston FH. Air pollution from bushfires and their association with hospital admissions in Sydney, Newcastle and Wollongong, Australia 1994-2007. Aust N Z J Public Health. 2013;37(3):238-243. doi:10.1111/1753-6405.12065 23731106
+38 Henderson SB, Brauer M, Macnab YC, Kennedy SM. Three measures of forest fire smoke exposure and their associations with respiratory and cardiovascular health outcomes in a population-based cohort. Environ Health Perspect. 2011;119(9):1266-1271. doi:10.1289/ehp.1002288 21659039 PMC3230386
+39 Heaney A, Stowell JD, Liu JC, Basu R, Marlier M, Kinney P. Impacts of fine particulate matter from wildfire smoke on respiratory and cardiovascular health in California. GeoHealth. 2022;6(6):e2021GH000578. doi:10.1029/2021GH000578 PMC9166629 35795228
+40 Requia WJ, Amini H, Mukherjee R, Gold DR, Schwartz JD. Health impacts of wildfire-related air pollution in Brazil: a nationwide study of more than 2 million hospital admissions between 2008 and 2018. Nat Commun. 2021;12(1):6555. doi:10.1038/s41467-021-26822-7 34772927 PMC8589982
+41 Shirangi A, Lin T, Iva Nova I, . Exposure to fine particulate matter (PM2.5) during landscape fire events and the risk of cardiorespiratory emergency department attendances: a time-series study in Perth, Western Australia. J Epidemiol Community Health. 2022;76(9):809-818. doi:10.1136/jech-2021-218229 35853664
+42 Haikerwal A, Akram M, Del Monaco A, . Impact of fine particulate matter (PM2.5) exposure during wildfires on cardiovascular health outcomes. J Am Heart Assoc. 2015;4(7):e001653. doi:10.1161/JAHA.114.001653 26178402 PMC4608063
+43 Samoli E, Butland BK, Rodopoulou S, . The impact of measurement error in modeled ambient particles exposures on health effect estimates in multilevel analysis: a simulation study. Environ Epidemiol. 2020;4(3):e094. doi:10.1097/EE9.0000000000000094 32656489 PMC7319186

@@ -1,0 +1,164 @@
+{
+  "P1": {
+    "paper_id": "P1",
+    "title": "Effects of a Multimodal Transitional Care Intervention in Patients at High Risk of Readmission: The TARGET-READ Randomized Clinical Trial.",
+    "authors": "Donzé J, John G, Genné D, Mancinetti M, Gouveia A, Méan M, Bütikofer L, Aujesky D, Schnipper J.",
+    "doi": "10.1001/jamainternmed.2023.0791",
+    "pmcid": "PMC10152373",
+    "archive_version": "PMC10152373.1",
+    "license": "CC BY 4.0",
+    "license_statement": [
+      {
+        "url": "",
+        "text": "https://creativecommons.org/licenses/by/4.0/This is an open access article distributed under the terms of the CC-BY License."
+      }
+    ],
+    "source_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10152373.1/PMC10152373.1.txt",
+    "source_xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10152373.1/PMC10152373.1.xml",
+    "files": {
+      "fulltext/01-donze-2023.txt": {
+        "bytes": 44030,
+        "sha256": "2be3b8bb36d85d95cdc3237f555a03434100384f27149e0151b2c8b02ff5304a"
+      },
+      "fulltext/01-donze-2023.xml": {
+        "bytes": 106146,
+        "sha256": "d4011816964c4c6df397260b6bc99d5d4edb57f7f7cf9b4df4bedd1fabf30f95"
+      }
+    }
+  },
+  "P2": {
+    "paper_id": "P2",
+    "title": "Financial Incentives for Smoking Cessation Among Socioeconomically Disadvantaged Adults: A Randomized Clinical Trial.",
+    "authors": "Kendzor DE, Businelle MS, Frank-Pearce SG, Waring JJC, Chen S, Hébert ET, Swartz MD, Alexander AC, Sifat MS, Boozary LK, Wetter DW.",
+    "doi": "10.1001/jamanetworkopen.2024.18821",
+    "pmcid": "PMC11220567",
+    "archive_version": "PMC11220567.1",
+    "license": "CC BY 4.0",
+    "license_statement": [
+      {
+        "url": "",
+        "text": "https://creativecommons.org/licenses/by/4.0/This is an open access article distributed under the terms of the CC-BY License."
+      }
+    ],
+    "source_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11220567.1/PMC11220567.1.txt",
+    "source_xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11220567.1/PMC11220567.1.xml",
+    "files": {
+      "fulltext/02-kendzor-2024.txt": {
+        "bytes": 62145,
+        "sha256": "7768100be612df6e50db78a79483fec3e232ba57fe2ba77d56c42804dfc3965b"
+      },
+      "fulltext/02-kendzor-2024.xml": {
+        "bytes": 151293,
+        "sha256": "9c10cebee337ba3dbadfbda4ae096b7149cc3fcf3ed6b5af04b95cb95822b732"
+      }
+    }
+  },
+  "P3": {
+    "paper_id": "P3",
+    "title": "Exposure-response associations between chronic exposure to fine particulate matter and risks of hospital admission for major cardiovascular diseases: population based cohort study.",
+    "authors": "Wei Y, Feng Y, Danesh Yazdi M, Yin K, Castro E, Shtein A, Qiu X, Peralta AA, Coull BA, Dominici F, Schwartz JD.",
+    "doi": "10.1136/bmj-2023-076939",
+    "pmcid": "PMC10879983",
+    "archive_version": "PMC10879983.1",
+    "license": "CC BY-NC 4.0",
+    "license_statement": [
+      {
+        "url": "",
+        "text": "https://creativecommons.org/licenses/by-nc/4.0/This is an Open Access article distributed in accordance with the Creative Commons Attribution Non Commercial (CC BY-NC 4.0) license, which permits others to distribute, remix, adapt, build upon this work non-commercially, and license their derivative works on different terms, provided the original work is properly cited and the use is non-commercial. See: http://creativecommons.org/licenses/by-nc/4.0/."
+      }
+    ],
+    "source_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10879983.1/PMC10879983.1.txt",
+    "source_xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10879983.1/PMC10879983.1.xml",
+    "files": {
+      "fulltext/03-wei-2024.txt": {
+        "bytes": 61744,
+        "sha256": "981ac21971b5d90aae591cd35c2061f2f309e2257d68da43997a48ebea8b1bc0"
+      },
+      "fulltext/03-wei-2024.xml": {
+        "bytes": 112649,
+        "sha256": "32eac6f418bc31b1d6c955234e08c94426e7433ca6c3e9aa7c990eba31e5f158"
+      }
+    }
+  },
+  "P4": {
+    "paper_id": "P4",
+    "title": "Wildfire Smoke Exposure and Cause-Specific Hospitalization in Older Adults.",
+    "authors": "Vega SL, Childs ML, Aggarwal S, Nethery RC.",
+    "doi": "10.1001/jamanetworkopen.2025.7956",
+    "pmcid": "PMC12044514",
+    "archive_version": "PMC12044514.1",
+    "license": "CC BY 4.0",
+    "license_statement": [
+      {
+        "url": "",
+        "text": "https://creativecommons.org/licenses/by/4.0/This is an open access article distributed under the terms of the CC-BY License."
+      }
+    ],
+    "source_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12044514.1/PMC12044514.1.txt",
+    "source_xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12044514.1/PMC12044514.1.xml",
+    "files": {
+      "fulltext/04-vega-2025.txt": {
+        "bytes": 45567,
+        "sha256": "619940e141b47c1f1e7846264d4bd242984a1f3adff25018cde2452fb83d0481"
+      },
+      "fulltext/04-vega-2025.xml": {
+        "bytes": 93748,
+        "sha256": "22aa85177bbbe163ef92b012a53eb810a1d9f091a54a3be064ec4c0f1b3d1664"
+      }
+    }
+  },
+  "P5": {
+    "paper_id": "P5",
+    "title": "Ambient heat and risks of emergency department visits among adults in the United States: time stratified case crossover study.",
+    "authors": "Sun S, Weinberger KR, Nori-Sarma A, Spangler KR, Sun Y, Dominici F, Wellenius GA.",
+    "doi": "10.1136/bmj-2021-065653",
+    "pmcid": "PMC9397126",
+    "archive_version": "PMC9397126.1",
+    "license": "CC BY 4.0",
+    "license_statement": [
+      {
+        "url": "",
+        "text": "https://creativecommons.org/licenses/by/4.0/This is an Open Access article distributed in accordance with the terms of the Creative Commons Attribution (CC BY 4.0) license, which permits others to distribute, remix, adapt and build upon this work, for commercial use, provided the original work is properly cited. See: http://creativecommons.org/licenses/by/4.0/."
+      }
+    ],
+    "source_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9397126.1/PMC9397126.1.txt",
+    "source_xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9397126.1/PMC9397126.1.xml",
+    "files": {
+      "fulltext/05-sun-2021.txt": {
+        "bytes": 55979,
+        "sha256": "ac243df0a793798e9129d418b26069a5d4c702fbe7a1461a743f2a5f87ebd1e7"
+      },
+      "fulltext/05-sun-2021.xml": {
+        "bytes": 115745,
+        "sha256": "ceda4f69c880b63a5f61e9bd89f3607c95e3ed4e799be71ba935b382e1e33abc"
+      }
+    }
+  },
+  "P6": {
+    "paper_id": "P6",
+    "title": "Comparative Effectiveness and Safety of Oral Anticoagulants by Dementia Status in Older Patients With Atrial Fibrillation.",
+    "authors": "Lin KJ, Singer DE, Bykov K, Bessette LG, Mastrorilli JM, Cervone A, Kim DH.",
+    "doi": "10.1001/jamanetworkopen.2023.4086",
+    "pmcid": "PMC10051113",
+    "archive_version": "PMC10051113.1",
+    "license": "CC BY 4.0",
+    "license_statement": [
+      {
+        "url": "",
+        "text": "https://creativecommons.org/licenses/by/4.0/This is an open access article distributed under the terms of the CC-BY License."
+      }
+    ],
+    "source_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10051113.1/PMC10051113.1.txt",
+    "source_xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10051113.1/PMC10051113.1.xml",
+    "files": {
+      "fulltext/06-lin-2023.txt": {
+        "bytes": 70785,
+        "sha256": "4880cb231c1587c1da853ae2046d14846036c55aa837047ebdc9e676cd26fb29"
+      },
+      "fulltext/06-lin-2023.xml": {
+        "bytes": 181253,
+        "sha256": "c0b126ca873d7b99dc64dc783200a927315aaab33b3d8743671e54d51ed76e21"
+      }
+    }
+  }
+}
