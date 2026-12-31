@@ -1,7 +1,5 @@
 # Assignments and grading {.unnumbered #assignments}
 
-Both assignments build toward your [Research Incubator](research-incubator.html) project. You’ll earn 60 points for team work and 40 for your individual contributions. We assess material you have studied and practiced in class.
-
 | Assessment | Due | Team | Individual | Total |
 |:---|:---|---:|---:|---:|
 | [Assignment 1](#assignment-1) | Week 5 | 15 | 10 | **25** |
@@ -10,38 +8,36 @@ Both assignments build toward your [Research Incubator](research-incubator.html)
 | [Attendance and participation](#participation) | Weekly | 0 | 10 | **10** |
 | **Total** | | **60** | **40** | **100** |
 
-## Assignment 1 · Study protocol and appraisal {- #assignment-1}
+Upload assignments before 8 p.m. on the due date. Late penalties apply.
 
-**Week 5 · Modules 1–4**
+## Assignment 1 · Week 5 {- #assignment-1}
 
-**Team protocol (15 points).** Compare three or four studies relevant to your question. Identify a gap, define your population, treatment, comparator, outcome and follow-up period, then state the causal effect you want to estimate. Draw a causal diagram, justify the adjustment set and describe the assumptions your comparison requires. Estimation comes later.
+**Team protocol · Modules 1–4.** Compare 3–4 studies and identify a gap. Define the population, treatment, comparator, outcome, timing and target effect. Draw a causal diagram and justify your adjustment set and assumptions. Save estimation for Assignment 2.
 
-**Individual appraisal (10 points).** Rank two papers from the [six-study reading pool](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies) by the end of Week 2. Timothy will confirm your paper. It can cover a different topic from your project. In **400 words or fewer**, describe the research question and design, explain one assumption needed for a causal interpretation, identify a specific threat and draw one lesson for your team. Cite the study and submit your appraisal individually.
+**Individual appraisal · 400 words maximum.** Rank two [papers](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies) by the end of Week 2. Timothy will confirm your paper. Cite it and describe its question, design, one causal assumption, one threat and one lesson for your team.
 
-## Assignment 2 · Analysis and interpretation {- #assignment-2}
+## Assignment 2 · Week 8 {- #assignment-2}
 
-**Week 8 · Through Module 6**
+**Team memo · Modules 1–6.** Apply one method practiced in class. Record the file version, sample, comparison and settings. Report the estimate, units and uncertainty. Explain changes to your protocol.
 
-**Team memo (15 points).** Use the workshop to check the analysis against your protocol. Document the sample, file version, comparison and settings. Apply one method practiced in class and report the estimate with its units and uncertainty. Explain any change from the original protocol.
+**Individual interpretation.** Explain the decision, key assumptions and uncertainty. Describe one baseline effect modifier and one possible pathway. Discuss both conceptually.
 
-**Individual interpretation (10 points).** Explain what the result means for the decision, which assumptions matter most and what remains uncertain. Consider a baseline characteristic that could modify the effect and a possible pathway linking treatment to outcome. A conceptual explanation is enough. Module 7 is outside the scope of this assignment.
+## Peer review · Week 9 {- #peer-review}
 
-## Week 9 · Peer review {- #peer-review}
+Exchange drafts. Identify one strength, one threat and one revision. Reproduce the main result and revise the report. This workshop is ungraded.
 
-Exchange report drafts. Identify one strength, one threat to the conclusion and one specific revision. Check that a teammate can reproduce the main result from the saved inputs, settings and outputs. Use the feedback to revise your report. This workshop carries no separate grade.
-
-## Week 10 · Research symposium {- #symposium}
+## Research symposium · Week 10 {- #symposium}
 
 <!--
 > Slides: [**Final Project Overview**](slides/final-project.pdf)
 -->
 
-**Team report (30 points).** Write a scientific manuscript for researchers or a professional decision report for a stakeholder. In either format, connect the decision to your study design, findings, uncertainty and limitations. Explain what the evidence supports, even if the result is inconclusive.
+**Team report.** Submit a scientific manuscript or professional decision report (8 pages maximum, excluding references and appendices). Use the [causal checklist](the-complete-causal-credibility-checklist.html) to connect the evidence to a decision. One practiced method and a conceptual discussion of subgroups and mediation are sufficient.
 
-**Individual presentation and defense (10 points).** Each team member presents part of the study and answers a question about the design, analysis or interpretation.
+**Individual defense.** Each team has 10 minutes to present and about 4 minutes for questions. Every member speaks and answers a question.
 
-**Submission.** Include the final report, presentation, protocol, diagram, data documentation, analysis record and outputs in your [private team repository](setup.html#github). Submit the repository URL and final commit identifier through the course submission channel.
+**Submission.** Save the README, report, presentation, protocol, diagram, data documentation, analysis steps and outputs in the [private repository](setup.html#github). Submit its URL and final commit ID through the course submission channel.
 
 ## Attendance and participation {- #participation}
 
-Attendance is mandatory. Timothy records attendance and participation throughout the quarter. Contribute to Mentimeter polls, class discussions and team workshops. Poll participation counts toward engagement, and incorrect answers carry no penalty.
+Attendance is mandatory. Timothy records attendance and participation in polls, discussion and workshops. Poll accuracy carries no points.

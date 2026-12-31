@@ -182,7 +182,8 @@
 }
 .book #section-.normal #schedule table td:first-child { color: var(--teal); font-weight: 700; text-align: center; }
 .book #section-.normal #schedule table td:nth-child(2) { width: 38%; }
-.book #section-.normal #tracks table td:first-child { width: 35%; }
+.book #section-.normal #tracks table td:first-child { width: 27%; }
+.book #section-.normal #tracks table td:last-child { white-space: nowrap; }
 .book #section-.normal #the-complete-causal-credibility-checklist li { padding-left: .5em; margin-bottom: 1.2em; }
 .book #section-.normal #the-complete-causal-credibility-checklist li::marker { color: var(--teal); font-weight: 700; }
 /* Module reading lists and project links share the same compact layout. */
@@ -242,34 +243,7 @@
   .book #section-.normal h2 { font-size: 1.3em; }
   .book #section-.normal table { display: block; overflow-x: auto; font-size: .9em; }
   .book #section-.normal table tr :is(td,th) { padding: .65em .4em; }
-  /* Module reading lists and project links share the same compact layout. */
-.book #section-.normal .module-links h2 {
-  margin: 1.55em 0 .65em;
-  padding-top: .95em;
-  font-size: .86em;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: var(--teal);
-  text-transform: uppercase;
-}
-.book #section-.normal .module-links ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.book #section-.normal .module-links li {
-  margin: .55em 0;
-  line-height: 1.45;
-}
-.book #section-.normal .module-links li p { margin: 0; }
-.book #section-.normal .module-links .citation-info {
-  display: block;
-  margin-top: .12em;
-  color: var(--muted);
-  font-size: .9em;
-}
-.book #section-.normal .module-links .readings li { margin: .85em 0; }
-.book #section-.normal .r-lab { padding: 0 .8em; }
+  .book #section-.normal .r-lab { padding: 0 .8em; }
   .course-actions { gap: .8em; }
   .book #section-.normal #schedule table :is(tbody,tr) { display: block; }
   .book #section-.normal #schedule table thead {

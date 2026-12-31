@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=e25905e026b6" type="text/css" />
+<link rel="stylesheet" href="style.css?v=df093fa624d2" type="text/css" />
 </head>
 
 <body>
@@ -141,27 +141,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Course overview</a>
 <ul>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#schedule"><i class="fa fa-check"></i>Weekly schedule</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#office-hours"><i class="fa fa-check"></i>Teaching team and office hours</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#office-hours"><i class="fa fa-check"></i>Teaching team</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#tools"><i class="fa fa-check"></i>Readings and tools</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#student-resources"><i class="fa fa-check"></i>Student resources</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="setup.html"><a href="setup.html"><i class="fa fa-check"></i>Getting started</a>
 <ul>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#github"><i class="fa fa-check"></i>Set up your team repository</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#browser-tools"><i class="fa fa-check"></i>Work in your browser</a></li>
+<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#github"><i class="fa fa-check"></i>Team repository</a></li>
+<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#browser-tools"><i class="fa fa-check"></i>Study tools</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html"><i class="fa fa-check"></i>Causal Research Incubator</a>
 <ul>
 <li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#tracks"><i class="fa fa-check"></i>Research tracks</a></li>
-<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#pm25"><i class="fa fa-check"></i>Comparing counties by PM₂.₅ exposure</a></li>
-<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#study-design"><i class="fa fa-check"></i>From a question to a study</a></li>
+<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#study-design"><i class="fa fa-check"></i>Study design</a></li>
+<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#pm25"><i class="fa fa-check"></i>PM₂.₅ exposure groups</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html"><i class="fa fa-check"></i>Assignments and grading</a>
 <ul>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-1"><i class="fa fa-check"></i>Assignment 1 · Study protocol and appraisal</a></li>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-2"><i class="fa fa-check"></i>Assignment 2 · Analysis and interpretation</a></li>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#peer-review"><i class="fa fa-check"></i>Week 9 · Peer review</a></li>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#symposium"><i class="fa fa-check"></i>Week 10 · Research symposium</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-1"><i class="fa fa-check"></i>Assignment 1 · Week 5</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-2"><i class="fa fa-check"></i>Assignment 2 · Week 8</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#peer-review"><i class="fa fa-check"></i>Peer review · Week 9</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#symposium"><i class="fa fa-check"></i>Research symposium · Week 10</a></li>
 <li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#participation"><i class="fa fa-check"></i>Attendance and participation</a></li>
 </ul></li>
 <li class="chapter" data-level="1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html"><i class="fa fa-check"></i><b>1</b> Foundations of Causal Thinking</a></li>
@@ -219,47 +219,29 @@ Tools and assignments
 <summary>
 Optional R programming
 </summary>
-<p><strong>Compare the overall and subgroup effects</strong></p>
-<p>In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. Compare the overall average treatment effect (ATE) with the conditional average treatment effects (CATEs) by age group.</p>
-<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="effect-modification-and-mediation.html#cb38-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb38-2"><a href="effect-modification-and-mediation.html#cb38-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
-<span id="cb38-3"><a href="effect-modification-and-mediation.html#cb38-3" tabindex="-1"></a>age_group <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;Young&quot;</span>, <span class="st">&quot;Old&quot;</span>), n, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>))</span>
-<span id="cb38-4"><a href="effect-modification-and-mediation.html#cb38-4" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fl">0.5</span>)  <span class="co"># Randomized treatment (no confounding)</span></span>
-<span id="cb38-5"><a href="effect-modification-and-mediation.html#cb38-5" tabindex="-1"></a><span class="co"># Effect is +5 for young, -5 for old → ATE ≈ 0</span></span>
-<span id="cb38-6"><a href="effect-modification-and-mediation.html#cb38-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> W <span class="sc">*</span> (age_group <span class="sc">==</span> <span class="st">&quot;Young&quot;</span>) <span class="sc">-</span> <span class="dv">5</span> <span class="sc">*</span> W <span class="sc">*</span> (age_group <span class="sc">==</span> <span class="st">&quot;Old&quot;</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">5</span>)</span>
-<span id="cb38-7"><a href="effect-modification-and-mediation.html#cb38-7" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(age_group, W, Y)</span>
-<span id="cb38-8"><a href="effect-modification-and-mediation.html#cb38-8" tabindex="-1"></a></span>
-<span id="cb38-9"><a href="effect-modification-and-mediation.html#cb38-9" tabindex="-1"></a><span class="co"># Overall ATE</span></span>
-<span id="cb38-10"><a href="effect-modification-and-mediation.html#cb38-10" tabindex="-1"></a>ate <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb38-11"><a href="effect-modification-and-mediation.html#cb38-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Overall ATE:&quot;</span>, <span class="fu">round</span>(ate, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb38-12"><a href="effect-modification-and-mediation.html#cb38-12" tabindex="-1"></a></span>
-<span id="cb38-13"><a href="effect-modification-and-mediation.html#cb38-13" tabindex="-1"></a><span class="co"># CATE by subgroup</span></span>
-<span id="cb38-14"><a href="effect-modification-and-mediation.html#cb38-14" tabindex="-1"></a>cate_young <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> df<span class="sc">$</span>age_group <span class="sc">==</span> <span class="st">&quot;Young&quot;</span>]) <span class="sc">-</span></span>
-<span id="cb38-15"><a href="effect-modification-and-mediation.html#cb38-15" tabindex="-1"></a>              <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> df<span class="sc">$</span>age_group <span class="sc">==</span> <span class="st">&quot;Young&quot;</span>])</span>
-<span id="cb38-16"><a href="effect-modification-and-mediation.html#cb38-16" tabindex="-1"></a>cate_old <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> df<span class="sc">$</span>age_group <span class="sc">==</span> <span class="st">&quot;Old&quot;</span>]) <span class="sc">-</span></span>
-<span id="cb38-17"><a href="effect-modification-and-mediation.html#cb38-17" tabindex="-1"></a>            <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> df<span class="sc">$</span>age_group <span class="sc">==</span> <span class="st">&quot;Old&quot;</span>])</span>
-<span id="cb38-18"><a href="effect-modification-and-mediation.html#cb38-18" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;CATE (Young):&quot;</span>, <span class="fu">round</span>(cate_young, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb38-19"><a href="effect-modification-and-mediation.html#cb38-19" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;CATE (Old):&quot;</span>, <span class="fu">round</span>(cate_old, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="effect-modification-and-mediation.html#cb39-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb39-2"><a href="effect-modification-and-mediation.html#cb39-2" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb39-3"><a href="effect-modification-and-mediation.html#cb39-3" tabindex="-1"></a>  <span class="at">Group =</span> <span class="fu">c</span>(<span class="st">&quot;Overall&quot;</span>, <span class="st">&quot;Young&quot;</span>, <span class="st">&quot;Old&quot;</span>),</span>
-<span id="cb39-4"><a href="effect-modification-and-mediation.html#cb39-4" tabindex="-1"></a>  <span class="at">Effect =</span> <span class="fu">c</span>(ate, cate_young, cate_old)</span>
-<span id="cb39-5"><a href="effect-modification-and-mediation.html#cb39-5" tabindex="-1"></a>)</span>
-<span id="cb39-6"><a href="effect-modification-and-mediation.html#cb39-6" tabindex="-1"></a>effects<span class="sc">$</span>Group <span class="ot">&lt;-</span> <span class="fu">factor</span>(effects<span class="sc">$</span>Group, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Young&quot;</span>, <span class="st">&quot;Overall&quot;</span>, <span class="st">&quot;Old&quot;</span>))</span>
-<span id="cb39-7"><a href="effect-modification-and-mediation.html#cb39-7" tabindex="-1"></a><span class="fu">ggplot</span>(effects, <span class="fu">aes</span>(<span class="at">x =</span> Group, <span class="at">y =</span> Effect, <span class="at">fill =</span> Group)) <span class="sc">+</span></span>
-<span id="cb39-8"><a href="effect-modification-and-mediation.html#cb39-8" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb39-9"><a href="effect-modification-and-mediation.html#cb39-9" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb39-10"><a href="effect-modification-and-mediation.html#cb39-10" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;Young&quot;</span> <span class="ot">=</span> <span class="st">&quot;#1f77b4&quot;</span>, <span class="st">&quot;Overall&quot;</span> <span class="ot">=</span> <span class="st">&quot;gray50&quot;</span>, <span class="st">&quot;Old&quot;</span> <span class="ot">=</span> <span class="st">&quot;#d62728&quot;</span>)) <span class="sc">+</span></span>
-<span id="cb39-11"><a href="effect-modification-and-mediation.html#cb39-11" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Treatment Effect by Subgroup&quot;</span>,</span>
-<span id="cb39-12"><a href="effect-modification-and-mediation.html#cb39-12" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">&quot;Overall and age-specific differences in health scores&quot;</span>,</span>
-<span id="cb39-13"><a href="effect-modification-and-mediation.html#cb39-13" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Estimated Effect&quot;</span>, <span class="at">x =</span> <span class="st">&quot;&quot;</span>) <span class="sc">+</span></span>
-<span id="cb39-14"><a href="effect-modification-and-mediation.html#cb39-14" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb39-15"><a href="effect-modification-and-mediation.html#cb39-15" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><strong>Reweight the subgroup estimates</strong></p>
-<p>Keep the estimated group effects fixed. Recalculate the population average as you change the proportion of younger adults.</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="effect-modification-and-mediation.html#cb40-1" tabindex="-1"></a>share_young <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>)</span>
-<span id="cb40-2"><a href="effect-modification-and-mediation.html#cb40-2" tabindex="-1"></a>weighted_effect <span class="ot">&lt;-</span> share_young <span class="sc">*</span> cate_young <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> share_young) <span class="sc">*</span> cate_old</span>
-<span id="cb40-3"><a href="effect-modification-and-mediation.html#cb40-3" tabindex="-1"></a><span class="fu">data.frame</span>(share_young, weighted_effect)</span></code></pre></div>
+<p><strong>Average and subgroup effects</strong></p>
+<p>In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. How can an overall estimate near zero hide both effects?</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="effect-modification-and-mediation.html#cb22-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb22-2"><a href="effect-modification-and-mediation.html#cb22-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb22-3"><a href="effect-modification-and-mediation.html#cb22-3" tabindex="-1"></a>younger <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb22-4"><a href="effect-modification-and-mediation.html#cb22-4" tabindex="-1"></a>treated <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb22-5"><a href="effect-modification-and-mediation.html#cb22-5" tabindex="-1"></a>score <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> treated <span class="sc">*</span> <span class="fu">ifelse</span>(younger, <span class="dv">5</span>, <span class="sc">-</span><span class="dv">5</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">5</span>)</span>
+<span id="cb22-6"><a href="effect-modification-and-mediation.html#cb22-6" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="effect-modification-and-mediation.html#cb22-7" tabindex="-1"></a>effect <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
+<span id="cb22-8"><a href="effect-modification-and-mediation.html#cb22-8" tabindex="-1"></a>  <span class="fu">mean</span>(score[group <span class="sc">&amp;</span> treated]) <span class="sc">-</span> <span class="fu">mean</span>(score[group <span class="sc">&amp;</span> <span class="sc">!</span>treated])</span>
+<span id="cb22-9"><a href="effect-modification-and-mediation.html#cb22-9" tabindex="-1"></a>}</span>
+<span id="cb22-10"><a href="effect-modification-and-mediation.html#cb22-10" tabindex="-1"></a>young <span class="ot">&lt;-</span> <span class="fu">effect</span>(younger)</span>
+<span id="cb22-11"><a href="effect-modification-and-mediation.html#cb22-11" tabindex="-1"></a>old <span class="ot">&lt;-</span> <span class="fu">effect</span>(<span class="sc">!</span>younger)</span>
+<span id="cb22-12"><a href="effect-modification-and-mediation.html#cb22-12" tabindex="-1"></a>overall <span class="ot">&lt;-</span> <span class="fu">mean</span>(score[treated]) <span class="sc">-</span> <span class="fu">mean</span>(score[<span class="sc">!</span>treated])</span>
+<span id="cb22-13"><a href="effect-modification-and-mediation.html#cb22-13" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Younger =</span> young, <span class="at">Overall =</span> overall, <span class="at">Older =</span> old)</span>
+<span id="cb22-14"><a href="effect-modification-and-mediation.html#cb22-14" tabindex="-1"></a><span class="fu">round</span>(effects, <span class="dv">2</span>)</span>
+<span id="cb22-15"><a href="effect-modification-and-mediation.html#cb22-15" tabindex="-1"></a><span class="fu">barplot</span>(effects, <span class="at">ylab =</span> <span class="st">&quot;Estimated effect (points)&quot;</span>)</span>
+<span id="cb22-16"><a href="effect-modification-and-mediation.html#cb22-16" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>)</span></code></pre></div>
+<p><strong>Changing the population mix</strong></p>
+<p>Keep the subgroup estimates fixed. How does the population average change as the share of younger adults rises?</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="effect-modification-and-mediation.html#cb23-1" tabindex="-1"></a>share_young <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>)</span>
+<span id="cb23-2"><a href="effect-modification-and-mediation.html#cb23-2" tabindex="-1"></a>average <span class="ot">&lt;-</span> share_young <span class="sc">*</span> young <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> share_young) <span class="sc">*</span> old</span>
+<span id="cb23-3"><a href="effect-modification-and-mediation.html#cb23-3" tabindex="-1"></a><span class="fu">data.frame</span>(share_young, average)</span></code></pre></div>
 </details>
 </div>
             </section>

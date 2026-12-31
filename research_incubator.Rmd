@@ -1,45 +1,41 @@
 # Causal Research Incubator {.unnumbered #research-incubator}
 
-Your team of **three or four** will study one health decision throughout the quarter. Who would use the result, and what might they do differently? Choose a track, read its study brief and refine one of the questions below or propose your own.
+Choose a track and a health decision. Each brief links to the data, definitions and readings.
 
 ## Research tracks {- #tracks}
 
-Each track links to the study brief, readings, variable definitions and research files. The CSV column opens the smaller file for the classroom app. On GitHub, choose **Download raw file**.
+| Study brief | Exposure or offer | Outcome | Data |
+|:---|:---|:---|:---|
+| [1. Air pollution](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution) | 2018 total PM₂.₅ | 2019 emergency visits | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv){aria-label="Open the Air pollution and healthcare use CSV on GitHub"} |
+| [2. Wildfire smoke](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) | 2018 wildfire PM₂.₅ | 2019 asthma discharges | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv){aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub"} |
+| [3. Extreme heat](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/03-extreme-heat) | Days of extreme heat | Inpatient stays | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/03-extreme-heat/no_code.csv){aria-label="Open the Extreme heat and health disparities CSV on GitHub"} |
+| [4. Maternal health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health) | 2018 total PM₂.₅ | 2019 preterm births | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv){aria-label="Open the Environmental exposures and maternal health CSV on GitHub"} |
+| [5. Healthcare access](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access) | Primary care supply | Preventable stays | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv){aria-label="Open the Healthcare access and preventable hospital stays CSV on GitHub"} |
+| [6. Camden](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/06-camden-hotspotting) | Care coordination offer | 180-day readmission | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/06-camden-hotspotting/no_code.csv){aria-label="Open the Camden care coordination CSV on GitHub"} |
+| [7. Smoking cessation](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/07-smoking-cessation) | Savings account offer | Verified abstinence at 12 months | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv){aria-label="Open the Smoking cessation incentives CSV on GitHub"} |
+| [8. SUPPORT (age 65+)](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/08-personalized-medicine) | Right-heart catheterization | 30-day mortality | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv){aria-label="Open the SUPPORT (age 65+) CSV on GitHub"} |
 
-| Track | Starting question | Data |
-|:---|:---|:---|
-| [Air pollution and healthcare use](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution) | How do 2019 emergency department visit rates differ between counties above and at or below 9 µg/m³ of total PM₂.₅ in 2018? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv){aria-label="Open the Air pollution and healthcare use CSV on GitHub"} |
-| [Wildfire smoke and respiratory health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) | How do 2019 asthma inpatient discharge rates differ with 2018 wildfire smoke exposure? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv){aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub"} |
-| [Extreme heat and health disparities](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/03-extreme-heat) | How does the burden of extreme heat relate to hospital use across counties? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/03-extreme-heat/no_code.csv){aria-label="Open the Extreme heat and health disparities CSV on GitHub"} |
-| [Environmental exposures and maternal health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health) | How does the percentage of preterm births in 2019 vary with county PM₂.₅ exposure in 2018? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv){aria-label="Open the Environmental exposures and maternal health CSV on GitHub"} |
-| [Healthcare access and preventable hospital stays](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access) | Do counties with fewer primary care providers have more preventable hospital stays? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv){aria-label="Open the Healthcare access and preventable hospital stays CSV on GitHub"} |
-| [Camden care coordination](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/06-camden-hotspotting) | Did offering intensive care coordination reduce readmissions within 180 days? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/06-camden-hotspotting/no_code.csv){aria-label="Open the Camden care coordination CSV on GitHub"} |
-| [Smoking cessation incentives](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/07-smoking-cessation) | Did offering a commitment savings account increase verified smoking cessation after a year? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv){aria-label="Open the Smoking cessation incentives CSV on GitHub"} |
-| [Personalized medicine (SUPPORT)](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/08-personalized-medicine) | How did 30-day mortality differ among critically ill older adults who did and did not undergo right-heart catheterization? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv){aria-label="Open the Personalized medicine (SUPPORT) CSV on GitHub"} |
+For the [Causal Inference app](https://causalapp.streamlit.app/), select **CSV → Download raw file**. The classroom file contains complete cases. The research file retains additional variables and missing values.
 
-## Comparing counties by PM₂.₅ exposure {- #pm25}
+## Study design {- #study-design}
 
-For Tracks 1 and 4, use the modeled **2018 annual mean total PM₂.₅** for each county. The variable `pm25_mean_gt9` equals 1 above 9 µg/m³ and 0 at or below 9 µg/m³. A value of exactly 9 belongs in the comparison group.
+- **Tracks 1–5.** Each row is a county. Consider shared exposures across counties. County rates alone cannot establish individual effects.
+- **Tracks 6–7.** The studies randomized offers. Distinguish assignment from uptake.
+- **Track 8.** Treatment was observational. Consider why clinicians chose catheterization.
+
+Define eligibility, both strategies, time zero, follow-up and the target effect. Use your diagram to choose covariates. Check exclusions and overlap before estimating.
+
+## PM₂.₅ exposure groups {- #pm25}
+
+Tracks 1 and 4 use the modeled 2018 county mean for total PM₂.₅. The variable `pm25_mean_gt9` equals 1 above 9 µg/m³ and 0 otherwise for observed values.
 
 | Classroom file | Above 9 µg/m³ | At or below 9 µg/m³ | 2019 outcome |
 |:---|---:|---:|:---|
-| 1. Air pollution and healthcare use | 51 | 3,051 | Emergency department visits per 1,000 Original Medicare beneficiaries |
-| 4. Maternal health | 27 | 547 | Percentage of births before 37 completed weeks among births with known gestational status |
+| 1. Air pollution | 51 | 3,051 | Emergency visits per 1,000 Original Medicare beneficiaries |
+| 4. Maternal health | 27 | 547 | Births before 37 completed weeks as a percentage of births with known gestational status |
 
-**Check overlap before estimating an effect.** Only a few counties are above 9. If you group counties by baseline poverty, do you still have counties on both sides of the cutoff in each group?
+Few counties exceed 9. Check overlap within subgroups. The [EPA annual standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) averages three years. One modeled year cannot establish attainment or a safe exposure level.
 
-The [EPA primary annual PM₂.₅ standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) is 9.0 µg/m³, averaged over three years. We use that level for a single year of modeled county data. This comparison cannot establish regulatory attainment or a safe exposure level.
+**Track 2** compares wildfire PM₂.₅ at or above 0.5 µg/m³ with levels below 0.5 µg/m³.
 
-**Track 2 measures wildfire smoke separately.** Its exposure includes only PM₂.₅ attributed to wildfires. The classroom file compares counties at or above 0.5 µg/m³ of wildfire PM₂.₅ with those below 0.5 µg/m³.
-
-## From a question to a study {- #study-design}
-
-**Define the comparison.** Write down who is eligible, when follow-up starts, which two strategies or exposure levels you will compare, and when and how you will measure the outcome. For a randomized offer, distinguish receiving the offer from taking it up.
-
-**Check what one row represents.** The first five tracks describe counties. Conclusions about county rates may differ from conclusions about individual patients. The Camden and smoking cessation tracks use randomized offers. SUPPORT is observational, so consider why some patients received the procedure.
-
-**Choose the file that fits the question.** The classroom CSV uses one row per unit, a binary treatment, an outcome and candidate baseline variables. It includes complete cases for that example. Check whom it excludes. The broader research file preserves additional variables and missing values. Document changes to the population or contrast. The example cutoffs are teaching choices.
-
-**Explain your analysis.** Use your diagram to choose covariates. Check whether both comparison groups are represented across the relevant baseline characteristics. For county data, consider how neighboring counties might share exposures and how that could affect uncertainty.
-
-[Open the full data documentation](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator) · [Set up your team repository](setup.html#github) · [Review the assignments](assignments.html)
+[Data documentation](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator) · [Team repository](setup.html#github) · [Assignments](assignments.html)

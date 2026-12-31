@@ -1,63 +1,71 @@
 # M235 Causal Research Incubator
-## Causal Inference for Evidence-Based Decision Making in Health
 
-Choose a real health question. Review existing evidence, develop a study design and DAG, define a causal estimand and its identification assumptions, assess data and overlap, analyze, critique, and communicate results. Your final product may be a scientific manuscript or a professional decision report. The datasets below support research and practical evidence assessment; they do not prescribe an answer, guarantee unconfoundedness, or guarantee a publishable finding.
+Choose a track, identify a decision and compare 3–4 relevant studies. Use your team’s evidence review to define a question the data can address.
 
 ## Assignment 1 reading pool
 
-[Choose one of six studies for the individual critical appraisal](peer-review-studies/). Full article texts and formatted reading links are included.
+Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 2. Timothy will confirm one. Your team chooses its own studies separately.
 
 ## Research tracks
 
-| Track | Materials |
+| Study brief and files | Design |
 | --- | --- |
-| 1. [Air pollution and healthcare utilization](01-air-pollution/) | Validated research and no-code files |
-| 2. [Wildfire smoke and respiratory health](02-wildfire-smoke/) | Validated research and no-code files |
-| 3. [Extreme heat and health disparities](03-extreme-heat/) | Validated research and no-code files |
-| 4. [Environmental exposures and maternal health](04-maternal-health/) | Validated research and no-code files |
-| 5. [Healthcare access and preventable hospitalizations](05-healthcare-access/) | Validated research and no-code files |
-| 6. [Targeting healthcare interventions — Camden hotspotting](06-camden-hotspotting/) | Validated research and no-code files |
-| 7. [Behavioral incentives and smoking cessation — CARES](07-smoking-cessation/) | Validated research and no-code files |
-| 8. [Personalized medicine — SUPPORT](08-personalized-medicine/) | Validated research and no-code files |
+| 1. [Air pollution and healthcare utilization](01-air-pollution/) | County study |
+| 2. [Wildfire smoke and respiratory health](02-wildfire-smoke/) | County study |
+| 3. [Extreme heat and health disparities](03-extreme-heat/) | County study |
+| 4. [Environmental exposures and maternal health](04-maternal-health/) | County study |
+| 5. [Healthcare access and preventable hospitalizations](05-healthcare-access/) | County study |
+| 6. [Targeting healthcare interventions — Camden hotspotting](06-camden-hotspotting/) | Randomized offer |
+| 7. [Behavioral incentives and smoking cessation — CARES](07-smoking-cessation/) | Randomized offer |
+| 8. [Personalized medicine — SUPPORT](08-personalized-medicine/) | Observational cohort |
 
 ## Working with data
 
-Each of the eight tracks provides a compressed research CSV with the complete target cross-section (missing items remain blank), a small plain CSV for the [Causal Inference app](https://causalapp.streamlit.app/) and a validation record. Download the raw file rather than pasting the GitHub preview into the app. The no-code version is complete-case for its defined example outcome and candidate covariates and has one unit per row. Each no-code CSV begins with `unit_id`, a numeric 0/1 treatment, a numeric outcome, and then numeric candidate baseline covariates. The two randomized trial tracks have participant-level data; see their briefs for the original analysis population, design restrictions and outcome coding. It is not automatically the population for a causal claim. The app currently requires binary treatment; illustrative exposure contrasts are provided where appropriate and continuous exposures remain in the research file.
+| File | Use |
+| --- | --- |
+| `no_code.csv` | Complete cases for the [Causal Inference app](https://causalapp.streamlit.app/). Choose **Download raw file**. Columns start with `unit_id`, binary treatment, outcome and baseline variables. |
+| `research.csv.gz` | Full research sample with additional fields and missing values. Check the track’s eligibility rules before defining your population. |
+| `validation.json` | File checksums, sample sizes and treatment counts. |
 
-**Annual PM₂.₅.** Tracks 1 and 4 use 2018 annual mean total PM₂.₅. `pm25_mean_gt9` equals 1 above 9 µg/m³ and 0 at or below 9 µg/m³. The [EPA primary annual PM₂.₅ standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) sets a level of 9.0 µg/m³ and uses an average of three annual means. The course uses that level to group modeled 2018 county means. A single modeled year cannot establish regulatory attainment or a safe exposure level. The separate wildfire-smoke contrast in Track 2 uses smoke-specific PM₂.₅ and compares concentrations at or above 0.5 µg/m³ with those below 0.5 µg/m³.
+Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. The app assumes independent observations. Address shared exposures, spillovers and clustering where relevant. The [longitudinal panels](panels/) include repeated observations per county.
 
-Choose and justify treatment, outcome, and adjustment set before analyzing; you may choose different definitions using research data. App estimates assume independent units; county dependence and spillovers require explicit discussion and more suitable inference for a manuscript. Full annual panels and source-level methods are available in [the course’s full longitudinal datasets](panels/); do not pool repeated county records as independent observations.
+**PM₂.₅.** Tracks 1 and 4 code modeled 2018 total PM₂.₅ above 9 µg/m³ as 1 and at or below 9 as 0 (`pm25_mean_gt9`). The [EPA annual standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) averages three years. A single modeled year establishes neither attainment nor safety. Track 2 compares wildfire PM₂.₅ at or above 0.5 µg/m³ with levels below 0.5.
 
 ## County covariates
 
-These are candidate baseline variables, not a prescribed adjustment set. County-year sources use periods ending by the stated baseline cutoff. Percentages are on a 0–100 scale. Income is in dollars. More detail: [Census socioeconomic variables](panels/docs/socioeconomic.md), [County Health Rankings](panels/docs/county_health_rankings.md), [gridMET](panels/docs/weather.md).
+Select baseline covariates using your causal diagram. Percentages run from 0 to 100. See [Census measures](panels/docs/socioeconomic.md), [County Health Rankings](panels/docs/county_health_rankings.md) and [gridMET](panels/docs/weather.md) for definitions and timing.
 
 | Variable | Definition |
 | --- | --- |
-| `saipe_median_household_income_usd` (research), `saipe_median_household_income_kusd` (no-code) | Census SAIPE median household income, in dollars or thousands of dollars respectively; equivalent information, rescaled for numerical conditioning |
+| `saipe_median_household_income_usd` (research), `saipe_median_household_income_kusd` (no-code) | Median household income in dollars (research) or thousands of dollars (app) |
 | `saipe_poverty_pct_all_ages` | Percent of all ages living in poverty |
 | `acs5_bachelors_plus_pct_25plus` | ACS five-year estimate of percent aged 25+ with bachelor's degree or higher |
 | `age65plus_pct` | Percent of county population aged 65+ |
 | `smoking_pct` | Estimated percent adult smokers |
-| `nh_black_pct`, `hispanic_pct` | County population non-Hispanic Black and Hispanic percentages; county-level context, not individual race/ethnicity |
+| `nh_black_pct`, `hispanic_pct` | County population non-Hispanic Black and Hispanic percentages (county context only) |
 | `female_pct` | Percent female in county population |
 | `uninsured_under65_pct` | Percent residents under 65 without insurance |
 | `unemployment_pct` | Percent unemployed in the labor force |
 | `baseline_tmax_c` | Annual average daily maximum temperature in °C, baseline year |
 | `baseline_specific_humidity_g_kg` | Annual average specific humidity (g/kg), baseline year |
 
-The research files retain notes on measurement timing in year columns. Do not include identifiers, constant year labels, treatment-defining exposures, other outcomes or outcome denominators as automatic adjustment variables.
+Check the year columns against the baseline cutoff. Avoid automatic adjustment for IDs, constant years, treatment-defining exposures, other outcomes and outcome denominators.
 
-Baseline county characteristics from UW Population Health Institute County Health Rankings & Roadmaps are provided for educational, non-profit research use with source attribution; see [their terms](https://www.countyhealthrankings.org/terms-use).
+Credit UW Population Health Institute County Health Rankings & Roadmaps and follow [their terms](https://www.countyhealthrankings.org/terms-use) for educational, nonprofit research. Respect each track’s license. Share only public aggregates and approved public-use data.
 
 ## Reproducibility
 
-Use [the builder](scripts/build_county_projects.py) with the local course panels and pandas/numpy. No separate repository is needed. Run only a selected batch, for example:
+<details>
+<summary>Rebuild and validate the course files</summary>
+
+Use the [county builder](scripts/build_county_projects.py) with local course panels, pandas and NumPy. To build selected tracks, run
 
 ```sh
 python3 research-incubator/scripts/build_county_projects.py --tracks 02-wildfire-smoke 03-extreme-heat
 ```
 
-The [SUPPORT builder](scripts/build_support_project.py) reproduces the clinical extract from the verified public Causal Inference app RHC file. The [trial builder](scripts/build_trial_projects.py) reproduces the Camden and CARES CSVs from the original public CC0 Dataverse downloads. Supply `--camden path/to/analysis_claims.dta` or `--cares path/to/original.zip` to build one track at a time. Each brief describes the restricted no-code target, original treatment assignment, outcome coding and sample validation.
+The [SUPPORT builder](scripts/build_support_project.py) uses the public RHC file. The [trial builder](scripts/build_trial_projects.py) uses CC0 Dataverse downloads. Pass `--camden path/to/analysis_claims.dta` or `--cares path/to/original.zip`.
 
-Per-track validation JSON records input and output SHA-256 and treatment counts. Run `python3 research-incubator/scripts/validate_projects.py` to check the distributed data, sample derivations and binary mappings. Optional `--app /path/to/causal_app` runs small numerical propensity-score and regression smoke tests with the existing app estimators (tested against app revision `69f6e80d106f5b992652a3ef0cb2f470cd21ddbc`). This is not a validation of the web UI, all modeling methods or causal identification. Source rights remain as documented within each track. Only public county aggregates and verified public-use participant datasets are to be shared; do not upload restricted records.
+Run `python3 research-incubator/scripts/validate_projects.py` to check SHA-256 hashes, samples and binary coding. Add `--app /path/to/causal_app` for numerical checks of propensity scores and regression (tested with `69f6e80d106f5b992652a3ef0cb2f470cd21ddbc`). These checks do not validate the interface or causal assumptions.
+
+</details>

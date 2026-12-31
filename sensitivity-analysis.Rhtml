@@ -9,20 +9,20 @@
   body { background: #0f172a; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; padding: 24px 16px; }
   .container { max-width: 880px; margin: 0 auto; }
   h1 { font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 4px; }
-  .subtitle { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+  .subtitle { text-align: center; color: #b7c5d8; font-size: 14px; margin-bottom: 24px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
   .card { background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid #334155; margin-bottom: 16px; }
-  .card-label { color: #94a3b8; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .card-label { color: #b7c5d8; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
 
   /* Sliders */
-  .slider-group { margin-bottom: 20px; }
-  .slider-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .slider-group + .slider-group { margin-top: 18px; }
+  .slider-header { display: flex; justify-content: space-between; margin-bottom: 4px; gap: 12px; }
   .slider-title { font-size: 14px; font-weight: 600; }
   .slider-value { font-size: 14px; font-weight: 700; font-family: monospace; }
-  .slider-sub { color: #94a3b8; font-size: 12px; margin-bottom: 6px; }
-  input[type=range] { width: 100%; cursor: pointer; accent-color: #3b82f6; }
-  .slider-range { display: flex; justify-content: space-between; color: #64748b; font-size: 11px; }
+  .slider-sub { color: #b7c5d8; font-size: 13px; line-height: 1.45; margin-bottom: 6px; }
+  input[type=range] { width: 100%; cursor: pointer; accent-color: #93c5fd; }
+  .slider-range { display: flex; justify-content: space-between; color: #a5b7cd; font-size: 11px; }
 
   /* Bars */
   .bar-row { margin-bottom: 14px; }
@@ -30,159 +30,159 @@
   .bar-label { font-size: 13px; }
   .bar-value { font-size: 14px; font-weight: 700; font-family: monospace; }
   .bar-track { background: #334155; border-radius: 6px; height: 28px; position: relative; overflow: hidden; }
-  .bar-fill { position: absolute; height: 100%; border-radius: 6px; transition: all 0.3s ease; }
-  .bar-center { position: absolute; left: 50%; top: 0; width: 2px; height: 100%; background: #94a3b844; }
+  .bar-fill { position: absolute; height: 100%; border-radius: 6px;  }
+  .bar-center { position: absolute; left: 50%; top: 0; height: 100%; }
 
   /* Formula */
   .formula-box { background: #0f172a; border-radius: 8px; padding: 16px; text-align: center; margin-bottom: 12px; line-height: 2.1; font-size: 15px; }
-  .c-obs { color: #60a5fa; }
-  .c-true { color: #22c55e; }
-  .c-bias { color: #ef4444; }
+  .c-obs { color: #93c5fd; }
+  .c-adjusted { color: #6ee7b7; }
+  .c-bias { color: #fda4af; }
   .mono { font-family: monospace; font-weight: 700; }
 
   /* Interpretation */
   .interp-card { border-radius: 12px; padding: 20px; border-width: 1px 1px 1px 4px; border-style: solid; }
   .interp-text { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-  .null-warning { border-radius: 8px; padding: 10px 14px; margin-top: 8px; font-size: 13px; font-weight: 600; }
-  .interp-note { color: #94a3b8; font-size: 12px; margin-top: 10px; line-height: 1.5; }
+  .interp-note { color: #b7c5d8; font-size: 14px; margin-top: 10px; line-height: 1.5; }
 
   /* DAG */
   .dag-circle { stroke-width: 2; }
   .dag-text { font-weight: bold; font-family: system-ui; font-size: 16px; }
-  .dag-note { fill: #94a3b8; font-size: 10px; font-style: italic; }
-  .dag-edge-label { font-family: monospace; font-size: 12px; font-weight: 600; }
-
-  /* Try This */
-  .try-this { color: #94a3b8; font-size: 13px; line-height: 1.7; }
-  .try-this strong { color: #f1f5f9; }
+  .dag-note { fill: #cbd5e1; font-size: 12px; }
+  button { color: #e2e8f0; font: inherit; font-size: 14px; border: 1px solid #64748b; background: #0f172a; border-radius: 6px; padding: 9px 14px; cursor: pointer; }
+  button:hover { background: #334155; }
+  :focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+  .actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .grid > div { min-width: 0; }
+  .card > p { line-height: 1.5; }
+  .bar-center { background: #cbd5e1; width: 1px; z-index: 1; }
+  .mono { display: block; font-size: clamp(13px, 3vw, 16px); line-height: 1.6; }
+  .formula-box { line-height: 1.5; }
+  .formula-box p + p { margin-top: 12px; }
+  .interp-card { border-left-color: #6ee7b7; }
+  .interp-text { line-height: 1.45; }
+  .card p[hidden] { display: none; }
+  @media (max-width: 420px) { .card { padding: 14px; } .formula-box { padding: 12px 6px; } }
 
   /* Footer */
-  .footer { text-align: center; color: #475569; font-size: 11px; margin-top: 24px; }
+  .footer { text-align: center; color: #a5b7cd; font-size: 11px; margin-top: 24px; }
 </style>
 </head>
 <body>
 
 <div class="container">
   <h1>Sensitivity Analysis Explorer</h1>
-  <p class="subtitle">How strong would an unmeasured confounder need to be to explain away your result?</p>
+  <p class="subtitle">How much could an unmeasured confounder change the observed difference in means?</p>
 
   <div class="grid">
     <!-- LEFT COLUMN -->
     <div>
       <!-- DAG -->
       <div class="card">
-        <div class="card-label">Causal Diagram</div>
-        <svg id="dag" viewBox="0 0 320 160" style="width:100%">
+        <div class="card-label">Possible causal relationships</div>
+        <svg id="dag" viewBox="0 0 320 136" role="img" aria-labelledby="dag-title" style="width:100%">
+          <title id="dag-title">An unmeasured binary variable X may affect both treatment W and outcome Y. W may affect Y.</title>
           <!-- W node -->
-          <circle cx="50" cy="80" r="28" fill="#3b82f622" stroke="#3b82f6" class="dag-circle"/>
-          <text x="50" y="85" text-anchor="middle" fill="#3b82f6" class="dag-text">W</text>
+          <circle cx="50" cy="80" r="28" fill="#93c5fd22" stroke="#93c5fd" class="dag-circle"/>
+          <text x="50" y="85" text-anchor="middle" fill="#93c5fd" class="dag-text">W</text>
           <!-- Y node -->
-          <circle cx="270" cy="80" r="28" fill="#22c55e22" stroke="#22c55e" class="dag-circle"/>
-          <text x="270" y="85" text-anchor="middle" fill="#22c55e" class="dag-text">Y</text>
+          <circle cx="270" cy="80" r="28" fill="#6ee7b722" stroke="#6ee7b7" class="dag-circle"/>
+          <text x="270" y="85" text-anchor="middle" fill="#6ee7b7" class="dag-text">Y</text>
           <!-- X node -->
-          <circle cx="160" cy="30" r="28" fill="#ef444422" stroke="#ef4444" class="dag-circle"/>
-          <text x="160" y="35" text-anchor="middle" fill="#ef4444" class="dag-text">X</text>
+          <circle cx="160" cy="30" r="28" fill="#fda4af22" stroke="#fda4af" class="dag-circle"/>
+          <text x="160" y="35" text-anchor="middle" fill="#fda4af" class="dag-text">X</text>
           <!-- W→Y arrow -->
           <defs>
-            <marker id="arr-blue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#60a5fa"/></marker>
-            <marker id="arr-red" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#ef4444"/></marker>
+            <marker id="arr-blue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#93c5fd"/></marker>
+            <marker id="arr-red" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#fda4af"/></marker>
           </defs>
-          <line id="arrow-wy" x1="80" y1="80" x2="240" y2="80" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arr-blue)"/>
-          <text id="label-wy" x="160" y="73" text-anchor="middle" fill="#60a5fa" class="dag-edge-label"></text>
+          <line id="arrow-wy" x1="80" y1="80" x2="240" y2="80" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
           <!-- X→W arrow -->
-          <line id="arrow-xw" x1="138" y1="48" x2="72" y2="62" stroke="#ef4444" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
-          <text id="label-xw" x="95" y="42" text-anchor="middle" fill="#ef4444" class="dag-edge-label"></text>
+          <line id="arrow-xw" x1="138" y1="48" x2="72" y2="62" stroke="#fda4af" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+
           <!-- X→Y arrow -->
-          <line id="arrow-xy" x1="182" y1="48" x2="248" y2="62" stroke="#ef4444" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
-          <text id="label-xy" x="225" y="42" text-anchor="middle" fill="#ef4444" class="dag-edge-label"></text>
-          <text x="160" y="155" text-anchor="middle" class="dag-note">X = unmeasured confounder (dashed = hypothetical)</text>
+          <line id="arrow-xy" x1="182" y1="48" x2="248" y2="62" stroke="#fda4af" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+
+          <text x="50" y="127" text-anchor="middle" class="dag-note">Treatment</text>
+          <text x="270" y="127" text-anchor="middle" class="dag-note">Outcome</text>
         </svg>
+        <p class="interp-note">W is 1 for treated people and 0 for controls. X is an unmeasured baseline factor coded 0 or 1. The dashed arrows show how X could influence both treatment and outcome.</p>
       </div>
 
-      <!-- Sliders -->
       <div class="card">
         <div class="slider-group">
           <div class="slider-header">
-            <span class="slider-title">Observed Effect (W → Y)</span>
-            <span class="slider-value c-obs" id="val-obs"></span>
+            <label for="sl-obs" class="slider-title">Observed mean difference</label>
+            <output for="sl-obs" class="slider-value c-obs" id="val-obs"></output>
           </div>
-          <div class="slider-sub">What your study found (before worrying about confounding)</div>
-          <input type="range" id="sl-obs" min="-1" max="1" step="0.01" value="-0.30">
-          <div class="slider-range"><span>-1.00</span><span>1.00</span></div>
+          <p class="slider-sub" id="desc-obs">Mean Y in treated people minus mean Y in controls.</p>
+          <input type="range" id="sl-obs" min="-1" max="1" step="0.01" value="-0.30" aria-describedby="desc-obs">
+          <div class="slider-range" aria-hidden="true"><span>−1.00</span><span>+1.00</span></div>
         </div>
-
         <div class="slider-group">
           <div class="slider-header">
-            <span class="slider-title">γ : Confounder → Treatment (X → W)</span>
-            <span class="slider-value c-bias" id="val-gxw"></span>
+            <label for="sl-gamma" class="slider-title">Prevalence difference (γ)</label>
+            <output for="sl-gamma" class="slider-value c-bias" id="val-gamma"></output>
           </div>
-          <div class="slider-sub">How strongly X predicts who gets treated</div>
-          <input type="range" id="sl-gxw" min="-1" max="1" step="0.01" value="0">
-          <div class="slider-range"><span>-1.00</span><span>1.00</span></div>
+          <p class="slider-sub" id="desc-gamma">P(X = 1 | W = 1) − P(X = 1 | W = 0). A value of +0.50 means X is 50 percentage points more common among treated people.</p>
+          <input type="range" id="sl-gamma" min="-1" max="1" step="0.01" value="0" aria-describedby="desc-gamma">
+          <div class="slider-range" aria-hidden="true"><span>−1.00</span><span>+1.00</span></div>
         </div>
-
         <div class="slider-group">
           <div class="slider-header">
-            <span class="slider-title">δ : Confounder → Outcome (X → Y)</span>
-            <span class="slider-value c-bias" id="val-dxy"></span>
+            <label for="sl-delta" class="slider-title">Outcome difference (δ)</label>
+            <output for="sl-delta" class="slider-value c-bias" id="val-delta"></output>
           </div>
-          <div class="slider-sub">How strongly X affects the outcome directly</div>
-          <input type="range" id="sl-dxy" min="-1" max="1" step="0.01" value="0">
-          <div class="slider-range"><span>-1.00</span><span>1.00</span></div>
+          <p class="slider-sub" id="desc-delta">At fixed W, subtract mean Y for X = 0 from mean Y for X = 1. Assume the same difference for W = 0 and W = 1.</p>
+          <input type="range" id="sl-delta" min="-1" max="1" step="0.01" value="0" aria-describedby="desc-delta">
+          <div class="slider-range" aria-hidden="true"><span>−1.00</span><span>+1.00</span></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="example">Try the example</button>
+          <button type="button" id="reset">Reset</button>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN -->
     <div>
-      <!-- Formula -->
       <div class="card">
-        <div class="card-label">Omitted Variable Bias Formula</div>
+        <div class="card-label">Additive model</div>
         <div class="formula-box">
-          <div><span class="c-obs">Observed</span> = <span class="c-true">True Effect</span> + <span class="c-bias">Bias</span></div>
-          <div><span class="c-bias">Bias</span> = γ × δ = <span class="c-bias mono" id="formula-bias"></span></div>
-          <div><span class="c-true">True Effect</span> = <span class="mono"><span class="c-obs" id="f-obs"></span> − <span class="c-bias" id="f-bias"></span> = <span class="c-true" id="f-true"></span></span></div>
+          <p>Assumed bias = γ × δ<span class="mono c-bias" id="formula-bias"></span></p>
+          <p>Adjusted = observed − assumed bias<span class="mono c-adjusted" id="formula-adjusted"></span></p>
         </div>
+        <p class="interp-note">The adjusted difference compares the groups’ mean outcomes at the same prevalence of X. Y is continuous in this example.</p>
       </div>
 
       <!-- Bar chart -->
       <div class="card">
-        <div class="card-label">Effect Decomposition</div>
+        <div class="card-label">Mean differences</div>
         <div class="bar-row">
-          <div class="bar-header"><span class="bar-label">Observed Effect</span><span class="bar-value c-obs" id="bv-obs"></span></div>
+          <div class="bar-header"><span class="bar-label">Observed difference</span><span class="bar-value c-obs" id="bv-obs"></span></div>
           <div class="bar-track"><div class="bar-center"></div><div id="bar-obs" class="bar-fill"></div></div>
         </div>
         <div class="bar-row">
-          <div class="bar-header"><span class="bar-label">Bias (γ × δ)</span><span class="bar-value c-bias" id="bv-bias"></span></div>
+          <div class="bar-header"><span class="bar-label">Assumed bias (γ × δ)</span><span class="bar-value c-bias" id="bv-bias"></span></div>
           <div class="bar-track"><div class="bar-center"></div><div id="bar-bias" class="bar-fill"></div></div>
         </div>
         <div class="bar-row">
-          <div class="bar-header"><span class="bar-label">True Causal Effect</span><span class="bar-value c-true" id="bv-true"></span></div>
-          <div class="bar-track"><div class="bar-center"></div><div id="bar-true" class="bar-fill"></div></div>
+          <div class="bar-header"><span class="bar-label">Adjusted difference</span><span class="bar-value c-adjusted" id="bv-adjusted"></span></div>
+          <div class="bar-track"><div class="bar-center"></div><div id="bar-adjusted" class="bar-fill"></div></div>
         </div>
+        <div class="slider-range" aria-hidden="true"><span id="min-scale"></span><span>0</span><span id="max-scale"></span></div>
       </div>
 
-      <!-- Interpretation -->
-      <div class="card interp-card" id="interp-card" style="background:#1e293b;">
-        <div class="card-label">Interpretation</div>
-        <p class="interp-text" id="interp-text"></p>
-        <div class="null-warning" id="null-warning" style="display:none;background:#ef444415;color:#ef4444;">
-          The confounder crosses the null — the observed effect could be entirely spurious.
-        </div>
-        <div class="interp-note">
-          Key insight: We can never prove the absence of unmeasured confounders.
-          Sensitivity analysis asks: "How extreme would confounding need to be to change our conclusion?"
-        </div>
+      <div class="card interp-card">
+        <div class="card-label">What changes?</div>
+        <p class="interp-text" id="interp-text" aria-live="polite"></p>
+        <p class="interp-note" id="overlap" hidden>At γ = ±1 the groups have no overlap in X. This comparison relies entirely on extrapolation.</p>
+        <p class="interp-note">These values describe a hypothetical scenario. A causal interpretation also requires well-defined treatments, overlap and no remaining confounding after adjusting for X.</p>
       </div>
 
-      <!-- Try this -->
       <div class="card">
-        <div class="card-label">Try This</div>
-        <div class="try-this">
-          1. Set observed effect to <strong>−0.30</strong> (exercise reduces heart disease risk)<br>
-          2. Slowly increase γ and δ — how strong must the confounder be to erase the effect?<br>
-          3. Notice: bias = γ × δ, so a <em>moderate</em> confounder on both dimensions creates more bias than a <em>strong</em> confounder on only one
-        </div>
+        <div class="card-label">Try the example</div>
+        <p>Start at −0.30 with γ = +0.50 and δ = −0.60. Why does the adjusted difference reach zero? Change δ to −0.61 and then to +0.60.</p>
       </div>
     </div>
   </div>
@@ -191,87 +191,69 @@
 </div>
 
 <script>
-const slObs = document.getElementById('sl-obs');
-const slGxw = document.getElementById('sl-gxw');
-const slDxy = document.getElementById('sl-dxy');
+const byId = id => document.getElementById(id);
+const inputs = ['obs', 'gamma', 'delta'].map(id => byId('sl-' + id));
 
-function fmt(v) { return (v >= 0 ? '+' : '') + v.toFixed(2); }
-function fmt3(v) { return (v >= 0 ? '+' : '') + v.toFixed(3); }
+// Sliders step in hundredths. Use integer ten-thousandths for exact zero and sign checks.
+function scenario(obs, gamma, delta) {
+  const observed = obs * 100;
+  const bias = gamma * delta;
+  return { observed, bias, adjusted: observed - bias };
+}
 
-function setBar(id, value, maxVal, color) {
-  const el = document.getElementById(id);
-  const pct = Math.min(Math.abs(value) / maxVal * 100, 100);
-  const isNeg = value < 0;
-  el.style.background = `linear-gradient(90deg, ${color}88, ${color})`;
-  el.style.width = (pct / 2) + '%';
-  el.style.left = isNeg ? (50 - pct / 2) + '%' : '50%';
+function format(value) {
+  const sign = value < 0 ? '−' : value > 0 ? '+' : '';
+  const digits = value % 100 === 0 ? 2 : value % 10 === 0 ? 3 : 4;
+  return sign + (Math.abs(value) / 10000).toFixed(digits);
+}
+
+function interpret({ observed, bias, adjusted }) {
+  if (bias === 0) return observed === 0
+    ? 'Both differences are zero. X contributes no bias in this scenario.'
+    : 'X contributes no bias in this scenario. The observed difference stays unchanged.';
+  if (observed === 0) return 'The observed difference is zero. The assumed bias masks a ' +
+    (adjusted < 0 ? 'negative' : 'positive') + ' adjusted difference.';
+  if (adjusted === 0) return 'The assumed bias exactly accounts for the observed difference. The adjusted difference is zero.';
+  if (observed * adjusted < 0) return 'The difference reverses sign, from ' +
+    format(observed) + ' to ' + format(adjusted) + '.';
+  if (Math.abs(adjusted) < Math.abs(observed))
+    return 'The adjusted difference moves closer to zero and keeps the same sign.';
+  return 'The adjusted difference moves farther from zero and keeps the same sign.';
 }
 
 function update() {
-  const obs = parseFloat(slObs.value);
-  const gxw = parseFloat(slGxw.value);
-  const dxy = parseFloat(slDxy.value);
-  const bias = gxw * dxy;
-  const trueEff = obs - bias;
+  const [obs, gamma, delta] = inputs.map(input => Math.round(Number(input.value) * 100));
+  const result = scenario(obs, gamma, delta);
+  const { observed, bias, adjusted } = result;
+  const show = (id, value) => { byId(id).textContent = value; };
+  show('val-obs', format(observed));
+  show('val-gamma', format(gamma * 100));
+  show('val-delta', format(delta * 100));
+  show('formula-bias', format(gamma * 100) + ' × (' + format(delta * 100) + ') = ' + format(bias));
+  show('formula-adjusted', format(observed) + ' − (' + format(bias) + ') = ' + format(adjusted));
+  show('interp-text', interpret(result));
+  byId('overlap').hidden = Math.abs(gamma) !== 100;
 
-  // Slider values
-  document.getElementById('val-obs').textContent = fmt(obs);
-  document.getElementById('val-gxw').textContent = fmt(gxw);
-  document.getElementById('val-dxy').textContent = fmt(dxy);
-
-  // Formula
-  document.getElementById('formula-bias').textContent = fmt(gxw) + ' × ' + fmt(dxy) + ' = ' + fmt3(bias);
-  document.getElementById('f-obs').textContent = fmt(obs);
-  document.getElementById('f-bias').textContent = fmt3(bias);
-  document.getElementById('f-true').textContent = fmt3(trueEff);
-
-  // Bar values
-  document.getElementById('bv-obs').textContent = fmt(obs);
-  document.getElementById('bv-bias').textContent = fmt3(bias);
-  document.getElementById('bv-true').textContent = fmt3(trueEff);
-
-  const maxBar = Math.max(Math.abs(obs), Math.abs(trueEff), Math.abs(bias), 0.5);
-  setBar('bar-obs', obs, maxBar, '#60a5fa');
-  setBar('bar-bias', bias, maxBar, '#ef4444');
-  setBar('bar-true', trueEff, maxBar, '#22c55e');
-
-  // DAG labels & thickness
-  document.getElementById('label-wy').textContent = fmt(trueEff);
-  document.getElementById('label-xw').textContent = fmt(gxw);
-  document.getElementById('label-xy').textContent = fmt(dxy);
-  document.getElementById('arrow-xw').setAttribute('stroke-width', Math.max(1, Math.abs(gxw) * 4));
-  document.getElementById('arrow-xy').setAttribute('stroke-width', Math.max(1, Math.abs(dxy) * 4));
-
-  // Interpretation
-  const biasPct = obs !== 0 ? Math.abs(bias / obs) * 100 : 0;
-  const crossesNull = (obs < 0 && trueEff >= 0) || (obs > 0 && trueEff <= 0);
-  const interpEl = document.getElementById('interp-text');
-  const interpCard = document.getElementById('interp-card');
-  const nullWarn = document.getElementById('null-warning');
-
-  let color, text;
-  if (Math.abs(gxw) < 0.05 || Math.abs(dxy) < 0.05) {
-    color = '#22c55e'; text = 'Confounder is too weak to meaningfully bias the result.';
-  } else if (biasPct < 30) {
-    color = '#22c55e'; text = 'Bias accounts for ~' + biasPct.toFixed(0) + '% of the observed effect. Result is fairly robust.';
-  } else if (biasPct < 70 && !crossesNull) {
-    color = '#f59e0b'; text = 'Bias accounts for ~' + biasPct.toFixed(0) + '% of the observed effect. Result is sensitive to this confounder.';
-  } else if (crossesNull) {
-    color = '#ef4444'; text = 'Bias MORE than explains the observed effect — the true effect may be in the opposite direction!';
-  } else {
-    color = '#ef4444'; text = 'Bias accounts for ~' + Math.min(biasPct, 100).toFixed(0) + '%+ of the observed effect. The finding is very fragile.';
+  const scale = Math.abs(adjusted) > 10000 ? 20000 : 10000;
+  show('min-scale', format(-scale));
+  show('max-scale', format(scale));
+  for (const [name, value, color] of [['obs', observed, '#93c5fd'], ['bias', bias, '#fda4af'], ['adjusted', adjusted, '#6ee7b7']]) {
+    show('bv-' + name, format(value));
+    const style = byId('bar-' + name).style;
+    const width = 50 * Math.abs(value) / scale;
+    style.background = color;
+    style.width = width + '%';
+    style.left = (value < 0 ? 50 - width : 50) + '%';
   }
-
-  interpEl.style.color = color;
-  interpEl.textContent = text;
-  interpCard.style.borderColor = color + '44';
-  interpCard.style.borderLeftColor = color;
-  nullWarn.style.display = crossesNull ? 'block' : 'none';
 }
 
-slObs.addEventListener('input', update);
-slGxw.addEventListener('input', update);
-slDxy.addEventListener('input', update);
+function setInputs(values) {
+  inputs.forEach((input, i) => { input.value = values[i]; });
+  update();
+}
+inputs.forEach(input => input.addEventListener('input', update));
+byId('example').addEventListener('click', () => setInputs([-0.30, 0.50, -0.60]));
+byId('reset').addEventListener('click', () => setInputs(inputs.map(input => input.defaultValue)));
 update();
 </script>
 </body>

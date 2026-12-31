@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=e25905e026b6" type="text/css" />
+<link rel="stylesheet" href="style.css?v=df093fa624d2" type="text/css" />
 </head>
 
 <body>
@@ -141,27 +141,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Course overview</a>
 <ul>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#schedule"><i class="fa fa-check"></i>Weekly schedule</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#office-hours"><i class="fa fa-check"></i>Teaching team and office hours</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#office-hours"><i class="fa fa-check"></i>Teaching team</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#tools"><i class="fa fa-check"></i>Readings and tools</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#student-resources"><i class="fa fa-check"></i>Student resources</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="setup.html"><a href="setup.html"><i class="fa fa-check"></i>Getting started</a>
 <ul>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#github"><i class="fa fa-check"></i>Set up your team repository</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#browser-tools"><i class="fa fa-check"></i>Work in your browser</a></li>
+<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#github"><i class="fa fa-check"></i>Team repository</a></li>
+<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#browser-tools"><i class="fa fa-check"></i>Study tools</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html"><i class="fa fa-check"></i>Causal Research Incubator</a>
 <ul>
 <li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#tracks"><i class="fa fa-check"></i>Research tracks</a></li>
-<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#pm25"><i class="fa fa-check"></i>Comparing counties by PM₂.₅ exposure</a></li>
-<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#study-design"><i class="fa fa-check"></i>From a question to a study</a></li>
+<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#study-design"><i class="fa fa-check"></i>Study design</a></li>
+<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#pm25"><i class="fa fa-check"></i>PM₂.₅ exposure groups</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html"><i class="fa fa-check"></i>Assignments and grading</a>
 <ul>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-1"><i class="fa fa-check"></i>Assignment 1 · Study protocol and appraisal</a></li>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-2"><i class="fa fa-check"></i>Assignment 2 · Analysis and interpretation</a></li>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#peer-review"><i class="fa fa-check"></i>Week 9 · Peer review</a></li>
-<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#symposium"><i class="fa fa-check"></i>Week 10 · Research symposium</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-1"><i class="fa fa-check"></i>Assignment 1 · Week 5</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-2"><i class="fa fa-check"></i>Assignment 2 · Week 8</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#peer-review"><i class="fa fa-check"></i>Peer review · Week 9</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#symposium"><i class="fa fa-check"></i>Research symposium · Week 10</a></li>
 <li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#participation"><i class="fa fa-check"></i>Attendance and participation</a></li>
 </ul></li>
 <li class="chapter" data-level="1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html"><i class="fa fa-check"></i><b>1</b> Foundations of Causal Thinking</a></li>
@@ -220,35 +220,23 @@ Tools and data
 <summary>
 Optional R programming
 </summary>
-<p><strong>Comparing crude and adjusted estimates</strong></p>
-<p>In this simulation, older people exercise less and have higher heart disease risk scores. Run both blocks in order. Compare the crude and age-adjusted estimates with the simulated effect of −0.8 points per unit of exercise.</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="observational-studies.html#cb24-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">235</span>)</span>
-<span id="cb24-2"><a href="observational-studies.html#cb24-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
-<span id="cb24-3"><a href="observational-studies.html#cb24-3" tabindex="-1"></a>age_z <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)  <span class="co"># standardized age</span></span>
-<span id="cb24-4"><a href="observational-studies.html#cb24-4" tabindex="-1"></a>exercise <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.6</span> <span class="sc">*</span> age_z <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb24-5"><a href="observational-studies.html#cb24-5" tabindex="-1"></a>risk_score <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.8</span> <span class="sc">*</span> exercise <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> age_z <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb24-6"><a href="observational-studies.html#cb24-6" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(risk_score, exercise, age_z)</span>
-<span id="cb24-7"><a href="observational-studies.html#cb24-7" tabindex="-1"></a>model_naive <span class="ot">&lt;-</span> <span class="fu">lm</span>(risk_score <span class="sc">~</span> exercise, <span class="at">data =</span> df)</span>
-<span id="cb24-8"><a href="observational-studies.html#cb24-8" tabindex="-1"></a><span class="fu">summary</span>(model_naive)<span class="sc">$</span>coefficients[<span class="st">&quot;exercise&quot;</span>, ]</span>
-<span id="cb24-9"><a href="observational-studies.html#cb24-9" tabindex="-1"></a>model_adjusted <span class="ot">&lt;-</span> <span class="fu">lm</span>(risk_score <span class="sc">~</span> exercise <span class="sc">+</span> age_z, <span class="at">data =</span> df)</span>
-<span id="cb24-10"><a href="observational-studies.html#cb24-10" tabindex="-1"></a><span class="fu">summary</span>(model_adjusted)<span class="sc">$</span>coefficients[<span class="st">&quot;exercise&quot;</span>, ]</span></code></pre></div>
-<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="observational-studies.html#cb25-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb25-2"><a href="observational-studies.html#cb25-2" tabindex="-1"></a>naive_estimate <span class="ot">&lt;-</span> <span class="fu">summary</span>(model_naive)<span class="sc">$</span>coefficients[<span class="st">&quot;exercise&quot;</span>, <span class="st">&quot;Estimate&quot;</span>]</span>
-<span id="cb25-3"><a href="observational-studies.html#cb25-3" tabindex="-1"></a>adjusted_estimate <span class="ot">&lt;-</span> <span class="fu">summary</span>(model_adjusted)<span class="sc">$</span>coefficients[<span class="st">&quot;exercise&quot;</span>, <span class="st">&quot;Estimate&quot;</span>]</span>
-<span id="cb25-4"><a href="observational-studies.html#cb25-4" tabindex="-1"></a>estimates <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb25-5"><a href="observational-studies.html#cb25-5" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">c</span>(<span class="st">&quot;Naive&quot;</span>, <span class="st">&quot;Adjusted&quot;</span>),</span>
-<span id="cb25-6"><a href="observational-studies.html#cb25-6" tabindex="-1"></a>  <span class="at">Estimate =</span> <span class="fu">c</span>(naive_estimate, adjusted_estimate)</span>
-<span id="cb25-7"><a href="observational-studies.html#cb25-7" tabindex="-1"></a>)</span>
-<span id="cb25-8"><a href="observational-studies.html#cb25-8" tabindex="-1"></a><span class="fu">ggplot</span>(estimates, <span class="fu">aes</span>(<span class="at">x =</span> Model, <span class="at">y =</span> Estimate, <span class="at">fill =</span> Model)) <span class="sc">+</span></span>
-<span id="cb25-9"><a href="observational-studies.html#cb25-9" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb25-10"><a href="observational-studies.html#cb25-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Comparison of Naive vs Adjusted Estimates&quot;</span>,</span>
-<span id="cb25-11"><a href="observational-studies.html#cb25-11" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Estimated Effect of Exercise&quot;</span>,</span>
-<span id="cb25-12"><a href="observational-studies.html#cb25-12" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;&quot;</span>) <span class="sc">+</span></span>
-<span id="cb25-13"><a href="observational-studies.html#cb25-13" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="sc">-</span><span class="fl">0.8</span>, <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb25-14"><a href="observational-studies.html#cb25-14" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">1.6</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.75</span>, <span class="at">label =</span> <span class="st">&quot;True effect&quot;</span>) <span class="sc">+</span></span>
-<span id="cb25-15"><a href="observational-studies.html#cb25-15" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb25-16"><a href="observational-studies.html#cb25-16" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p>Change the age coefficient in the exercise equation from −0.6 to zero and rerun both blocks. What happens to the gap between the slopes?</p>
+<p><strong>How much does age confound the comparison?</strong></p>
+<p>In this simulation, older people exercise less and have higher risk scores. The dashed line marks the true effect of exercise, −0.8 points per unit.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="observational-studies.html#cb12-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">235</span>)</span>
+<span id="cb12-2"><a href="observational-studies.html#cb12-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb12-3"><a href="observational-studies.html#cb12-3" tabindex="-1"></a>age <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)  <span class="co"># standardized age</span></span>
+<span id="cb12-4"><a href="observational-studies.html#cb12-4" tabindex="-1"></a>exercise <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.6</span> <span class="sc">*</span> age <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb12-5"><a href="observational-studies.html#cb12-5" tabindex="-1"></a>risk <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.8</span> <span class="sc">*</span> exercise <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> age <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb12-6"><a href="observational-studies.html#cb12-6" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="observational-studies.html#cb12-7" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb12-8"><a href="observational-studies.html#cb12-8" tabindex="-1"></a>  <span class="at">Crude =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(risk <span class="sc">~</span> exercise))[[<span class="st">&quot;exercise&quot;</span>]],</span>
+<span id="cb12-9"><a href="observational-studies.html#cb12-9" tabindex="-1"></a>  <span class="at">Adjusted =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(risk <span class="sc">~</span> exercise <span class="sc">+</span> age))[[<span class="st">&quot;exercise&quot;</span>]]</span>
+<span id="cb12-10"><a href="observational-studies.html#cb12-10" tabindex="-1"></a>)</span>
+<span id="cb12-11"><a href="observational-studies.html#cb12-11" tabindex="-1"></a><span class="fu">round</span>(slopes, <span class="dv">2</span>)</span>
+<span id="cb12-12"><a href="observational-studies.html#cb12-12" tabindex="-1"></a><span class="fu">barplot</span>(slopes, <span class="at">ylab =</span> <span class="st">&quot;Change in risk score per unit of exercise&quot;</span>,</span>
+<span id="cb12-13"><a href="observational-studies.html#cb12-13" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;grey75&quot;</span>, <span class="st">&quot;steelblue&quot;</span>))</span>
+<span id="cb12-14"><a href="observational-studies.html#cb12-14" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span><span class="fl">0.8</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p>Change −0.6 to zero and run the example again. What happens to the gap between the estimates?</p>
 </details>
 </div>
             </section>

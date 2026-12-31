@@ -24,42 +24,27 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Comparing crude and adjusted estimates**
+**How much does age confound the comparison?**
 
-In this simulation, older people exercise less and have higher heart disease risk scores. Run both blocks in order. Compare the crude and age-adjusted estimates with the simulated effect of −0.8 points per unit of exercise.
+In this simulation, older people exercise less and have higher risk scores. The dashed line marks the true effect of exercise, −0.8 points per unit.
 
 ```r
 set.seed(235)
 n <- 2000
-age_z <- rnorm(n)  # standardized age
-exercise <- -0.6 * age_z + rnorm(n)
-risk_score <- -0.8 * exercise + 0.5 * age_z + rnorm(n)
-df <- data.frame(risk_score, exercise, age_z)
-model_naive <- lm(risk_score ~ exercise, data = df)
-summary(model_naive)$coefficients["exercise", ]
-model_adjusted <- lm(risk_score ~ exercise + age_z, data = df)
-summary(model_adjusted)$coefficients["exercise", ]
-```
+age <- rnorm(n)  # standardized age
+exercise <- -0.6 * age + rnorm(n)
+risk <- -0.8 * exercise + 0.5 * age + rnorm(n)
 
-```r
-library(ggplot2)
-naive_estimate <- summary(model_naive)$coefficients["exercise", "Estimate"]
-adjusted_estimate <- summary(model_adjusted)$coefficients["exercise", "Estimate"]
-estimates <- data.frame(
-  Model = c("Naive", "Adjusted"),
-  Estimate = c(naive_estimate, adjusted_estimate)
+slopes <- c(
+  Crude = coef(lm(risk ~ exercise))[["exercise"]],
+  Adjusted = coef(lm(risk ~ exercise + age))[["exercise"]]
 )
-ggplot(estimates, aes(x = Model, y = Estimate, fill = Model)) +
-  geom_col(width = 0.5) +
-  labs(title = "Comparison of Naive vs Adjusted Estimates",
-       y = "Estimated Effect of Exercise",
-       x = "") +
-  geom_hline(yintercept = -0.8, linetype = 2) +
-  annotate("text", x = 1.6, y = -0.75, label = "True effect") +
-  theme_minimal() +
-  theme(legend.position = "none")
+round(slopes, 2)
+barplot(slopes, ylab = "Change in risk score per unit of exercise",
+        col = c("grey75", "steelblue"))
+abline(h = -0.8, lty = 2)
 ```
 
-Change the age coefficient in the exercise equation from −0.6 to zero and rerun both blocks. What happens to the gap between the slopes?
+Change −0.6 to zero and run the example again. What happens to the gap between the estimates?
 
 </details>

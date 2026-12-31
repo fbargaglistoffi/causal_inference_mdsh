@@ -1,35 +1,51 @@
 # Environmental exposures and maternal health
 
-**Decision context:** A maternal-health program wants to understand whether environmental pollution and extreme temperature are useful evidence for prioritizing prevention, outreach and resources.
-
-## Literature starting points
-
-- Bekkar et al. (2020), [Association of air pollution and heat exposure with preterm birth, low birth weight, and stillbirth in the US: a systematic review](https://doi.org/10.1001/jamanetworkopen.2020.8243).
-- [CDC WONDER Natality](https://wonder.cdc.gov/natality-expanded-current.html): understand definitions, geographic coverage and suppression.
-- Find three additional studies; compare pregnancy-specific exposure windows with annual county data and identify a defensible question or evidence gap.
+Should a maternal-health program prioritize outreach in counties with higher annual PM₂.₅ or more extreme-heat days?
 
 ## Data
 
-- [Research CSV](research.csv.gz): 574 named counties in the source, 2018 total PM₂.₅ and extreme heat, 2019 reported birth outcomes, denominators and baseline candidates.
-- [No-code CSV](no_code.csv): 574 complete rows for the example PM₂.₅ contrast and preterm birth percentage (27 above 9 µg/m³, 547 at or below).
-- [Validation and provenance](validation.json).
+[Research CSV](research.csv.gz) · [No-code CSV](no_code.csv) · [Validation and provenance](validation.json)
 
-Exposure fields: `pm25_lag1_ug_m3` (annual GL03 modeled concentration); extreme-heat days above the CDC local relative 95th percentile, maximum temperature 95°F or heat index 100°F (`heat_tmax_rel95_days`, `heat_tmax_abs95f_days`, `heat_index_abs100f_days`). `pm25_mean_gt9` equals 1 above 9 µg/m³ and 0 at or below 9 µg/m³.
+Both files cover 574 named counties. Baseline measures end by 2016.
+The research file links 2018 exposures to 2019 birth outcomes.
+All 574 counties have complete data for the [Causal Inference app](https://causalapp.streamlit.app/) example, `pm25_mean_gt9` and `preterm_birth_pct`.
 
-The [EPA primary annual PM₂.₅ standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) sets a level of 9.0 µg/m³ and uses an average of three annual means. The course uses that level to group modeled 2018 county means. A single modeled year cannot establish regulatory attainment or a safe exposure level.
+| Field | Meaning |
+| --- | --- |
+| `pm25_lag1_ug_m3` | GL03 modeled annual mean total PM₂.₅ in 2018 (µg/m³) |
+| `pm25_mean_gt9` | 1 above 9 µg/m³ (27 counties), 0 at or below 9 µg/m³ (547 counties) |
+| `heat_tmax_rel95_days` | Days above the local CDC 95th percentile for maximum temperature |
+| `heat_rel95_ge15` | At least 15 such days versus fewer than 15 |
+| `heat_tmax_abs95f_days` | Days with maximum temperature above 95°F |
+| `heat_index_abs100f_days` | Days with maximum heat index above 100°F |
+| `preterm_birth_pct` | Births before 37 completed weeks (%) |
+| `low_birth_weight_pct` | Births weighing less than 2,500 g (%) |
+| `gestational_diabetes_pct`, `gestational_hypertension_pct` | Births with each reported condition (%) |
 
-Only 27 counties in the classroom file exceed 9 µg/m³. Check overlap before comparing groups. A large comparison group cannot compensate for missing high-exposure counties within a subgroup.
+Each outcome has its own `_denom` counting births with known status.
+The `prior_*` BMI and smoking fields describe a different birth cohort three years earlier.
+`female_pct` is the percentage of county residents who are female. See the [common dictionary](../README.md#county-covariates).
 
-`heat_rel95_ge15` is a second illustrative contrast for alternative research. Outcomes: `preterm_birth_pct` (<37 completed weeks), `low_birth_weight_pct` (<2,500g), `gestational_diabetes_pct` and `gestational_hypertension_pct`. Each outcome has a distinct `_denom` (births with known status). Baseline candidates end by 2016; `prior_*` BMI and smoking variables describe a different county birth cohort three years earlier, not mothers in the outcome cohort. `female_pct` measures percent female in the county population; other baseline variables are in the [common dictionary](../README.md#county-covariates).
+The [EPA primary annual PM₂.₅ standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) uses 9.0 µg/m³ averaged over three years.
+One modeled year cannot establish regulatory attainment or a safe exposure level.
 
-## Develop the study
+## Study design
 
-- Decide whether the scientific question concerns prior-year county exposure or personal pregnancy exposure. The latter is not identifiable from these data: the 2018 exposure may precede conception, and annual data cannot identify trimester or delivery-day exposure.
-- Define county-level potential outcomes, target population and intervention/contrast. Distinguish equally weighted counties from births-weighted effects. Consider selection of larger counties and different denominators.
-- Design a DAG using evidence on deprivation, weather, background county demographic composition and healthcare access. Examine unconfoundedness, positivity, consistency and spatial interference. Avoid controlling for same-pregnancy complications when estimating a total effect if they may be downstream of exposure.
-- For the [Causal Inference app](https://causalapp.streamlit.app/), upload the no-code CSV, choose `pm25_mean_gt9` and `preterm_birth_pct`, and choose DAG-motivated candidates. Raw alternative heat and outcome fields are available for separate research designs; use appropriate methods for continuous exposures and spatial inference. Prespecify one baseline effect modifier.
-- Communicate implications cautiously; county associations are not individual maternal risk estimates. Do not reconstruct small event counts from rounded rates or attempt reidentification.
+- **Timing.** The 2018 exposure can precede conception. Annual county data cannot identify personal exposure by trimester or delivery day, or individual maternal risk.
+- **Population.** The sample favors larger counties. Decide whether to weight counties equally or by births. With only 27 counties above the cutoff, check overlap within your chosen baseline subgroup.
+- **Comparison.** Define the exposure change. Consider deprivation, weather, demographics, access to care and spillovers across counties. For a total effect, avoid adjusting for complications caused by exposure. Continuous exposures and spatial dependence need suitable methods.
 
-## Attribution and terms
+## Readings
 
-Observed public natality aggregates are from CDC WONDER via Karan Tejpal's [pinned perinatal-ews county files](https://github.com/karantejpal12/perinatal-ews/tree/b0210066d1ed2cf91348e919f89a7d50f1f36c74/results/2024), **not** predictions or an independently queried birth-certificate dataset. The secondary source's [MIT notice](UPSTREAM_LICENSE.txt) is included. Follow [CDC WONDER data-use restrictions](https://wonder.cdc.gov/datause.html), including statistical research only and no efforts to identify individuals or reconstruct small cells; keep suppressed data missing. Exposure and baseline sources: ACAG, CDC Environmental Public Health Tracking, Census, County Health Rankings & Roadmaps, gridMET. [Upstream data documentation](../panels/docs/births.md).
+- Bekkar et al. (2020), [Association of air pollution and heat exposure with preterm birth, low birth weight, and stillbirth in the US: a systematic review](https://doi.org/10.1001/jamanetworkopen.2020.8243).
+- [CDC WONDER Natality](https://wonder.cdc.gov/natality-expanded-current.html) covers definitions, geography and suppression.
+
+## Sources and use
+
+Observed CDC WONDER aggregates come from Karan Tejpal’s [pinned perinatal-ews county files](https://github.com/karantejpal12/perinatal-ews/tree/b0210066d1ed2cf91348e919f89a7d50f1f36c74/results/2024) ([MIT notice](UPSTREAM_LICENSE.txt)).
+The course used neither predictions nor a separate birth-certificate query.
+Exposure and baseline sources include ACAG, CDC Environmental Public Health Tracking, Census, County Health Rankings & Roadmaps and gridMET.
+See the [upstream data documentation](../panels/docs/births.md).
+
+[CDC WONDER restrictions](https://wonder.cdc.gov/datause.html) allow statistical research only.
+Keep suppressed values missing. Never identify individuals or reconstruct small counts from rounded rates.

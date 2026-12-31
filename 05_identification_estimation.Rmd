@@ -24,166 +24,82 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Compare crude and age-adjusted means**
+**Age and blood pressure**
 
-In this simulation, older patients have higher baseline blood pressure and receive a drug more often. The drug lowers blood pressure by 5 mmHg at every age. Compare the crude and age-adjusted differences.
+Older patients have higher blood pressure and receive treatment more often. Which estimate comes closer to the true effect of −5 mmHg?
 
 ```r
 set.seed(42)
 n <- 2000
-age_group <- sample(c("Young", "Old"), n, replace = TRUE, prob = c(0.5, 0.5))
-# Confounding: older patients more likely to be treated
-treat_prob <- ifelse(age_group == "Old", 0.7, 0.3)
-W <- rbinom(n, 1, treat_prob)
-# True treatment effect = -5 (reduces BP), but old have higher baseline BP
-Y <- 120 + 15 * (age_group == "Old") - 5 * W + rnorm(n, sd = 10)
-df <- data.frame(age_group, W, Y)
+age <- sample(c("Younger", "Older"), n, replace = TRUE)
+W <- rbinom(n, 1, ifelse(age == "Older", 0.7, 0.3))
+Y <- 120 + 15 * (age == "Older") - 5 * W + rnorm(n, sd = 10)
 
-# Naive estimate (biased by confounding)
-naive <- mean(df$Y[df$W == 1]) - mean(df$Y[df$W == 0])
-cat("Naive estimate:", round(naive, 2), "\n")
-
-# Stratified estimate
-strata <- split(df, df$age_group)
-effects <- sapply(strata, function(s) mean(s$Y[s$W == 1]) - mean(s$Y[s$W == 0]))
-weights <- sapply(strata, nrow) / n
-stratified <- sum(effects * weights)
-cat("Stratified estimate:", round(stratified, 2), "\n")
-cat("True effect: -5\n")
+means <- tapply(Y, list(age, W), mean)
+by_age <- means[, "1"] - means[, "0"]
+c(crude = mean(Y[W == 1]) - mean(Y[W == 0]),
+  adjusted = weighted.mean(by_age, table(age)))
 ```
 
-**Standardize model predictions**
+**Standardization**
 
-Treatment $W$ changes the mean outcome $Y$ by $2 + 0.5X$, where $X$ is a baseline characteristic. Compare the constant-effect regression coefficient with the mean difference between predictions under treatment and control. The true average effect is 2.
+The treatment effect varies with $X$ and averages 2. Compare a constant-effect regression with predictions under both treatment strategies.
 
 ```r
 set.seed(42)
 n <- 3000
 X <- rnorm(n)
 W <- rbinom(n, 1, plogis(0.5 * X))
-# True effect varies with X: ATE = E[2 + 0.5*X] = 2
 Y <- 1 + (2 + 0.5 * X) * W + 1.5 * X + rnorm(n)
-df <- data.frame(X, W, Y)
 
-# Standard regression (assumes constant effect)
-reg <- lm(Y ~ W + X, data = df)
-cat("Regression coefficient for W:", round(coef(reg)["W"], 3), "\n")
-
-# G-computation (allows heterogeneous effects)
-model <- lm(Y ~ W * X, data = df)
-df$Y1 <- predict(model, newdata = transform(df, W = 1))
-df$Y0 <- predict(model, newdata = transform(df, W = 0))
-gcomp_ate <- mean(df$Y1 - df$Y0)
-cat("G-computation ATE:", round(gcomp_ate, 3), "\n")
-cat("True ATE: 2\n")
+fit <- lm(Y ~ W * X)
+treated <- predict(fit, data.frame(W = 1, X))
+control <- predict(fit, data.frame(W = 0, X))
+c(regression = coef(lm(Y ~ W + X))[[2]],
+  standardized = mean(treated - control))
 ```
 
-**Assess balance after matching**
+**Matching and balance**
 
-Two baseline variables affect both treatment and outcome. Match each treated person to one control with a similar probability of treatment. Run both blocks in order to check balance and compare the estimated effect with the true value of 3.
+Match each treated patient to one control. Which covariate still has an absolute standardized mean difference above 0.1? Compare the crude and matched differences with the true effect of 3.
 
 ```r
-# install.packages("MatchIt") # if needed
 library(MatchIt)
-library(ggplot2)
-
 set.seed(42)
 n <- 2000
 X1 <- rnorm(n)
 X2 <- rnorm(n)
 W <- rbinom(n, 1, plogis(-1 + 0.8 * X1 + 0.6 * X2))
-Y <- 3 * W + 1.5 * X1 + X2 + rnorm(n)  # True ATE = 3
-df <- data.frame(X1, X2, W, Y)
+Y <- 3 * W + 1.5 * X1 + X2 + rnorm(n)
+patients <- data.frame(W, X1, X2, Y)
 
-# Naive estimate
-naive <- mean(df$Y[df$W == 1]) - mean(df$Y[df$W == 0])
-cat("Naive estimate:", round(naive, 2), "\n")
-
-# Propensity score matching
-m <- matchit(W ~ X1 + X2, data = df, method = "nearest", ratio = 1)
-matched_df <- match.data(m)
-
-# Check balance
-summary(m)
-
-# Estimate ATT from matched data
-att <- mean(matched_df$Y[matched_df$W == 1]) - mean(matched_df$Y[matched_df$W == 0])
-cat("Matched estimate (ATT):", round(att, 2), "\n")
-cat("True effect: 3\n")
+fit <- matchit(W ~ X1 + X2, data = patients, method = "nearest")
+plot(summary(fit), threshold = 0.1)
+pairs <- match.data(fit)
+c(crude = mean(Y[W == 1]) - mean(Y[W == 0]),
+  matched_ATT = with(pairs, mean(Y[W == 1]) - mean(Y[W == 0])))
 ```
 
-```r
-# Hold the original pooled standard deviation fixed for comparisons across stages.
-pooled_sd <- function(x, w) sqrt((var(x[w == 1]) + var(x[w == 0])) / 2)
-balance_before <- data.frame(
-  Variable = c("X1", "X2"),
-  SMD = c(
-    abs(mean(df$X1[df$W == 1]) - mean(df$X1[df$W == 0])) / pooled_sd(df$X1, df$W),
-    abs(mean(df$X2[df$W == 1]) - mean(df$X2[df$W == 0])) / pooled_sd(df$X2, df$W)
-  ),
-  Stage = "Before Matching"
-)
-balance_after <- data.frame(
-  Variable = c("X1", "X2"),
-  SMD = c(
-    abs(mean(matched_df$X1[matched_df$W == 1]) - mean(matched_df$X1[matched_df$W == 0])) / pooled_sd(df$X1, df$W),
-    abs(mean(matched_df$X2[matched_df$W == 1]) - mean(matched_df$X2[matched_df$W == 0])) / pooled_sd(df$X2, df$W)
-  ),
-  Stage = "After Matching"
-)
-balance <- rbind(balance_before, balance_after)
+**Inverse probability weighting**
 
-ggplot(balance, aes(x = Variable, y = SMD, fill = Stage)) +
-  geom_col(position = "dodge", width = 0.5) +
-  geom_hline(yintercept = 0.1, linetype = 2, color = "red") +
-  annotate("text", x = 2.4, y = 0.12, label = "SMD = 0.1 threshold", color = "red", size = 3) +
-  labs(title = "Covariate Balance Before and After Matching",
-       y = "Standardized Mean Difference", x = "") +
-  theme_minimal()
-```
-
-**Inspect overlap and calculate weighted means**
-
-Weight each patient by the inverse probability of receiving the treatment they actually received. Compare the weighted difference in means with the crude and regression estimates, then plot the treatment probabilities. Which patients receive the largest weights?
+Compare propensity scores across groups. Who gets the largest weights? Compare the three estimates with the true average effect of 2.
 
 ```r
 set.seed(42)
 n <- 3000
 X <- rnorm(n)
 W <- rbinom(n, 1, plogis(0.8 * X))
-Y <- 2 * W + 1.5 * X + rnorm(n)  # True ATE = 2
-df <- data.frame(X, W, Y)
+Y <- 2 * W + 1.5 * X + rnorm(n)
 
-# Estimate propensity score
-ps_model <- glm(W ~ X, data = df, family = binomial)
-df$ps <- predict(ps_model, type = "response")
+p <- fitted(glm(W ~ X, family = binomial))
+weight <- ifelse(W == 1, 1 / p, 1 / (1 - p))
+boxplot(p ~ W, xlab = "Treatment", ylab = "Propensity score")
+head(data.frame(W, p, weight)[order(weight, decreasing = TRUE), ])
 
-# IPW weights
-df$weight <- ifelse(df$W == 1, 1 / df$ps, 1 / (1 - df$ps))
-
-# IPW estimate
-ipw_ate <- weighted.mean(df$Y[df$W == 1], df$weight[df$W == 1]) -
-           weighted.mean(df$Y[df$W == 0], df$weight[df$W == 0])
-cat("IPW estimate:", round(ipw_ate, 2), "\n")
-
-# Compare to naive and regression
-naive <- mean(df$Y[df$W == 1]) - mean(df$Y[df$W == 0])
-reg <- coef(lm(Y ~ W + X, data = df))["W"]
-cat("Naive estimate:", round(naive, 2), "\n")
-cat("Regression estimate:", round(reg, 2), "\n")
-cat("True ATE: 2\n")
-```
-
-```r
-library(ggplot2)
-# Visualize propensity score distributions
-ggplot(df, aes(x = ps, fill = factor(W))) +
-  geom_histogram(alpha = 0.5, position = "identity", bins = 40) +
-  labs(title = "Propensity Score Distributions by Treatment Group",
-       x = "Propensity Score", y = "Count", fill = "Treatment") +
-  scale_fill_manual(values = c("0" = "#d62728", "1" = "#1f77b4"),
-                    labels = c("Control", "Treated")) +
-  theme_minimal()
+c(crude = mean(Y[W == 1]) - mean(Y[W == 0]),
+  regression = coef(lm(Y ~ W + X))[[2]],
+  weighted = weighted.mean(Y[W == 1], weight[W == 1]) -
+             weighted.mean(Y[W == 0], weight[W == 0]))
 ```
 
 </details>

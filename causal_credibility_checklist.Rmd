@@ -1,16 +1,10 @@
 # Causal credibility checklist {.unnumbered #the-complete-causal-credibility-checklist}
 
-Use these eight questions when you read a paper, plan your study or review a team’s report. For each answer, identify the evidence you have and the assumption you still need.
-
-1. **[Is the causal question well-defined?](foundations-of-causal-thinking.html)** Specify who is eligible, what changes, the alternative, the outcome, the follow-up period and the effect measure.
-2. **[How was treatment assigned?](randomized-controlled-trials.html)** Trace the process that placed each person or county in a group. Distinguish assignment from uptake.
-3. **[Is the comparison fair?](randomized-controlled-trials.html)** Would the groups have had similar outcomes under the same strategy? Check eligibility, time zero, follow-up and overlap.
-4. **[Could confounding explain the result?](observational-studies.html)** Name a common cause of treatment and outcome. Was it measured before treatment? What could remain unmeasured?
-5. **[Are the right variables being adjusted for?](introduction-to-causal-diagrams-dags.html)** Use the diagram to justify which paths you need to close. Check whether conditioning might open another path or block part of the effect you want.
-6. **[Is the estimation strategy appropriate?](from-identification-to-estimation.html)** Match the method to the target population, causal contrast and design. Check the outcome units and the assumptions behind the interval.
-7. **[Could the effect vary across groups, and through which pathways might it operate?](effect-modification-and-mediation.html)** Separate characteristics measured before treatment from consequences of treatment. State the effect scale and how much evidence supports each explanation.
-8. **[What other threats could undermine the conclusions?](other-common-pitfalls-and-how-to-identify-them.html)** Examine selection, measurement, missing data, timing and dependence between units. Explain how the most important threat could change your conclusion.
-
-::: {.project-task}
-**Team project.** Write the strongest claim your evidence supports. Then name the assumption that would most change that claim if it failed.
-:::
+1. **[What effect are you estimating?](foundations-of-causal-thinking.html)** Define the population, alternatives, outcome, time frame and effect measure.
+2. **[How was treatment assigned?](randomized-controlled-trials.html)** Distinguish assignment from uptake.
+3. **[Is the comparison fair?](randomized-controlled-trials.html)** Check eligibility, time zero, follow-up and overlap.
+4. **[What could confound the result?](observational-studies.html)** Name a common cause of treatment and outcome. Was it measured?
+5. **[What should you adjust for?](introduction-to-causal-diagrams-dags.html)** Use your diagram to justify which paths to close or leave open.
+6. **[Does the method fit the question?](from-identification-to-estimation.html)** Check the target, units and uncertainty.
+7. **[For whom and through which pathways?](effect-modification-and-mediation.html)** Distinguish baseline effect modifiers from mediators. Specify the effect scale.
+8. **[What could change your conclusion?](other-common-pitfalls-and-how-to-identify-them.html)** Consider selection, measurement, missing data, timing and dependence between units.

@@ -23,23 +23,9 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Drawing the smoking and lung cancer graph**
+**Chains, forks and colliders**
 
-Suppose socioeconomic status (SES) affects both smoking and lung cancer risk, while smoking affects risk through tar exposure. Which path should stay open when estimating the total effect of smoking?
-
-```r
-library(igraph)
-g <- graph_from_literal(
-  Smoking -+ Tar -+ Lung_cancer,
-  SES -+ Smoking, SES -+ Lung_cancer
-)
-plot(g, layout = layout_in_circle(g), vertex.size = 32,
-     vertex.label.color = "black", edge.arrow.size = 0.5)
-```
-
-**Drawing the three paths**
-
-Compare a chain, a fork and a collider. In each graph, would conditioning on the middle node open or block the path between the other two variables?
+Use the igraph package to draw each path. What happens when you condition on its middle variable?
 
 ```r
 library(igraph)
@@ -49,15 +35,26 @@ paths <- list(
   Collider = graph_from_literal(Flu -+ Hospitalization +- Hip_fracture)
 )
 for (name in names(paths)) {
-  plot(paths[[name]], layout = layout_in_circle(paths[[name]]),
-       main = name, vertex.size = 34, vertex.label.color = "black",
-       edge.arrow.size = 0.6)
+  plot(paths[[name]], main = name, layout = layout_in_circle,
+       vertex.label.color = "black", edge.arrow.size = 0.5)
 }
+```
+
+**Smoking and lung cancer**
+
+Socioeconomic status (SES) affects both smoking and lung cancer risk. Which path should stay open to estimate the total effect of smoking?
+
+```r
+library(igraph)
+g <- graph_from_literal(Smoking -+ Tar -+ Lung_cancer,
+                        Smoking +- SES -+ Lung_cancer)
+plot(g, layout = layout_in_circle, vertex.label.color = "black",
+     edge.arrow.size = 0.5)
 ```
 
 **Selection on a collider**
 
-Two independent traits influence a simulated fame score. Compare their correlation in the full sample with their correlation among people in the top fifth of the score.
+Two independent traits influence a simulated fame score. Compare their correlation in the full sample and in the top fifth of the score, shown in blue.
 
 ```r
 set.seed(235)
@@ -65,129 +62,60 @@ n <- 5000
 talent <- rnorm(n)
 beauty <- rnorm(n)
 fame <- 0.7 * talent + 0.7 * beauty + rnorm(n)
-df <- data.frame(talent, beauty, fame)
+top <- fame > quantile(fame, 0.8)
 
-# In the full population: no association
-cor(df$talent, df$beauty)
-
-# Among famous people (conditioning on collider): spurious negative association
-famous <- df[df$fame > quantile(df$fame, 0.8), ]
-cor(famous$talent, famous$beauty)
-
-library(ggplot2)
-df$famous <- ifelse(df$fame > quantile(df$fame, 0.8), "Famous", "Not Famous")
-ggplot(df, aes(x = talent, y = beauty, color = famous)) +
-  geom_point(alpha = 0.3, size = 0.8) +
-  geom_smooth(method = "lm", se = FALSE, linewidth = 1.2) +
-  labs(title = "Collider Bias: Conditioning on Fame",
-       x = "Talent", y = "Beauty", color = "") +
-  scale_color_manual(values = c("Famous" = "#1f77b4", "Not Famous" = "#d62728")) +
-  theme_minimal()
+cor(talent, beauty)
+cor(talent[top], beauty[top])
+plot(talent, beauty, pch = 16, cex = 0.5, col = "grey80")
+points(talent[top], beauty[top], pch = 16, cex = 0.5, col = "steelblue")
 ```
 
-Restricting the sample to high scores can induce a negative association. A high value of one trait can compensate for a low value of the other.
+**Which adjustment set recovers the total effect?**
 
-**Checking the open paths**
-
-Treatment $W$ and outcome $Y$ share a common cause $Z$. The effect of $W$ passes through mediator $M$. Compare the correlations before adjustment, after adjusting for $Z$, and after adjusting for both $Z$ and $M$.
+$Z$ affects both treatment $W$ and outcome $Y$. The entire effect of $W$ passes through $M$. Compare the slopes with the known total effect, $0.8 \times 0.6 = 0.48$.
 
 ```r
 set.seed(235)
-# Demonstrating d-separation with simulation
 n <- 5000
-Z <- rnorm(n)         # Common cause
-W <- 0.6 * Z + rnorm(n)   # Treatment
-M <- 0.5 * W + rnorm(n)   # Mediator
-Y <- 0.4 * M + 0.5 * Z + rnorm(n)  # Outcome
-C <- 0.3 * W + 0.3 * Y + rnorm(n)  # Collider
+Z <- rnorm(n)
+W <- 0.5 * Z + rnorm(n)
+M <- 0.8 * W + rnorm(n)
+Y <- 0.6 * M + 0.4 * Z + rnorm(n)
 
-df <- data.frame(W, Z, M, Y, C)
-
-# Marginal association between W and Y (d-connected)
-cor(df$W, df$Y)
-
-# Conditional on Z: still associated (causal path through M remains open)
-resid_W <- residuals(lm(W ~ Z, data = df))
-resid_Y <- residuals(lm(Y ~ Z, data = df))
-cor(resid_W, resid_Y)
-
-# Conditional on Z and M: now d-separated (both paths blocked)
-resid_W2 <- residuals(lm(W ~ Z + M, data = df))
-resid_Y2 <- residuals(lm(Y ~ Z + M, data = df))
-cor(resid_W2, resid_Y2)
-```
-
-The last residual correlation should be close to zero in this linear Gaussian example. A small sample correlation alone cannot establish that the diagram is correct.
-
-**Comparing three adjustment sets**
-
-Treatment $W$ affects outcome $Y$ through mediator $M$, and $Z$ confounds the comparison. The total effect of a one-unit increase in $W$ is $0.8 \times 0.6 = 0.48$ in this example. Compare the three slopes with that value.
-
-```r
-library(ggplot2)
-set.seed(235)
-# Demonstrating the backdoor criterion
-n <- 5000
-Z <- rnorm(n)                          # Confounder
-W <- 0.5 * Z + rnorm(n)               # Treatment
-M <- 0.8 * W + rnorm(n)               # Mediator
-Y <- 0.6 * M + 0.4 * Z + rnorm(n)    # Outcome (true total effect of W = 0.8 * 0.6 = 0.48)
-
-df <- data.frame(Z, W, M, Y)
-
-# Naive (biased): confounding through Z
-naive <- lm(Y ~ W, data = df)
-summary(naive)$coefficients["W", "Estimate"]
-
-# Correct: adjust for Z only (backdoor criterion satisfied)
-correct <- lm(Y ~ W + Z, data = df)
-summary(correct)$coefficients["W", "Estimate"]
-
-# Wrong: adjust for mediator M (blocks causal path)
-wrong <- lm(Y ~ W + Z + M, data = df)
-summary(wrong)$coefficients["W", "Estimate"]
-
-estimates <- data.frame(
-  Model = c("Naive\n(no adjustment)", "Correct\n(adjust for Z)", "Wrong\n(adjust for Z + M)"),
-  Estimate = c(
-    summary(naive)$coefficients["W", "Estimate"],
-    summary(correct)$coefficients["W", "Estimate"],
-    summary(wrong)$coefficients["W", "Estimate"]
-  )
+slopes <- c(
+  Crude = coef(lm(Y ~ W))[["W"]],
+  "Adjust for Z" = coef(lm(Y ~ W + Z))[["W"]],
+  "Adjust for Z and M" = coef(lm(Y ~ W + Z + M))[["W"]]
 )
-estimates$Model <- factor(estimates$Model,
-  levels = c("Naive\n(no adjustment)", "Correct\n(adjust for Z)", "Wrong\n(adjust for Z + M)"))
+round(slopes, 2)
+barplot(slopes, ylab = "Estimated effect", col = "steelblue")
+abline(h = 0.48, lty = 2)
 
-ggplot(estimates, aes(x = Model, y = Estimate, fill = Model)) +
-  geom_col(width = 0.5) +
-  geom_hline(yintercept = 0.48, linetype = 2) +
-  annotate("text", x = 2.5, y = 0.50, label = "True total effect (0.48)") +
-  labs(title = "Backdoor Criterion: Correct vs Incorrect Adjustment",
-       y = "Estimated Effect of W on Y", x = "") +
-  scale_fill_manual(values = c("#d62728", "#2ca02c", "#ff7f0e")) +
-  theme_minimal() +
-  theme(legend.position = "none")
+# Compare correlations before and after blocking each path.
+cor(W, Y)
+cor(resid(lm(W ~ Z)), resid(lm(Y ~ Z)))
+cor(resid(lm(W ~ Z + M)), resid(lm(Y ~ Z + M)))
 ```
 
-The crude model leaves the path through $Z$ open. Adding $Z$ addresses that path. Adding $M$ as well blocks the only causal pathway in this example.
+Adjusting for $Z$ blocks the backdoor path. Adding $M$ blocks the causal path too. In this linear simulation, the last residual correlation should be near zero.
 
-**Drawing the air pollution and asthma graph**
+**Air pollution and childhood asthma**
 
-Suppose socioeconomic status (SES) and location each affect pollution exposure and childhood asthma risk. Which variables would you adjust for to estimate the total effect of pollution? Trace the paths through lung inflammation and hospital visits before deciding.
+Which variables would you adjust for to estimate the total effect of pollution? Trace the paths through lung inflammation and hospital visits.
 
 ```r
 library(igraph)
 asthma <- graph_from_literal(
-  SES -+ Pollution, SES -+ Asthma,
-  Location -+ Pollution, Location -+ Asthma,
+  Pollution +- SES -+ Asthma,
+  Pollution +- Location -+ Asthma,
   Genetics -+ Asthma,
   Pollution -+ Inflammation -+ Asthma,
-  Pollution -+ Hospital_visit, Asthma -+ Hospital_visit
+  Pollution -+ Hospital_visit +- Asthma
 )
-coords <- rbind(SES = c(-1, 1), Pollution = c(-2, 0), Asthma = c(2, 0),
-                Location = c(0, 1.7), Genetics = c(2, 1),
+coords <- rbind(Pollution = c(-2, 0), Asthma = c(2, 0),
+                SES = c(-1, 1), Location = c(0, 1.7), Genetics = c(2, 1),
                 Inflammation = c(0, 0), Hospital_visit = c(0, -1))
-plot(asthma, layout = coords[V(asthma)$name, ], vertex.size = 26,
+plot(asthma, layout = coords[V(asthma)$name, ],
      vertex.label.color = "black", edge.arrow.size = 0.5)
 ```
 

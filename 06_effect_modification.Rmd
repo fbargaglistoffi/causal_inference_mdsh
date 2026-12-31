@@ -23,58 +23,37 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Compare the overall and subgroup effects**
+**Average and subgroup effects**
 
-In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. Compare the overall average treatment effect (ATE) with the conditional average treatment effects (CATEs) by age group.
+In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. How can an overall estimate near zero hide both effects?
 
 ```r
 set.seed(42)
 n <- 2000
-age_group <- sample(c("Young", "Old"), n, replace = TRUE, prob = c(0.5, 0.5))
-W <- rbinom(n, 1, 0.5)  # Randomized treatment (no confounding)
-# Effect is +5 for young, -5 for old → ATE ≈ 0
-Y <- 50 + 5 * W * (age_group == "Young") - 5 * W * (age_group == "Old") + rnorm(n, sd = 5)
-df <- data.frame(age_group, W, Y)
+younger <- runif(n) < 0.5
+treated <- runif(n) < 0.5
+score <- 50 + treated * ifelse(younger, 5, -5) + rnorm(n, sd = 5)
 
-# Overall ATE
-ate <- mean(df$Y[df$W == 1]) - mean(df$Y[df$W == 0])
-cat("Overall ATE:", round(ate, 2), "\n")
-
-# CATE by subgroup
-cate_young <- mean(df$Y[df$W == 1 & df$age_group == "Young"]) -
-              mean(df$Y[df$W == 0 & df$age_group == "Young"])
-cate_old <- mean(df$Y[df$W == 1 & df$age_group == "Old"]) -
-            mean(df$Y[df$W == 0 & df$age_group == "Old"])
-cat("CATE (Young):", round(cate_young, 2), "\n")
-cat("CATE (Old):", round(cate_old, 2), "\n")
+effect <- function(group) {
+  mean(score[group & treated]) - mean(score[group & !treated])
+}
+young <- effect(younger)
+old <- effect(!younger)
+overall <- mean(score[treated]) - mean(score[!treated])
+effects <- c(Younger = young, Overall = overall, Older = old)
+round(effects, 2)
+barplot(effects, ylab = "Estimated effect (points)")
+abline(h = 0)
 ```
 
-```r
-library(ggplot2)
-effects <- data.frame(
-  Group = c("Overall", "Young", "Old"),
-  Effect = c(ate, cate_young, cate_old)
-)
-effects$Group <- factor(effects$Group, levels = c("Young", "Overall", "Old"))
-ggplot(effects, aes(x = Group, y = Effect, fill = Group)) +
-  geom_col(width = 0.5) +
-  geom_hline(yintercept = 0, linetype = 2) +
-  scale_fill_manual(values = c("Young" = "#1f77b4", "Overall" = "gray50", "Old" = "#d62728")) +
-  labs(title = "Treatment Effect by Subgroup",
-       subtitle = "Overall and age-specific differences in health scores",
-       y = "Estimated Effect", x = "") +
-  theme_minimal() +
-  theme(legend.position = "none")
-```
+**Changing the population mix**
 
-**Reweight the subgroup estimates**
-
-Keep the estimated group effects fixed. Recalculate the population average as you change the proportion of younger adults.
+Keep the subgroup estimates fixed. How does the population average change as the share of younger adults rises?
 
 ```r
 share_young <- c(0.25, 0.50, 0.75)
-weighted_effect <- share_young * cate_young + (1 - share_young) * cate_old
-data.frame(share_young, weighted_effect)
+average <- share_young * young + (1 - share_young) * old
+data.frame(share_young, average)
 ```
 
 </details>

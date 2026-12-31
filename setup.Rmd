@@ -1,41 +1,30 @@
 # Getting started {.unnumbered #setup}
 
-In the first two weeks, choose a research question and create a private place for your team to work.
+## Team repository {- #github}
 
-## Set up your team repository {- #github}
+By the end of Week 2, complete these steps.
 
-1. [Create a free GitHub account](https://github.com/signup) or sign in. Share your username privately with Timothy.
-2. Star the [course repository](https://github.com/fbargaglistoffi/causal_inference_mdsh) for quick access. Starring it carries no points.
-3. By the end of Week 2, have one teammate [create a repository](https://github.com/new). Choose **Private**, add a README and invite the rest of your team and [Timothy](https://github.com/timothyzshen) under **Settings → Collaborators**.
-4. Use **Add file → Upload files** to save team work. Keep individual appraisals and restricted data out of the repository.
+1. [Sign in or create a GitHub account](https://github.com/signup). Share your username privately with Timothy. Star the [course repository](https://github.com/fbargaglistoffi/causal_inference_mdsh). This step carries no points.
+2. [Create one private repository](https://github.com/new) per team. Invite teammates and [Timothy](https://github.com/timothyzshen) under **Settings → Collaborators**.
+3. In the README, list your question, roles and data version. Use **Add file → Upload files** for team work. Keep individual submissions and restricted data out.
 
-In your README, record your question, the data source and version, and who is responsible for each task. Add the protocol, diagram, analysis choices, outputs, report and presentation as the project develops.
+## Study tools {- #browser-tools}
 
-## Work in your browser {- #browser-tools}
+**Weeks 1–4.** Choose a [research track](research-incubator.html#tracks). Identify the unit of analysis and draw your causal diagram in [DAGitty](https://dagitty.net/).
 
-**Weeks 1–4.** Open a [research track](research-incubator.html), read the brief and decide what a row represents. Sketch the relationships you expect in [DAGitty](https://dagitty.net/). Save your diagram and explain which variables you plan to adjust for.
-
-**From Week 5.** Follow the classroom demonstration in the [Causal Inference app](https://causalapp.streamlit.app/). Download your track’s `no_code.csv` using **Download raw file** on GitHub. Check the sample, treatment coding, outcome units and baseline covariates before running an analysis. Save the file version, settings and output so another teammate can reproduce the result.
+**From Week 5.** Download `no_code.csv` using **Download raw file**. In the [Causal Inference app](https://causalapp.streamlit.app/), check the sample, treatment, outcome units and covariates. Save the settings and results.
 
 <details class="r-lab" id="r-setup">
 <summary>Optional R programming</summary>
 
-Install [R](https://cran.r-project.org/) and, if you like, [RStudio Desktop](https://posit.co/download/rstudio-desktop/). Each module ends with an **Optional R programming** menu. Open it to find the examples in lesson order. Run the blocks in order within each example.
+Install [R](https://cran.r-project.org/) and, if useful, [RStudio](https://posit.co/download/rstudio-desktop/). Run examples in order within each module.
 
-Install packages once. Choose only the ones used by the example you want to try.
-
-```r
-install.packages(c("ggplot2", "dplyr", "knitr", "scales"))
-```
-
-Load the packages you need when you start a session. To record your software versions, save the output of `sessionInfo()` alongside your analysis.
+Only the graph and matching examples need extra packages. Install them once.
 
 ```r
-library(ggplot2)
-library(dplyr)
-sessionInfo()
+install.packages(c("igraph", "MatchIt"))
 ```
 
-Some examples use specialized packages such as `igraph`, `bnlearn` or `MatchIt`. Install them the same way if you choose those examples.
+Save `sessionInfo()` with your results to record software versions.
 
 </details>

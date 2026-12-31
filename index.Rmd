@@ -10,50 +10,41 @@ description: "BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoni
 
 <div class="course-term">BIOSTAT M235 &nbsp; / &nbsp; MDSH &nbsp; / &nbsp; Winter 2027</div>
 
-In this course, you’ll learn to design a fair comparison, analyze health data and explain what the evidence means for a decision. Your team will follow one research question from the first class to the Week 10 symposium.
+In teams of three or four, design a study and use health data to inform a decision. Present your findings in Week 10.
 
-<div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Explore the eight research tracks</a><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></div>
+<div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Research tracks</a><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></div>
 
 ## Weekly schedule {- #schedule}
 
-The first class is **Saturday, January 9**. Weekly classes last three hours. Once a month we meet in person on Saturday and Sunday for three hours each day. All other meetings are online. Attendance is mandatory.
+**First class · Saturday, January 9.** Three-hour sessions meet online weekly and in person one weekend a month, on both Saturday and Sunday. Attendance is mandatory.
 
 | Week | Class | Project milestone |
 |:---|:---|:---|
 | 1 | [Foundations of causal thinking](foundations-of-causal-thinking.html) | Form a team and draft a question. |
-| 2 | [Randomized controlled trials](randomized-controlled-trials.html) | Find studies, rank two papers and set up your team repository. |
-| 3 | [Observational studies](observational-studies.html) | Identify alternative explanations for the association. |
-| 4 | [Causal diagrams (DAGs)](introduction-to-causal-diagrams-dags.html) | Draw a diagram and draft your protocol. |
+| 2 | [Randomized controlled trials](randomized-controlled-trials.html) | Find studies, [rank two papers](assignments.html#assignment-1) and [set up GitHub](setup.html#github). |
+| 3 | [Observational studies](observational-studies.html) | Identify plausible confounders. |
+| 4 | [Causal diagrams](introduction-to-causal-diagrams-dags.html) | Draw a DAG and draft the protocol. |
 | 5 | [Identification and estimation](from-identification-to-estimation.html) | **[Assignment 1 due](assignments.html#assignment-1)** · Protocol and appraisal |
-| 6 | [Effect modification and mediation](effect-modification-and-mediation.html) | Plan your analysis and consider subgroups and pathways. |
-| 7 | [Common pitfalls](other-common-pitfalls-and-how-to-identify-them.html) | Check the data and challenge your assumptions. |
-| 8 | [Flex week and project workshop](assignments.html#assignment-2) | **[Assignment 2 due](assignments.html#assignment-2)** · Analysis and interpretation |
-| 9 | [Research synthesis and peer review](assignments.html#peer-review) | Exchange feedback and revise your report. |
-| 10 | [Research symposium](assignments.html#symposium) | **Final project due** · Present your work and submit your report. |
+| 6 | [Effect modification and mediation](effect-modification-and-mediation.html) | Consider subgroups and pathways. |
+| 7 | [Common pitfalls](other-common-pitfalls-and-how-to-identify-them.html) | Check data and assumptions. |
+| 8 | [Project workshop and catch-up](assignments.html#assignment-2) | **[Assignment 2 due](assignments.html#assignment-2)** · Analysis and interpretation |
+| 9 | [Peer review](assignments.html#peer-review) | Exchange feedback and revise. |
+| 10 | [Research symposium](assignments.html#symposium) | **[Final project due](assignments.html#symposium)** · Report and presentation |
 
-Only the two assignments, final project, and attendance and participation count toward your [grade](assignments.html). The other weekly milestones help you prepare for each submission.
+## Teaching team {- #office-hours}
 
-## Teaching team and office hours {- #office-hours}
+**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor · [Email](mailto:falco@ucla.edu) · [GitHub](https://github.com/fbargaglistoffi)  
+**[Timothy Shen](https://github.com/timothyzshen)** · Teaching assistant · Projects, grading and attendance
 
-**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor · [GitHub](https://github.com/fbargaglistoffi)  
-Department of Biostatistics, UCLA Fielding School of Public Health  
-[falco@ucla.edu](mailto:falco@ucla.edu) · Course concepts, research design and project guidance
-
-**Timothy Shen** · Teaching assistant  
-Project coaching, analysis, assignment feedback, grading and attendance. Invite [timothyzshen](https://github.com/timothyzshen) to your private team repository.
-
-Check the MDSH course calendar for meeting details and office hours.
+See the MDSH calendar for meeting details and office hours.
 
 ## Readings and tools {- #tools}
 
-- **Course text.** Miguel A. Hernán and James M. Robins, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook). Each module lists its readings.
-- **In class.** Use the [course Linktree](https://linktr.ee/causal_inference_mdsh) to find resources. Bring a phone or laptop for live polls.
-- **Research.** Find the [project data](research-incubator.html), draw diagrams in [DAGitty](https://dagitty.net/) and analyze a course file in the [Causal Inference app](https://causalapp.streamlit.app/). Use the [eight checklist questions](the-complete-causal-credibility-checklist.html) to assess your conclusions.
-- **Further reading.** Paul Rosenbaum, *Causal Inference*, and Judea Pearl and Dana Mackenzie, *The Book of Why*.
-- **R examples.** [Installation and packages](setup.html#r-setup) · Open **Optional R programming** at the end of a module.
+- **Class** · [Course links](https://linktr.ee/causal_inference_mdsh) · [Causal Inference: What If](https://miguelhernan.org/whatifbook) · [Assignments and grading](assignments.html)
+- **Research** · [Causal checklist](the-complete-causal-credibility-checklist.html) · [DAGitty](https://dagitty.net/) · [Causal Inference app](https://causalapp.streamlit.app/) · [R setup](setup.html#r-setup)
 
 ## Student resources {- #student-resources}
 
 [UCLA Center for Accessible Education](https://cae.ucla.edu/) · [UCLA Equity, Diversity and Inclusion](https://equity.ucla.edu/) · [Fielding School resources](https://ph.ucla.edu/about-fsph/fsph-equity-diversity-and-inclusion-taking-action-together)
 
-Thank you to [Shravani Chiddarwar](https://www.linkedin.com/in/shravani-chiddarwar/), [Kevin Ngo](https://kevoinno.github.io/) and [Charlie Wang](https://www.linkedin.com/in/charliewang4615/) for helping prepare the course.
+Course contributors include [Shravani Chiddarwar](https://www.linkedin.com/in/shravani-chiddarwar/), [Kevin Ngo](https://kevoinno.github.io/) and [Charlie Wang](https://www.linkedin.com/in/charliewang4615/).

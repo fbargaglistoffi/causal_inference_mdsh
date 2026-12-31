@@ -25,252 +25,130 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Measure the effect of exposure noise**
+**Exposure measurement error**
 
-Each additional hour of weekly activity increases a simulated outcome by 2 units. Compare the slopes for true activity and activity measured with random error. What happens when you increase the error standard deviation?
+Each extra hour of activity increases the simulated outcome by 2 units. How does independent reporting noise change the slope?
 
 ```r
 set.seed(42)
 n <- 5000
-# True treatment (continuous: e.g., physical activity level in hours/week)
-W_true <- rnorm(n, mean = 5, sd = 2)
-Y <- 3 + 2 * W_true + rnorm(n, sd = 3)  # True effect of W on Y is 2
+activity <- rnorm(n, 5, 2)
+Y <- 3 + 2 * activity + rnorm(n, sd = 3)
+reported <- activity + rnorm(n, sd = 2)
 
-# Non-differential measurement error in treatment
-W_measured <- W_true + rnorm(n, sd = 2)  # Noisy measurement
-
-# Regression with true vs measured treatment
-model_true <- lm(Y ~ W_true)
-model_measured <- lm(Y ~ W_measured)
-
-cat("Effect with true treatment:", round(coef(model_true)["W_true"], 3), "\n")
-cat("Effect with measured treatment:", round(coef(model_measured)["W_measured"], 3), "\n")
-cat("True effect: 2\n")
-cat("Attenuation factor:", round(coef(model_measured)["W_measured"] / coef(model_true)["W_true"], 3), "\n")
+actual <- coef(lm(Y ~ activity))[[2]]
+noisy <- coef(lm(Y ~ reported))[[2]]
+c(actual = actual, reported = noisy, attenuation = noisy / actual)
 ```
 
-**Compare true and recorded exposure**
+**Systematic underreporting**
 
-In this simulation, people underreport smoking by one unit on average. Compare the slopes for actual and reported smoking, then set the reporting error standard deviation to zero to isolate the constant shift.
+People underreport smoking by one unit on average. Set the reporting error's standard deviation to zero. Does a constant shift alone change the slope?
 
 ```r
 set.seed(42)
 n <- 2000
-age <- rnorm(n, mean = 50, sd = 10)
-true_smoking <- 2 * age + rnorm(n)
-# Age has no direct effect on the outcome in this example.
-outcome_score <- 3 * true_smoking + rnorm(n)
-measured_smoking <- true_smoking - rnorm(n, mean = 1, sd = 0.5)
-true_model <- lm(outcome_score ~ true_smoking + age)
-biased_model <- lm(outcome_score ~ measured_smoking + age)
-true_coef <- summary(true_model)$coefficients["true_smoking", "Estimate"]
-biased_coef <- summary(biased_model)$coefficients["measured_smoking", "Estimate"]
-true_coef
-biased_coef
+age <- rnorm(n, 50, 10)
+smoking <- 2 * age + rnorm(n)
+Y <- 3 * smoking + rnorm(n)
+reported <- smoking - rnorm(n, mean = 1, sd = 0.5)
+
+c(actual = coef(lm(Y ~ smoking + age))[[2]],
+  reported = coef(lm(Y ~ reported + age))[[2]])
 ```
 
-**Draw the measurement diagram.** True exposure $W$ affects the outcome $Y$. Both $W$ and a reporting factor $U$ influence the recorded exposure $W^*$.
+**Measurement diagram**
+
+True exposure $W$ affects the outcome $Y$. Both $W$ and a reporting factor $U$ influence the recorded exposure $W^*$.
 
 ```r
-library(bnlearn)
 library(igraph)
-set.seed(42)
-
-dag <- model2network("[W][Y|W][W*|W:U][U]")
-g <- as.igraph(dag)
-plot(
-  g,
-  layout = layout_as_tree(g, root = c("W", "U")),
-  vertex.size = 40,
-  vertex.label.color = "black",
-  edge.arrow.size = 1
-)
+dag <- graph_from_literal(W -+ Y, W -+ `W*`, U -+ `W*`)
+plot(dag, vertex.size = 28)
 ```
 
-**Adjust for a noisy confounder**
+**Residual confounding**
 
-A baseline characteristic affects both treatment and outcome. Compare estimates with no adjustment, adjustment for the true characteristic and adjustment for a noisy proxy. Which comes closest to the true effect of 3?
+A baseline factor $X$ affects treatment and outcome. How much bias remains when we adjust for a noisy proxy? The true effect is 3.
 
 ```r
 set.seed(42)
 n <- 5000
-X_true <- rnorm(n)  # True confounder
-W <- 0.5 * X_true + rnorm(n)  # Treatment depends on confounder
-Y <- 3 * W + 2 * X_true + rnorm(n)  # True effect of W is 3, confounding effect is 2
+X <- rnorm(n)
+W <- 0.5 * X + rnorm(n)
+Y <- 3 * W + 2 * X + rnorm(n)
+proxy <- X + rnorm(n, sd = 1.5)
 
-# Measure confounder with error
-X_measured <- X_true + rnorm(n, sd = 1.5)
-
-# Adjust for true vs measured confounder
-model_true_adj <- lm(Y ~ W + X_true)
-model_meas_adj <- lm(Y ~ W + X_measured)
-model_unadj <- lm(Y ~ W)
-
-cat("Unadjusted estimate:", round(coef(model_unadj)["W"], 3), "\n")
-cat("Adjusted (true confounder):", round(coef(model_true_adj)["W"], 3), "\n")
-cat("Adjusted (measured confounder):", round(coef(model_meas_adj)["W"], 3), "\n")
-cat("True effect: 3\n")
+c(crude = coef(lm(Y ~ W))[[2]],
+  adjusted = coef(lm(Y ~ W + X))[[2]],
+  proxy = coef(lm(Y ~ W + proxy))[[2]])
 ```
 
-**Compare a source population with a selected sample**
+**Selection bias**
 
-Treatment and outcome start out independent, but both affect who enters the study. Compare the mean differences before and after selection, then plot the distributions.
+Treatment and outcome are independent, but both affect selection. Compare the treatment groups before and after restricting the sample.
 
 ```r
 set.seed(42)
 n <- 10000
-# In the population: W and Y are independent!
 W <- rbinom(n, 1, 0.5)
-Y <- rnorm(n, mean = 50, sd = 10)
+Y <- rnorm(n, 50, 10)
+selected <- runif(n) < plogis(-2 + W + 0.05 * Y)
 
-# Selection into study depends on both W and Y
-# More likely to be in study if treated OR if outcome is high
-selection_prob <- plogis(-2 + 1.0 * W + 0.05 * Y)
-selected <- rbinom(n, 1, selection_prob)
-
-df_pop <- data.frame(W, Y)
-df_study <- df_pop[selected == 1, ]
-
-# In the full population: no association
-cat("Population estimate (true):",
-    round(mean(df_pop$Y[df_pop$W == 1]) - mean(df_pop$Y[df_pop$W == 0]), 2), "\n")
-# In the selected sample: spurious association
-cat("Study sample estimate (biased):",
-    round(mean(df_study$Y[df_study$W == 1]) - mean(df_study$Y[df_study$W == 0]), 2), "\n")
-cat("Study sample size:", nrow(df_study), "out of", n, "\n")
+c(population = coef(lm(Y ~ W))[[2]],
+  selected = coef(lm(Y ~ W, subset = selected))[[2]])
+boxplot(Y[W == 0], Y[W == 1], Y[selected & W == 0], Y[selected & W == 1],
+        names = c("All 0", "All 1", "Selected 0", "Selected 1"),
+        ylab = "Outcome", xlab = "Sample and treatment status")
 ```
 
-```r
-library(ggplot2)
-plot_df <- rbind(
-  data.frame(W = factor(df_pop$W), Y = df_pop$Y, Sample = "Population"),
-  data.frame(W = factor(df_study$W), Y = df_study$Y, Sample = "Study Sample")
-)
-ggplot(plot_df, aes(x = W, y = Y, fill = W)) +
-  geom_boxplot(alpha = 0.7) +
-  facet_wrap(~Sample) +
-  scale_fill_manual(values = c("0" = "#d62728", "1" = "#1f77b4"),
-                    labels = c("Control", "Treated")) +
-  labs(title = "Selection Bias: Spurious Association in Selected Sample",
-       subtitle = "W and Y are independent in the population",
-       x = "Treatment", y = "Outcome") +
-  theme_minimal() +
-  theme(legend.position = "bottom")
-```
+**Assignment and receipt**
 
-**Draw assignment and treatment receipt separately**
-
-A trial randomly assigns an offer of treatment $Z$. Health status $U$ affects both treatment receipt $W$ and outcome $Y$. Trace the confounding path for receipt and consider what the direct arrow from $Z$ to $Y$ means.
+A trial randomizes an offer $Z$. Health $U$ influences receipt $W$ and outcome $Y$. Trace the confounding path for $W$. What would a direct effect of $Z$ on $Y$ mean?
 
 ```r
-library(bnlearn)
 library(igraph)
-set.seed(42)
-
-dag <- model2network("[Z][U][W|Z:U][Y|W:Z:U]")
-g <- as.igraph(dag)
-lay <- rbind(
-  Z = c(-1.1,  0.6),
-  W = c( 0.0,  0.6),
-  Y = c( 1.2,  0.6),
-  U = c(-1.2, -0.6)
-)[V(g)$name, , drop = FALSE]
-lay <- lay * 0.7
-edge_names <- apply(ends(g, E(g), names = TRUE), 1, paste, collapse = "->")
-curv <- rep(0, ecount(g))
-curv[edge_names == "Z->Y"] <- 0.65
-curv[edge_names == "U->Y"] <- -0.15
-plot(
-  g,
-  layout = lay,
-  vertex.size = 40,
-  vertex.label.color = "black",
-  edge.arrow.size = 1,
-  edge.curved = curv,
-  asp = 0,
-  xlim = c(-1.5, 1.5),
-  ylim = c(-1.5, 1.5)
-)
+dag <- graph_from_literal(Z -+ W, Z -+ Y, U -+ W, U -+ Y, W -+ Y)
+positions <- rbind(Z = c(-1, 1), W = c(0, 0), Y = c(1, 0), U = c(-1, -1))
+plot(dag, layout = positions[V(dag)$name, ], vertex.size = 28)
 ```
 
-**Compare survival with and without immortal time**
+**Immortal time bias**
 
-Patients must survive until treatment to enter the treated group. Compare survival by eventual treatment status, then count time before treatment as untreated time. Here treatment timing is independent of survival, hazards are constant and the true effect is zero.
+Patients must survive to start treatment. Compare survival by eventual treatment, then count time before treatment as untreated. Here treatment timing is independent of survival, hazards are constant and treatment has no effect.
 
 ```r
 set.seed(42)
-n <- 2000
+death <- rexp(2000, rate = 0.1)
+start <- rexp(2000, rate = 0.2)
+ever_treated <- start < death
+tapply(death, ever_treated, mean)  # Mean survival in years
 
-# Simulate survival times (exponential, no true treatment effect)
-true_survival <- rexp(n, rate = 0.1)  # Mean survival = 10 years
-
-# Time to receiving "treatment" (e.g., starting a drug, winning an award)
-time_to_treatment <- rexp(n, rate = 0.2)  # Mean = 5 years
-
-# Who actually gets treated? Only those who survive long enough
-treated <- true_survival > time_to_treatment
-cat("Proportion treated:", round(mean(treated), 3), "\n")
-
-# BIASED analysis: Compare survival of treated vs untreated
-# (includes immortal time for treated group)
-cat("\n=== Biased analysis (includes immortal time) ===\n")
-cat("Mean survival, treated:", round(mean(true_survival[treated]), 2), "years\n")
-cat("Mean survival, untreated:", round(mean(true_survival[!treated]), 2), "years\n")
-cat("Difference:", round(mean(true_survival[treated]) - mean(true_survival[!treated]), 2), "years\n")
-# Compare death rates per person-year with treatment status updated at initiation
-untreated_time <- sum(pmin(true_survival, time_to_treatment))
-treated_time <- sum(pmax(true_survival - time_to_treatment, 0))
-cat("Untreated death rate:", sum(!treated) / untreated_time, "\n")
-cat("Treated death rate:", sum(treated) / treated_time, "\n")
+# Deaths per person-year with treatment status updated at initiation
+untreated_time <- sum(pmin(death, start))
+treated_time <- sum(pmax(death - start, 0))
+c(untreated = sum(!ever_treated) / untreated_time,
+  treated = sum(ever_treated) / treated_time)
 ```
 
-**Compare individual and country-level associations**
+**Ecological fallacy**
 
-In this illustration, country wealth influences both chocolate consumption and a hypothetical achievement score. Compare the association across country averages with the association between individuals after adjustment for wealth.
+Country wealth drives both chocolate consumption and achievement. Compare the country-level association with the individual association adjusted for wealth.
 
 ```r
 set.seed(42)
-n_countries <- 30
-n_per_country <- 200
+country <- rep(1:30, each = 200)
+wealth <- rnorm(30, 50, 15)[country]
+chocolate <- 0.3 * wealth + rnorm(6000, sd = 10)
+achievement <- 0.2 * wealth + rnorm(6000, sd = 8)
 
-# Country-level wealth (the true driver)
-country_wealth <- rnorm(n_countries, mean = 50, sd = 15)
-
-# Individual-level data
-country_id <- rep(1:n_countries, each = n_per_country)
-wealth <- rep(country_wealth, each = n_per_country)
-
-# Chocolate consumption: driven by country wealth + individual noise
-chocolate <- 0.3 * wealth + rnorm(n_countries * n_per_country, sd = 10)
-
-# Nobel-like achievement: driven by country wealth + individual noise
-# NO direct association with chocolate
-achievement <- 0.2 * wealth + rnorm(n_countries * n_per_country, sd = 8)
-
-# Individual-level: controlling for wealth, no chocolate-achievement link
-model_individual <- lm(achievement ~ chocolate + wealth)
-cat("Individual-level association with chocolate (adjusted):",
-    round(coef(model_individual)["chocolate"], 4), "\n")
-
-# Country-level aggregation
-country_df <- data.frame(
-  chocolate = tapply(chocolate, country_id, mean),
-  achievement = tapply(achievement, country_id, mean)
-)
-model_ecological <- lm(achievement ~ chocolate, data = country_df)
-cat("Ecological (country-level) association with chocolate:",
-    round(coef(model_ecological)["chocolate"], 4), "\n")
-```
-
-```r
-library(ggplot2)
-ggplot(country_df, aes(x = chocolate, y = achievement)) +
-  geom_point(color = "#1f77b4", size = 3) +
-  geom_smooth(method = "lm", se = TRUE, color = "#d62728") +
-  labs(title = "Ecological Fallacy: Country-Level Correlation",
-       subtitle = "No individual-level effect exists — country wealth drives both variables",
-       x = "Average Chocolate Consumption", y = "Average Achievement Score") +
-  theme_minimal()
+averages <- aggregate(cbind(chocolate, achievement) ~ country, FUN = mean)
+fit <- lm(achievement ~ chocolate, data = averages)
+plot(achievement ~ chocolate, data = averages,
+     xlab = "Mean chocolate consumption", ylab = "Mean achievement")
+abline(fit)
+c(country = coef(fit)[[2]],
+  individual = coef(lm(achievement ~ chocolate + wealth))[[2]])
 ```
 
 </details>
