@@ -318,6 +318,34 @@
   margin: 0 1.15em 1em;
 }
 .book #section-.normal #r-setup > p:first-of-type { margin-top: 1.15em; }
+.book #section-.normal .r-lab .r-plot {
+  margin: 0 1.1em 1.1em;
+  break-inside: avoid;
+}
+.book #section-.normal .r-plot a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  cursor: zoom-in;
+}
+.book #section-.normal .r-plot a:is(:hover,:focus-visible) { border-color: var(--teal); }
+.book #section-.normal .r-plot img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 7px;
+}
+.book #section-.normal .r-plot figcaption {
+  color: var(--ink);
+  font-size: .93em;
+  line-height: 1.5;
+  margin-top: .7em;
+  padding-left: .8em;
+  border-left: 3px solid var(--teal);
+}
 .book #section-.normal .r-lab div.sourceCode {
   background: var(--quiet);
   border: 1px solid var(--line);
@@ -370,6 +398,7 @@
   .book #section-.normal .r-lab summary { gap: .6em; padding: .9em .8em; }
   .book #section-.normal .r-lab > summary::before { display: none; }
   .book #section-.normal .r-lab > summary { font-size: .93em; }
+  .book #section-.normal .r-lab .r-plot,
   .book #section-.normal .r-lab p,
   .book #section-.normal .r-lab div.sourceCode { margin-inline: .7em; }
   .book #section-.normal .r-tools { padding: .55em .85em; }

@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=ddb7371bc9d6" type="text/css" />
+<link rel="stylesheet" href="style.css?v=d2db12dfc9e3" type="text/css" />
 </head>
 
 <body>
@@ -224,6 +224,7 @@ Tools and assignments
 Average and subgroup effects
 </summary>
 <p>In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. How can an overall estimate near zero hide both effects?</p>
+<figure class="r-plot"><a href="r/plots/m06-01.svg?v=69347136d525" target="_blank" rel="noopener" title="Open full-size plot"><img src="r/plots/m06-01.svg?v=69347136d525" width="640" height="380" loading="lazy" decoding="async" alt="Enlarge plot for Average and subgroup effects"></a><figcaption>The overall estimate is near zero because the two age groups have effects of similar size in opposite directions.</figcaption></figure>
 <div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="effect-modification-and-mediation.html#cb22-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb22-2"><a href="effect-modification-and-mediation.html#cb22-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
 <span id="cb22-3"><a href="effect-modification-and-mediation.html#cb22-3" tabindex="-1"></a>younger <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
@@ -238,14 +239,17 @@ Average and subgroup effects
 <span id="cb22-12"><a href="effect-modification-and-mediation.html#cb22-12" tabindex="-1"></a>overall <span class="ot">&lt;-</span> <span class="fu">mean</span>(score[treated]) <span class="sc">-</span> <span class="fu">mean</span>(score[<span class="sc">!</span>treated])</span>
 <span id="cb22-13"><a href="effect-modification-and-mediation.html#cb22-13" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Younger =</span> young, <span class="at">Overall =</span> overall, <span class="at">Older =</span> old)</span>
 <span id="cb22-14"><a href="effect-modification-and-mediation.html#cb22-14" tabindex="-1"></a><span class="fu">round</span>(effects, <span class="dv">2</span>)</span>
-<span id="cb22-15"><a href="effect-modification-and-mediation.html#cb22-15" tabindex="-1"></a><span class="fu">barplot</span>(effects, <span class="at">ylab =</span> <span class="st">&quot;Estimated effect (points)&quot;</span>)</span>
-<span id="cb22-16"><a href="effect-modification-and-mediation.html#cb22-16" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>)</span></code></pre></div>
+<span id="cb22-15"><a href="effect-modification-and-mediation.html#cb22-15" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">barplot</span>(effects, <span class="at">ylab =</span> <span class="st">&quot;Estimated effect (points)&quot;</span>, <span class="at">border =</span> <span class="cn">NA</span>,</span>
+<span id="cb22-16"><a href="effect-modification-and-mediation.html#cb22-16" tabindex="-1"></a>             <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;#00766C&quot;</span>, <span class="st">&quot;#52667A&quot;</span>, <span class="st">&quot;#B74827&quot;</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">7</span>, <span class="dv">7</span>))</span>
+<span id="cb22-17"><a href="effect-modification-and-mediation.html#cb22-17" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>)</span>
+<span id="cb22-18"><a href="effect-modification-and-mediation.html#cb22-18" tabindex="-1"></a><span class="fu">text</span>(x, effects, <span class="fu">sprintf</span>(<span class="st">&quot;%+.2f&quot;</span>, effects), <span class="at">pos =</span> <span class="fu">ifelse</span>(effects <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span></code></pre></div>
 </details>
 <details class="r-example">
 <summary>
 Changing the population mix
 </summary>
 <p>Keep the subgroup estimates fixed. How does the population average change as the share of younger adults rises?</p>
+<figure class="r-plot"><a href="r/plots/m06-02.svg?v=c5300c61c1ff" target="_blank" rel="noopener" title="Open full-size plot"><img src="r/plots/m06-02.svg?v=c5300c61c1ff" width="640" height="380" loading="lazy" decoding="async" alt="Enlarge plot for Changing the population mix"></a><figcaption>The average changes sign as the mix of younger and older adults changes, even with fixed subgroup effects.</figcaption></figure>
 <div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="effect-modification-and-mediation.html#cb23-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb23-2"><a href="effect-modification-and-mediation.html#cb23-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
 <span id="cb23-3"><a href="effect-modification-and-mediation.html#cb23-3" tabindex="-1"></a>younger <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
@@ -260,7 +264,15 @@ Changing the population mix
 <span id="cb23-12"><a href="effect-modification-and-mediation.html#cb23-12" tabindex="-1"></a></span>
 <span id="cb23-13"><a href="effect-modification-and-mediation.html#cb23-13" tabindex="-1"></a>share_young <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>)</span>
 <span id="cb23-14"><a href="effect-modification-and-mediation.html#cb23-14" tabindex="-1"></a>average <span class="ot">&lt;-</span> share_young <span class="sc">*</span> young <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> share_young) <span class="sc">*</span> old</span>
-<span id="cb23-15"><a href="effect-modification-and-mediation.html#cb23-15" tabindex="-1"></a><span class="fu">data.frame</span>(share_young, average)</span></code></pre></div>
+<span id="cb23-15"><a href="effect-modification-and-mediation.html#cb23-15" tabindex="-1"></a><span class="fu">data.frame</span>(share_young, average)</span>
+<span id="cb23-16"><a href="effect-modification-and-mediation.html#cb23-16" tabindex="-1"></a></span>
+<span id="cb23-17"><a href="effect-modification-and-mediation.html#cb23-17" tabindex="-1"></a>pct <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> share_young</span>
+<span id="cb23-18"><a href="effect-modification-and-mediation.html#cb23-18" tabindex="-1"></a><span class="fu">plot</span>(pct, average, <span class="at">type =</span> <span class="st">&quot;o&quot;</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">&quot;#126290&quot;</span>,</span>
+<span id="cb23-19"><a href="effect-modification-and-mediation.html#cb23-19" tabindex="-1"></a>     <span class="at">xaxt =</span> <span class="st">&quot;n&quot;</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">80</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span id="cb23-20"><a href="effect-modification-and-mediation.html#cb23-20" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Younger adults in the population&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Average effect (points)&quot;</span>)</span>
+<span id="cb23-21"><a href="effect-modification-and-mediation.html#cb23-21" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, pct, <span class="fu">paste0</span>(pct, <span class="st">&quot;%&quot;</span>))</span>
+<span id="cb23-22"><a href="effect-modification-and-mediation.html#cb23-22" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb23-23"><a href="effect-modification-and-mediation.html#cb23-23" tabindex="-1"></a><span class="fu">text</span>(pct, average, <span class="fu">sprintf</span>(<span class="st">&quot;%+.2f&quot;</span>, average), <span class="at">pos =</span> <span class="dv">3</span>)</span></code></pre></div>
 </details>
 </details>
 </div>

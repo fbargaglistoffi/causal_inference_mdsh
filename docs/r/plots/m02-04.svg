@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='460.80pt' height='273.60pt' viewBox='0 0 460.80 273.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA='>
+    <rect x='0.00' y='0.00' width='460.80' height='273.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA=)'>
+<line x1='73.28' y1='220.32' x2='429.28' y2='220.32' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='73.28' y1='220.32' x2='73.28' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='124.14' y1='220.32' x2='124.14' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='174.99' y1='220.32' x2='174.99' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='225.85' y1='220.32' x2='225.85' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='276.71' y1='220.32' x2='276.71' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='327.57' y1='220.32' x2='327.57' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='378.42' y1='220.32' x2='378.42' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='429.28' y1='220.32' x2='429.28' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<text x='73.28' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='17.34px' lengthAdjust='spacingAndGlyphs'>-30</text>
+<text x='124.14' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='17.34px' lengthAdjust='spacingAndGlyphs'>-25</text>
+<text x='174.99' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='17.34px' lengthAdjust='spacingAndGlyphs'>-20</text>
+<text x='225.85' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='17.34px' lengthAdjust='spacingAndGlyphs'>-15</text>
+<text x='276.71' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='17.34px' lengthAdjust='spacingAndGlyphs'>-10</text>
+<text x='327.57' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>-5</text>
+<text x='378.42' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='429.28' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>5</text>
+<polyline points='59.04,20.16 59.04,220.32 443.52,220.32 ' style='stroke-width: 0.75; stroke: #24374B;' />
+<text x='251.28' y='265.68' text-anchor='middle' style='font-size: 12.00px;fill: #24374B; font-family: "Arial";' textLength='153.39px' lengthAdjust='spacingAndGlyphs'>Drug minus placebo (mmHg)</text>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8NDQzLjUyfDIwLjE2fDIyMC4zMg=='>
+    <rect x='59.04' y='20.16' width='384.48' height='200.16' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8NDQzLjUyfDIwLjE2fDIyMC4zMg==)'>
+<line x1='378.42' y1='220.32' x2='378.42' y2='20.16' style='stroke-width: 0.75; stroke: #B74827; stroke-dasharray: 4.00,4.00;' />
+<text x='73.28' y='51.14' style='font-size: 12.00px;fill: #24374B; font-family: "Arial";' textLength='161.47px' lengthAdjust='spacingAndGlyphs'>5,000 per arm, true effect −0.5</text>
+<text x='73.28' y='112.92' style='font-size: 12.00px;fill: #24374B; font-family: "Arial";' textLength='144.80px' lengthAdjust='spacingAndGlyphs'>20 per arm, true effect −0.5</text>
+<text x='73.28' y='174.69' style='font-size: 12.00px;fill: #24374B; font-family: "Arial";' textLength='141.47px' lengthAdjust='spacingAndGlyphs'>20 per arm, true effect −15</text>
+<line x1='366.38' y1='64.64' x2='378.41' y2='64.64' style='stroke-width: 2.25; stroke: #126290;' />
+<line x1='223.21' y1='126.42' x2='390.03' y2='126.42' style='stroke-width: 2.25; stroke: #126290;' />
+<line x1='98.35' y1='188.20' x2='323.66' y2='188.20' style='stroke-width: 2.25; stroke: #126290;' />
+<circle cx='372.40' cy='64.64' r='3.51' style='stroke-width: 0.75; stroke: #126290; fill: #126290;' />
+<circle cx='306.62' cy='126.42' r='3.51' style='stroke-width: 0.75; stroke: #126290; fill: #126290;' />
+<circle cx='211.00' cy='188.20' r='3.51' style='stroke-width: 0.75; stroke: #126290; fill: #126290;' />
+</g>
+</g>
+</svg>

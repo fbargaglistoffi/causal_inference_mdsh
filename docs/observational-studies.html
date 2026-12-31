@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=ddb7371bc9d6" type="text/css" />
+<link rel="stylesheet" href="style.css?v=d2db12dfc9e3" type="text/css" />
 </head>
 
 <body>
@@ -221,7 +221,8 @@ Tools and data
 </summary>
 <div class="r-tools"><a href="setup.html#r-setup">R setup</a><a class="r-download" download href="r/m235-module-03.R"><i class="fa fa-download" aria-hidden="true"></i> Download .R file</a></div>
 <p><strong>Adjusting for age</strong></p>
-<p>In this simulation, older people exercise less and have higher risk scores. The dashed line marks the true effect of exercise, −0.8 points per unit.</p>
+<p>Older people exercise less and have higher risk scores in this simulation. What changes if you set the age coefficient in the exercise equation to zero?</p>
+<figure class="r-plot"><a href="r/plots/m03-01.svg?v=fb1cbb5a0954" target="_blank" rel="noopener" title="Open full-size plot"><img src="r/plots/m03-01.svg?v=fb1cbb5a0954" width="640" height="380" loading="lazy" decoding="async" alt="Enlarge plot for Adjusting for age"></a><figcaption>Age adjustment moves the estimate from −1.02 to −0.81, close to the true effect of −0.80.</figcaption></figure>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="observational-studies.html#cb12-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">235</span>)</span>
 <span id="cb12-2"><a href="observational-studies.html#cb12-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
 <span id="cb12-3"><a href="observational-studies.html#cb12-3" tabindex="-1"></a>age <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)  <span class="co"># standardized age</span></span>
@@ -233,10 +234,15 @@ Tools and data
 <span id="cb12-9"><a href="observational-studies.html#cb12-9" tabindex="-1"></a>  <span class="at">Adjusted =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(risk <span class="sc">~</span> exercise <span class="sc">+</span> age))[[<span class="st">&quot;exercise&quot;</span>]]</span>
 <span id="cb12-10"><a href="observational-studies.html#cb12-10" tabindex="-1"></a>)</span>
 <span id="cb12-11"><a href="observational-studies.html#cb12-11" tabindex="-1"></a><span class="fu">round</span>(slopes, <span class="dv">2</span>)</span>
-<span id="cb12-12"><a href="observational-studies.html#cb12-12" tabindex="-1"></a><span class="fu">barplot</span>(slopes, <span class="at">ylab =</span> <span class="st">&quot;Change in risk score per unit of exercise&quot;</span>,</span>
-<span id="cb12-13"><a href="observational-studies.html#cb12-13" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;grey75&quot;</span>, <span class="st">&quot;steelblue&quot;</span>))</span>
-<span id="cb12-14"><a href="observational-studies.html#cb12-14" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span><span class="fl">0.8</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div>
-<p>Change −0.6 to zero and run the example again. What happens to the gap between the estimates?</p>
+<span id="cb12-12"><a href="observational-studies.html#cb12-12" tabindex="-1"></a>old <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">3.7</span>, <span class="fl">5.6</span>, <span class="fl">1.4</span>, <span class="fl">1.2</span>))</span>
+<span id="cb12-13"><a href="observational-studies.html#cb12-13" tabindex="-1"></a><span class="fu">plot</span>(slopes, <span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.12</span>, <span class="sc">-</span><span class="fl">0.65</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">2.6</span>),</span>
+<span id="cb12-14"><a href="observational-studies.html#cb12-14" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Risk score change per unit of exercise&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb12-15"><a href="observational-studies.html#cb12-15" tabindex="-1"></a>     <span class="at">yaxt =</span> <span class="st">&quot;n&quot;</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.7</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;#126290&quot;</span>, <span class="st">&quot;#00766C&quot;</span>))</span>
+<span id="cb12-16"><a href="observational-studies.html#cb12-16" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">labels =</span> <span class="fu">names</span>(slopes), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">tick =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-17"><a href="observational-studies.html#cb12-17" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="sc">-</span><span class="fl">0.8</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">&quot;#B74827&quot;</span>)</span>
+<span id="cb12-18"><a href="observational-studies.html#cb12-18" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.8</span>, <span class="fl">2.5</span>, <span class="st">&quot;True effect&quot;</span>, <span class="at">pos =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">&quot;#B74827&quot;</span>)</span>
+<span id="cb12-19"><a href="observational-studies.html#cb12-19" tabindex="-1"></a><span class="fu">text</span>(slopes, <span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>, <span class="fu">sprintf</span>(<span class="st">&quot;%.2f&quot;</span>, slopes), <span class="at">pos =</span> <span class="dv">2</span>, <span class="at">offset =</span> <span class="fl">0.8</span>, <span class="at">col =</span> <span class="st">&quot;#24374B&quot;</span>)</span>
+<span id="cb12-20"><a href="observational-studies.html#cb12-20" tabindex="-1"></a><span class="fu">par</span>(old)</span></code></pre></div>
 </details>
 </div>
             </section>

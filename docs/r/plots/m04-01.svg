@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='460.80pt' height='273.60pt' viewBox='0 0 460.80 273.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA='>
+    <rect x='0.00' y='0.00' width='460.80' height='273.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA=)'>
+</g>
+<defs>
+  <clipPath id='cpNy4yMHw0NTMuNjB8OC42NHwyNjQuOTY='>
+    <rect x='7.20' y='8.64' width='446.40' height='256.32' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNy4yMHw0NTMuNjB8OC42NHwyNjQuOTY=)'>
+<line x1='190.10' y1='57.69' x2='221.28' y2='57.69' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='213.36,60.14 214.42,59.54 215.68,58.95 217.32,58.35 221.28,57.76 221.28,57.62 217.32,57.02 215.68,56.43 214.42,55.83 213.36,55.24 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='311.67' y1='57.69' x2='342.85' y2='57.69' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='334.93,60.14 335.99,59.54 337.25,58.95 338.89,58.35 342.85,57.76 342.85,57.62 338.89,57.02 337.25,56.43 335.99,55.83 334.93,55.24 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='222.07' y1='136.80' x2='190.89' y2='136.80' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='198.81,134.35 197.75,134.95 196.49,135.54 194.85,136.13 190.89,136.73 190.89,136.87 194.85,137.47 196.49,138.06 197.75,138.65 198.81,139.25 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='311.67' y1='136.80' x2='342.85' y2='136.80' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='334.93,139.25 335.99,138.65 337.25,138.06 338.89,137.47 342.85,136.87 342.85,136.73 338.89,136.13 337.25,135.54 335.99,134.95 334.93,134.35 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='190.10' y1='215.91' x2='221.28' y2='215.91' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='213.36,218.36 214.42,217.77 215.68,217.17 217.32,216.58 221.28,215.98 221.28,215.84 217.32,215.25 215.68,214.65 214.42,214.06 213.36,213.46 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='343.64' y1='215.91' x2='312.46' y2='215.91' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='320.38,213.46 319.32,214.06 318.06,214.65 316.42,215.25 312.46,215.84 312.46,215.98 316.42,216.58 318.06,217.17 319.32,217.77 320.38,218.36 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<rect x='99.71' y='40.28' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #126290;' />
+<rect x='221.28' y='40.28' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #00766C;' />
+<rect x='342.85' y='40.28' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #126290;' />
+<rect x='99.71' y='119.40' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #126290;' />
+<rect x='221.28' y='119.40' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #00766C;' />
+<rect x='342.85' y='119.40' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #126290;' />
+<rect x='99.71' y='198.51' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #126290;' />
+<rect x='221.28' y='198.51' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #00766C;' />
+<rect x='342.85' y='198.51' width='91.18' height='34.81' style='stroke-width: 0.75; stroke: none; fill: #126290;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA=)'>
+<text x='145.30' y='60.42' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='41.02px' lengthAdjust='spacingAndGlyphs'>Smoking</text>
+<text x='266.87' y='61.40' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='14.64px' lengthAdjust='spacingAndGlyphs'>Tar</text>
+<text x='388.44' y='60.36' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='58.03px' lengthAdjust='spacingAndGlyphs'>Lung cancer</text>
+<text x='145.30' y='140.52' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='40.45px' lengthAdjust='spacingAndGlyphs'>Exercise</text>
+<text x='266.87' y='139.47' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='18.75px' lengthAdjust='spacingAndGlyphs'>Age</text>
+<text x='388.44' y='140.52' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='65.06px' lengthAdjust='spacingAndGlyphs'>Heart disease</text>
+<text x='145.30' y='219.63' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='14.64px' lengthAdjust='spacingAndGlyphs'>Flu</text>
+<text x='266.87' y='218.64' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='68.58px' lengthAdjust='spacingAndGlyphs'>Hospitalization</text>
+<text x='388.44' y='218.70' text-anchor='middle' style='font-size: 10.56px;fill: #FFFFFF; font-family: "Arial";' textLength='54.52px' lengthAdjust='spacingAndGlyphs'>Hip fracture</text>
+</g>
+<g clip-path='url(#cpNy4yMHw0NTMuNjB8OC42NHwyNjQuOTY=)'>
+<text x='23.73' y='61.99' style='font-size: 12.00px; font-weight: bold;fill: #24374B; font-family: "Arial";' textLength='33.33px' lengthAdjust='spacingAndGlyphs'>Chain</text>
+<text x='23.73' y='141.03' style='font-size: 12.00px; font-weight: bold;fill: #24374B; font-family: "Arial";' textLength='26.00px' lengthAdjust='spacingAndGlyphs'>Fork</text>
+<text x='23.73' y='220.21' style='font-size: 12.00px; font-weight: bold;fill: #24374B; font-family: "Arial";' textLength='44.66px' lengthAdjust='spacingAndGlyphs'>Collider</text>
+</g>
+</g>
+</svg>

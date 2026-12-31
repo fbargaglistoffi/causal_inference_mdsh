@@ -13,6 +13,12 @@ slopes <- c(
   Adjusted = coef(lm(risk ~ exercise + age))[["exercise"]]
 )
 round(slopes, 2)
-barplot(slopes, ylab = "Change in risk score per unit of exercise",
-        col = c("grey75", "steelblue"))
-abline(h = -0.8, lty = 2)
+old <- par(mar = c(3.7, 5.6, 1.4, 1.2))
+plot(slopes, 2:1, xlim = c(-1.12, -0.65), ylim = c(0.4, 2.6),
+     xlab = "Risk score change per unit of exercise", ylab = "",
+     yaxt = "n", pch = 19, cex = 1.7, col = c("#126290", "#00766C"))
+axis(2, at = 2:1, labels = names(slopes), las = 1, tick = FALSE)
+abline(v = -0.8, lty = 2, col = "#B74827")
+text(-0.8, 2.5, "True effect", pos = 2, col = "#B74827")
+text(slopes, 2:1, sprintf("%.2f", slopes), pos = 2, offset = 0.8, col = "#24374B")
+par(old)

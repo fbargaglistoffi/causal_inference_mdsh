@@ -8,17 +8,36 @@ paths <- list(
   Fork = graph_from_literal(Exercise +- Age -+ Heart_disease),
   Collider = graph_from_literal(Flu -+ Hospitalization +- Hip_fracture)
 )
-for (name in names(paths)) {
-  plot(paths[[name]], main = name, layout = layout_in_circle,
-       vertex.label.color = "black", edge.arrow.size = 0.5)
-}
+g <- disjoint_union(paths)
+xy <- cbind(rep(c(-1, 0, 1), 3), rep(1:-1, each = 3))
+old <- par(mar = c(0.6, 0.5, 0.6, 0.5))
+plot(g, layout = xy, rescale = FALSE, asp = NA,
+     xlim = c(-2, 1.4), ylim = c(-1.5, 1.5),
+     vertex.label.family = "sans", vertex.shape = "rectangle",
+     vertex.size = 75, vertex.size2 = 44,
+     vertex.color = rep(c("#126290", "#00766C", "#126290"), 3),
+     vertex.label = gsub("_", " ", V(g)$name), vertex.label.cex = 0.88,
+     vertex.label.color = "white", vertex.frame.color = NA,
+     edge.color = "#24374B", edge.width = 2, edge.arrow.size = 0.55)
+text(-2, 1:-1, names(paths), adj = 0, font = 2, col = "#24374B")
+par(old)
 
 # 02. Smoking and lung cancer ----
 library(igraph)
 g <- graph_from_literal(Smoking -+ Tar -+ Lung_cancer,
                         Smoking +- SES -+ Lung_cancer)
-plot(g, layout = layout_in_circle, vertex.label.color = "black",
-     edge.arrow.size = 0.5)
+xy <- rbind(Smoking = c(-1, 0), Lung_cancer = c(1, 0),
+            SES = c(0, 1), Tar = c(0, -1))
+old <- par(mar = rep(0.5, 4))
+plot(g, layout = xy[V(g)$name, ], rescale = FALSE, asp = NA,
+     xlim = c(-1.4, 1.4), ylim = c(-1.4, 1.4),
+     vertex.label.family = "sans", vertex.shape = "rectangle",
+     vertex.size = 75, vertex.size2 = 40,
+     vertex.label = gsub("_", " ", V(g)$name), vertex.label.color = "white",
+     vertex.color = c("#126290", "#00766C", "#126290", "#B74827"),
+     vertex.frame.color = NA, edge.color = "#24374B",
+     edge.width = 2, edge.arrow.size = 0.6)
+par(old)
 
 # 03. Selection on a collider ----
 set.seed(235)
@@ -30,8 +49,12 @@ top <- fame > quantile(fame, 0.8)
 
 cor(talent, beauty)
 cor(talent[top], beauty[top])
-plot(talent, beauty, pch = 16, cex = 0.5, col = "grey80")
-points(talent[top], beauty[top], pch = 16, cex = 0.5, col = "steelblue")
+show <- sample(n, 400)
+plot(talent[show], beauty[show], xlab = "Talent", ylab = "Beauty",
+     pch = 16, cex = 0.8, col = ifelse(top[show], "#126290", "#D2DEE6"))
+abline(lm(beauty ~ talent, subset = top), col = "#126290", lwd = 2)
+legend("topleft", c("Top fifth", "Others"), pch = 16, bty = "n",
+       col = c("#126290", "#D2DEE6"))
 
 # 04. Choosing an adjustment set ----
 set.seed(235)
@@ -47,8 +70,12 @@ slopes <- c(
   "Adjust for Z and M" = coef(lm(Y ~ W + Z + M))[["W"]]
 )
 round(slopes, 2)
-barplot(slopes, ylab = "Estimated effect", col = "steelblue")
-abline(h = 0.48, lty = 2)
+x <- barplot(slopes, names.arg = c("Crude", "Adjust for Z", "Adjust for Z and M"),
+             ylab = "Estimated effect", ylim = c(0, 0.8), border = NA,
+             col = c("#126290", "#00766C", "#126290"))
+text(x, slopes, sprintf("%.2f", slopes), pos = 3, col = "#24374B")
+abline(h = 0.48, lty = 2, col = "#B74827")
+text(x[3], 0.48, "Total effect", pos = 3, col = "#B74827")
 
 # Compare correlations before and after blocking each path.
 cor(W, Y)
@@ -64,8 +91,17 @@ asthma <- graph_from_literal(
   Pollution -+ Inflammation -+ Asthma,
   Pollution -+ Hospital_visit +- Asthma
 )
-coords <- rbind(Pollution = c(-2, 0), Asthma = c(2, 0),
-                SES = c(-1, 1), Location = c(0, 1.7), Genetics = c(2, 1),
-                Inflammation = c(0, 0), Hospital_visit = c(0, -1))
-plot(asthma, layout = coords[V(asthma)$name, ],
-     vertex.label.color = "black", edge.arrow.size = 0.5)
+xy <- rbind(Pollution = c(-1, 0), Asthma = c(1, 0), Genetics = c(1, 1.2),
+            SES = c(0, 1.5), Location = c(0, 0.5),
+            Inflammation = c(0, -0.5), Hospital_visit = c(0, -1.5))
+old <- par(mar = rep(0.5, 4))
+plot(asthma, layout = xy[V(asthma)$name, ], rescale = FALSE, asp = NA,
+     xlim = c(-1.4, 1.4), ylim = c(-1.9, 1.9),
+     vertex.label.family = "sans", vertex.shape = "rectangle",
+     vertex.size = 72, vertex.size2 = 46,
+     vertex.label = gsub("_", " ", V(asthma)$name), vertex.label.color = "white",
+     vertex.color = c("#126290", "#B74827", "#126290", "#B74827",
+                      "#24374B", "#00766C", "#24374B"),
+     vertex.frame.color = NA, edge.color = "#24374B",
+     edge.width = 2, edge.arrow.size = 0.55)
+par(old)

@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='460.80pt' height='273.60pt' viewBox='0 0 460.80 273.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA='>
+    <rect x='0.00' y='0.00' width='460.80' height='273.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA=)'>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8NDQzLjUyfDIwLjE2fDIyMC4zMg=='>
+    <rect x='59.04' y='20.16' width='384.48' height='200.16' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8NDQzLjUyfDIwLjE2fDIyMC4zMg==)'>
+<line x1='169.54' y1='67.11' x2='239.63' y2='112.66' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='230.93,110.19 231.98,110.25 233.13,110.38 234.44,110.62 236.06,111.05 239.59,112.73 239.66,112.60 236.71,110.06 235.65,108.76 234.90,107.65 234.32,106.65 233.83,105.72 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='171.01' y1='64.04' x2='330.73' y2='115.94' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='321.69,115.81 322.71,115.60 323.86,115.42 325.19,115.31 326.87,115.31 330.71,116.01 330.75,115.88 327.24,114.19 325.87,113.20 324.87,112.33 324.04,111.51 323.33,110.74 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='264.32' y1='120.24' x2='330.05' y2='120.24' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='321.41,122.90 322.32,122.39 323.35,121.87 324.58,121.35 326.18,120.83 330.05,120.31 330.05,120.17 326.18,119.65 324.58,119.13 323.35,118.61 322.32,118.09 321.41,117.58 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='169.54' y1='173.37' x2='239.63' y2='127.82' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='233.83,134.76 234.32,133.83 234.90,132.83 235.65,131.72 236.71,130.42 239.66,127.88 239.59,127.75 236.06,129.43 234.44,129.86 233.13,130.10 231.98,130.23 230.93,130.29 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<line x1='171.01' y1='176.44' x2='330.73' y2='124.54' style='stroke-width: 1.50; stroke: #24374B;' />
+<polygon points='323.33,129.74 324.04,128.97 324.87,128.15 325.87,127.28 327.24,126.29 330.75,124.60 330.71,124.47 326.87,125.17 325.19,125.17 323.86,125.06 322.71,124.88 321.69,124.67 ' style='stroke-width: 0.75; stroke: #24374B; fill: #24374B;' />
+<circle cx='158.61' cy='60.01' r='13.90' style='stroke-width: 0.75; stroke: none; fill: #24374B;' />
+<circle cx='251.28' cy='120.24' r='13.90' style='stroke-width: 0.75; stroke: none; fill: #126290;' />
+<circle cx='343.95' cy='120.24' r='13.90' style='stroke-width: 0.75; stroke: none; fill: #00766C;' />
+<circle cx='158.61' cy='180.47' r='13.90' style='stroke-width: 0.75; stroke: none; fill: #B74827;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA=)'>
+<text x='158.61' y='63.98' text-anchor='middle' style='font-size: 12.00px;fill: #FFFFFF; font-family: "Times";' textLength='7.33px' lengthAdjust='spacingAndGlyphs'>Z</text>
+<text x='251.28' y='124.14' text-anchor='middle' style='font-size: 12.00px;fill: #FFFFFF; font-family: "Times";' textLength='11.33px' lengthAdjust='spacingAndGlyphs'>W</text>
+<text x='343.95' y='124.21' text-anchor='middle' style='font-size: 12.00px;fill: #FFFFFF; font-family: "Times";' textLength='8.67px' lengthAdjust='spacingAndGlyphs'>Y</text>
+<text x='158.61' y='184.36' text-anchor='middle' style='font-size: 12.00px;fill: #FFFFFF; font-family: "Times";' textLength='8.67px' lengthAdjust='spacingAndGlyphs'>U</text>
+</g>
+</g>
+</svg>

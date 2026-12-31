@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='460.80pt' height='273.60pt' viewBox='0 0 460.80 273.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA='>
+    <rect x='0.00' y='0.00' width='460.80' height='273.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA=)'>
+</g>
+<defs>
+  <clipPath id='cpODAuNjR8NDQzLjUyfDIwLjE2fDIyMC4zMg=='>
+    <rect x='80.64' y='20.16' width='362.88' height='200.16' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODAuNjR8NDQzLjUyfDIwLjE2fDIyMC4zMg==)'>
+<circle cx='167.75' cy='78.12' r='4.59' style='stroke-width: 0.75; stroke: #126290; fill: #126290;' />
+<circle cx='315.08' cy='162.36' r='4.59' style='stroke-width: 0.75; stroke: #00766C; fill: #00766C;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NjAuODB8MC4wMHwyNzMuNjA=)'>
+<line x1='108.38' y1='220.32' x2='394.34' y2='220.32' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='108.38' y1='220.32' x2='108.38' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='179.87' y1='220.32' x2='179.87' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='251.36' y1='220.32' x2='251.36' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='322.85' y1='220.32' x2='322.85' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<line x1='394.34' y1='220.32' x2='394.34' y2='223.92' style='stroke-width: 0.75; stroke: #24374B;' />
+<text x='108.38' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>-1.1</text>
+<text x='179.87' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>-1.0</text>
+<text x='251.36' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>-0.9</text>
+<text x='322.85' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>-0.8</text>
+<text x='394.34' y='241.20' text-anchor='middle' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>-0.7</text>
+<polyline points='80.64,20.16 80.64,220.32 443.52,220.32 ' style='stroke-width: 0.75; stroke: #24374B;' />
+<text x='262.08' y='265.68' text-anchor='middle' style='font-size: 12.00px;fill: #24374B; font-family: "Arial";' textLength='203.39px' lengthAdjust='spacingAndGlyphs'>Risk score change per unit of exercise</text>
+<text x='71.28' y='166.66' text-anchor='end' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='46.69px' lengthAdjust='spacingAndGlyphs'>Adjusted</text>
+<text x='71.28' y='82.42' text-anchor='end' style='font-size: 12.00px;fill: #40566A; font-family: "Arial";' textLength='32.69px' lengthAdjust='spacingAndGlyphs'>Crude</text>
+</g>
+<g clip-path='url(#cpODAuNjR8NDQzLjUyfDIwLjE2fDIyMC4zMg==)'>
+<line x1='322.85' y1='220.32' x2='322.85' y2='20.16' style='stroke-width: 0.75; stroke: #B74827; stroke-dasharray: 4.00,4.00;' />
+<text x='315.65' y='38.86' text-anchor='end' style='font-size: 12.00px;fill: #B74827; font-family: "Arial";' textLength='56.67px' lengthAdjust='spacingAndGlyphs'>True effect</text>
+<text x='156.23' y='80.98' text-anchor='end' style='font-size: 12.00px;fill: #24374B; font-family: "Arial";' textLength='27.34px' lengthAdjust='spacingAndGlyphs'>-1.02</text>
+<text x='303.56' y='165.23' text-anchor='end' style='font-size: 12.00px;fill: #24374B; font-family: "Arial";' textLength='27.34px' lengthAdjust='spacingAndGlyphs'>-0.81</text>
+</g>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-# Run from the repository root. R examples are optional, static code blocks.
+# Run from the repository root. The build executes each module example to make its plot.
 bookdown::render_book("index.Rmd", output_format = "bookdown::gitbook", clean = TRUE)
 stopifnot(file.copy("sensitivity-analysis.Rhtml", "docs/sensitivity-analysis.html", overwrite = TRUE))
 
@@ -8,6 +8,31 @@ pages <- jsonlite::read_json(search_file, simplifyVector = FALSE)
 pages <- Filter(function(row) row[[1]] != "404.html", pages)
 # Use the rendered code as the single source for the .R download and copy buttons.
 dir.create("docs/r", showWarnings = FALSE)
+dir.create("docs/r/plots", showWarnings = FALSE)
+
+# Run the same code students copy, with a fresh workspace and a consistent canvas.
+example_figure <- function(code, heading, caption, path) {
+  tmp <- tempfile(fileext = "-%03d.svg")
+  pattern <- sub("%03d", "*", tmp, fixed = TRUE)
+  on.exit(unlink(Sys.glob(pattern)))
+  svglite::svglite(tmp, width = 6.4, height = 3.8, pointsize = 12, bg = "white")
+  tryCatch({
+    par(mar = c(3.7, 4.1, 1.4, 1.2), mgp = c(2.35, .65, 0), bty = "l", las = 1,
+        col.axis = "#40566A", col.lab = "#24374B", fg = "#24374B", tcl = -.25)
+    eval(parse(text = code), envir = new.env(parent = globalenv()))
+  }, finally = dev.off())
+  files <- Sys.glob(pattern)
+  if (length(files) != 1L) stop("Expected one plot for ", heading)
+  output <- file.path("docs", path)
+  stopifnot(file.copy(files, output, overwrite = TRUE))
+  url <- paste0(path, "?v=", substr(unname(tools::md5sum(output)), 1, 12))
+  paste0('<figure class="r-plot"><a href="', url, '" target="_blank" rel="noopener" ',
+         'title="Open full-size plot"><img src="', url, '" width="640" height="380" ',
+         'loading="lazy" decoding="async" alt="Enlarge plot for ',
+         htmltools::htmlEscape(heading, attribute = TRUE), '"></a><figcaption>',
+         htmltools::htmlEscape(caption), '</figcaption></figure>')
+}
+
 lab_headers <- list()
 for (i in seq_along(pages)) {
   page <- xml2::read_html(file.path("docs", pages[[i]][[1]]), encoding = "UTF-8")
@@ -33,12 +58,22 @@ for (i in seq_along(pages)) {
     if (n > 1L) stopifnot(length(examples) == n, all(vapply(examples, function(e) length(xml2::xml_find_all(e, ".//pre")), integer(1)) == 1L))
     headings <- trimws(xml2::xml_text(labels))
     code <- xml2::xml_text(blocks)
+    source_file <- list.files(pattern = sprintf("^%02d_.*[.]Rmd$", number))
+    stopifnot(length(source_file) == 1L)
+    source_lines <- readLines(source_file, encoding = "UTF-8")
+    captions <- grep("^<!-- plot: .+ -->$", source_lines, value = TRUE)
+    captions <- sub("^<!-- plot: (.+) -->$", "\\1", captions)
+    stopifnot(length(captions) == n)
+    figures <- vapply(seq_len(n), function(j) {
+      example_figure(code[j], headings[j], captions[j], sprintf("r/plots/m%02d-%02d.svg", number, j))
+    }, character(1))
     path <- sprintf("r/m235-module-%02d.R", number)
     sections <- sprintf("# %02d. %s ----\n%s", seq_len(n), headings, code)
     script <- c(paste("# UCLA BIOSTAT M235 |", title), "# Each example runs independently.",
                 "", paste(sections, collapse = "\n\n"))
     writeLines(enc2utf8(script), file.path("docs", path), useBytes = TRUE)
     lab_headers[[pages[[i]][[1]]]] <- list(
+      figures = figures,
       count = if (n == 1L) "1 example" else paste(n, "examples"),
       links = paste0('<div class="r-tools"><a href="setup.html#r-setup">R setup</a>',
         '<a class="r-download" download href="', path, '">',
@@ -88,6 +123,9 @@ for (file in c(vapply(pages, function(x) x[[1]], character(1)), "404.html")) {
     stopifnot(length(pos) == 1L, trimws(html[pos + 1L]) == "</summary>")
     html[pos] <- sprintf('<span>Optional R programming</span><span class="r-count">%s</span>', header$count)
     html <- append(html, header$links, after = pos + 1L)
+    starts <- grep('<div class="sourceCode"', html, fixed = TRUE)
+    stopifnot(length(starts) == length(header$figures))
+    html[starts] <- paste(header$figures, html[starts], sep = "\n")
   }
   writeLines(enc2utf8(html), path, useBytes = TRUE)
 }

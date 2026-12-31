@@ -25,7 +25,9 @@
 
 <details class="r-example"><summary>Chains, forks and colliders</summary>
 
-Use the igraph package to draw each path. What happens when you condition on its middle variable?
+Follow each pair of arrows. Which middle variable is a common cause?
+
+<!-- plot: Conditioning on the middle variable blocks a chain or fork and opens a collider path. -->
 
 ```r
 library(igraph)
@@ -34,31 +36,54 @@ paths <- list(
   Fork = graph_from_literal(Exercise +- Age -+ Heart_disease),
   Collider = graph_from_literal(Flu -+ Hospitalization +- Hip_fracture)
 )
-for (name in names(paths)) {
-  plot(paths[[name]], main = name, layout = layout_in_circle,
-       vertex.label.color = "black", edge.arrow.size = 0.5)
-}
+g <- disjoint_union(paths)
+xy <- cbind(rep(c(-1, 0, 1), 3), rep(1:-1, each = 3))
+old <- par(mar = c(0.6, 0.5, 0.6, 0.5))
+plot(g, layout = xy, rescale = FALSE, asp = NA,
+     xlim = c(-2, 1.4), ylim = c(-1.5, 1.5),
+     vertex.label.family = "sans", vertex.shape = "rectangle",
+     vertex.size = 75, vertex.size2 = 44,
+     vertex.color = rep(c("#126290", "#00766C", "#126290"), 3),
+     vertex.label = gsub("_", " ", V(g)$name), vertex.label.cex = 0.88,
+     vertex.label.color = "white", vertex.frame.color = NA,
+     edge.color = "#24374B", edge.width = 2, edge.arrow.size = 0.55)
+text(-2, 1:-1, names(paths), adj = 0, font = 2, col = "#24374B")
+par(old)
 ```
 
 </details>
 
 <details class="r-example"><summary>Smoking and lung cancer</summary>
 
-Socioeconomic status (SES) affects both smoking and lung cancer risk. Which path should stay open to estimate the total effect of smoking?
+Which path carries the total effect of smoking on lung cancer in this diagram?
+
+<!-- plot: Adjusting for socioeconomic status blocks the backdoor path while leaving the path through tar open. -->
 
 ```r
 library(igraph)
 g <- graph_from_literal(Smoking -+ Tar -+ Lung_cancer,
                         Smoking +- SES -+ Lung_cancer)
-plot(g, layout = layout_in_circle, vertex.label.color = "black",
-     edge.arrow.size = 0.5)
+xy <- rbind(Smoking = c(-1, 0), Lung_cancer = c(1, 0),
+            SES = c(0, 1), Tar = c(0, -1))
+old <- par(mar = rep(0.5, 4))
+plot(g, layout = xy[V(g)$name, ], rescale = FALSE, asp = NA,
+     xlim = c(-1.4, 1.4), ylim = c(-1.4, 1.4),
+     vertex.label.family = "sans", vertex.shape = "rectangle",
+     vertex.size = 75, vertex.size2 = 40,
+     vertex.label = gsub("_", " ", V(g)$name), vertex.label.color = "white",
+     vertex.color = c("#126290", "#00766C", "#126290", "#B74827"),
+     vertex.frame.color = NA, edge.color = "#24374B",
+     edge.width = 2, edge.arrow.size = 0.6)
+par(old)
 ```
 
 </details>
 
 <details class="r-example"><summary>Selection on a collider</summary>
 
-Two independent traits influence a simulated fame score. Compare their correlation in the full sample and in the top fifth of the score, shown in blue.
+Two independent traits influence fame. The blue line fits the top fifth of all fame scores.
+
+<!-- plot: Correlation falls from 0.03 overall to −0.20 in the top fifth. The plot shows 400 of 5,000 people. -->
 
 ```r
 set.seed(235)
@@ -70,15 +95,21 @@ top <- fame > quantile(fame, 0.8)
 
 cor(talent, beauty)
 cor(talent[top], beauty[top])
-plot(talent, beauty, pch = 16, cex = 0.5, col = "grey80")
-points(talent[top], beauty[top], pch = 16, cex = 0.5, col = "steelblue")
+show <- sample(n, 400)
+plot(talent[show], beauty[show], xlab = "Talent", ylab = "Beauty",
+     pch = 16, cex = 0.8, col = ifelse(top[show], "#126290", "#D2DEE6"))
+abline(lm(beauty ~ talent, subset = top), col = "#126290", lwd = 2)
+legend("topleft", c("Top fifth", "Others"), pch = 16, bty = "n",
+       col = c("#126290", "#D2DEE6"))
 ```
 
 </details>
 
 <details class="r-example"><summary>Choosing an adjustment set</summary>
 
-$Z$ affects both treatment $W$ and outcome $Y$. The entire effect of $W$ passes through $M$. Compare the slopes with the known total effect, $0.8 \times 0.6 = 0.48$.
+Treatment $W$ and outcome $Y$ share a cause $Z$. The entire effect of $W$ passes through $M$.
+
+<!-- plot: Adjusting for Z alone gives 0.50, close to the total effect of 0.48. -->
 
 ```r
 set.seed(235)
@@ -94,8 +125,12 @@ slopes <- c(
   "Adjust for Z and M" = coef(lm(Y ~ W + Z + M))[["W"]]
 )
 round(slopes, 2)
-barplot(slopes, ylab = "Estimated effect", col = "steelblue")
-abline(h = 0.48, lty = 2)
+x <- barplot(slopes, names.arg = c("Crude", "Adjust for Z", "Adjust for Z and M"),
+             ylab = "Estimated effect", ylim = c(0, 0.8), border = NA,
+             col = c("#126290", "#00766C", "#126290"))
+text(x, slopes, sprintf("%.2f", slopes), pos = 3, col = "#24374B")
+abline(h = 0.48, lty = 2, col = "#B74827")
+text(x[3], 0.48, "Total effect", pos = 3, col = "#B74827")
 
 # Compare correlations before and after blocking each path.
 cor(W, Y)
@@ -103,13 +138,13 @@ cor(resid(lm(W ~ Z)), resid(lm(Y ~ Z)))
 cor(resid(lm(W ~ Z + M)), resid(lm(Y ~ Z + M)))
 ```
 
-Adjusting for $Z$ blocks the backdoor path. Adding $M$ blocks the causal path too. In this linear simulation, the last residual correlation should be near zero.
-
 </details>
 
 <details class="r-example"><summary>Air pollution and childhood asthma</summary>
 
-Which variables would you adjust for to estimate the total effect of pollution? Trace the paths through lung inflammation and hospital visits.
+Which variables would you adjust for to estimate the total effect of pollution on childhood asthma?
+
+<!-- plot: Socioeconomic status and location are common causes. Hospital visits are a common effect. -->
 
 ```r
 library(igraph)
@@ -120,11 +155,20 @@ asthma <- graph_from_literal(
   Pollution -+ Inflammation -+ Asthma,
   Pollution -+ Hospital_visit +- Asthma
 )
-coords <- rbind(Pollution = c(-2, 0), Asthma = c(2, 0),
-                SES = c(-1, 1), Location = c(0, 1.7), Genetics = c(2, 1),
-                Inflammation = c(0, 0), Hospital_visit = c(0, -1))
-plot(asthma, layout = coords[V(asthma)$name, ],
-     vertex.label.color = "black", edge.arrow.size = 0.5)
+xy <- rbind(Pollution = c(-1, 0), Asthma = c(1, 0), Genetics = c(1, 1.2),
+            SES = c(0, 1.5), Location = c(0, 0.5),
+            Inflammation = c(0, -0.5), Hospital_visit = c(0, -1.5))
+old <- par(mar = rep(0.5, 4))
+plot(asthma, layout = xy[V(asthma)$name, ], rescale = FALSE, asp = NA,
+     xlim = c(-1.4, 1.4), ylim = c(-1.9, 1.9),
+     vertex.label.family = "sans", vertex.shape = "rectangle",
+     vertex.size = 72, vertex.size2 = 46,
+     vertex.label = gsub("_", " ", V(asthma)$name), vertex.label.color = "white",
+     vertex.color = c("#126290", "#B74827", "#126290", "#B74827",
+                      "#24374B", "#00766C", "#24374B"),
+     vertex.frame.color = NA, edge.color = "#24374B",
+     edge.width = 2, edge.arrow.size = 0.55)
+par(old)
 ```
 
 </details>
