@@ -1,110 +1,62 @@
 ---
-# title: "Causal Inference (MDSH)"
-# author: "Falco J. Bargagli-Stoffi"
-# date: "`r Sys.Date()`"
+title: "Causal Inference"
+lang: en
 site: bookdown::bookdown_site
 documentclass: book
-# bibliography: [book.bib, packages.bib]
-# url: your book url like https://bookdown.org/yihui/bookdown
-# cover-image: path to the social sharing image like images/cover.jpg
-description: |
-  An undergraduate course on causal inference
-# biblio-style: apalike
-# csl: chicago-fullnote-bibliography.csl
+description: "BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoning and a team research project in public health and medicine."
 ---
 
-# Welcome {.unnumbered}
+# Course overview {.unnumbered #index}
 
-Welcome to the course website for **Causal Inference** course. This course introduces the foundations of causal inference in public health and medical sciences, with an emphasis on distinguishing between association and causation in real-world research.
+<div class="course-term">BIOSTAT M235 &nbsp; / &nbsp; MDSH &nbsp; / &nbsp; Winter 2027</div>
 
-## Course Description {.unnumbered}
+Suppose patients who receive extra care return to the hospital more often. Did the care make things worse, or were these patients more likely to return in the first place?
 
-In this course, students will: 
+In this course, you’ll learn to design a fair comparison, analyze health data and explain what the evidence means for a decision. Your team will follow one research question from the first class to the Week 10 symposium. **You can complete the entire course without programming.**
 
-- Explore foundational concepts such as counterfactuals, causal estimands, and identification strategies.  
-- Learn how to critically evaluate causal claims in the medical and public health literature.  
-- Understand and apply experimental and observational study designs, causal diagrams, and bias adjustment methods.  
-- Develop practical skills through R-based tutorials and case studies.  
+<div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Explore the eight research tracks</a></div>
 
-This course is ideal for students interested in public health, epidemiology, biostatistics, or social science research. 
+## Weekly schedule {- #schedule}
 
-## Instructor {.unnumbered}
+The first class is **Saturday, January 9**. Weekly classes last three hours. Once a month we meet in person on Saturday and Sunday for three hours each day. All other meetings are online. Attendance is mandatory.
 
-**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)**  
-Assistant Professor  
-Department of Biostatistics  
-UCLA Fielding School of Public Health  
-[falco\@ucla.edu](mailto:falco@ucla.edu)  
+| Week | Class | Project milestone |
+|:---|:---|:---|
+| 1 | [Foundations of causal thinking](foundations-of-causal-thinking.html) | Form a team and draft a question. |
+| 2 | [Randomized controlled trials](randomized-controlled-trials.html) | Find studies, rank two papers and set up your team repository. |
+| 3 | [Observational studies](observational-studies.html) | Identify alternative explanations for the association. |
+| 4 | [Causal diagrams (DAGs)](introduction-to-causal-diagrams-dags.html) | Draw a diagram and draft your protocol. |
+| 5 | [Identification and estimation](from-identification-to-estimation.html) | **[Assignment 1 due](assignments.html#assignment-1)** · Protocol and appraisal |
+| 6 | [Effect modification and mediation](effect-modification-and-mediation.html) | Plan your analysis and consider subgroups and pathways. |
+| 7 | [Common pitfalls](other-common-pitfalls-and-how-to-identify-them.html) | Check the data and challenge your assumptions. |
+| 8 | [Flex week and project workshop](assignments.html#assignment-2) | **[Assignment 2 due](assignments.html#assignment-2)** · Analysis and interpretation |
+| 9 | [Research synthesis and peer review](assignments.html#peer-review) | Exchange feedback and revise your report. |
+| 10 | [Research symposium](assignments.html#symposium) | **Final project due** · Present your work and submit your report. |
 
-## Teaching Assistants {.unnumbered}  
+Only the two assignments, final project, and attendance and participation count toward your [grade](assignments.html). The other weekly milestones help you prepare for each submission.
 
-**Xinghua Tao**
+## Teaching team and office hours {- #office-hours}
 
-PhD Candidate
-Department of Biostatistics  
-UCLA Fielding School of Public Health  
-[xhtao@g.ucla.edu](mailto:xhtao@g.ucla.edu)  
+**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor  
+Department of Biostatistics, UCLA Fielding School of Public Health  
+[falco@ucla.edu](mailto:falco@ucla.edu) · Course concepts, research design and project guidance
 
+**Timothy Shen** · Teaching assistant  
+Project coaching, analysis, assignment feedback, grading and attendance. Invite [timothyzshen](https://github.com/timothyzshen) to your private team repository.
 
-## Course Logistics {.unnumbered}  
+Check the MDSH course calendar for meeting details and office hours.
 
--   **Offered**: Spring Term  
--   **Meetings**: Lecture (3 hours), Discussion (1 hour) — in-person unless otherwise announced  
--   **Assignments**: Posted on the course website, due before 8 PM on specified dates  
--   **Final Project**: Group presentation + written report during finals week  
+## Readings and tools {- #tools}
 
-## Materials {.unnumbered}  
+- **Course text.** Miguel A. Hernán and James M. Robins, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook). Each module lists its readings.
+- **In class.** Use the [course Linktree](https://linktr.ee/causal_inference_mdsh) to find resources. Bring a phone or laptop for live polls.
+- **Research.** Find the [project data](research-incubator.html), draw diagrams in [DAGitty](https://dagitty.net/) and analyze a course file in the [Causal Inference app](https://causalapp.streamlit.app/). Use the [eight checklist questions](the-complete-causal-credibility-checklist.html) to assess your conclusions.
+- **Further reading.** Paul Rosenbaum, *Causal Inference*, and Judea Pearl and Dana Mackenzie, *The Book of Why*.
 
-**Primary Textbook**:  
-Hernán MA, Robins JM. (2023) *Causal Inference: What If*  
-[Free PDF available here](https://static1.squarespace.com/static/675db8b0dd37046447128f5f/t/677676888e31cc50c2c33877/1735816881944/hernanrobins_WhatIf_2jan25.pdf)  
+Students who want to program can expand the optional R examples within each module. The [getting started guide](setup.html) includes installation help.
 
-**Secondary (Recommended) Texts**: - Rosenbaum PR. *Causal Inference*. MIT Press.  
-- Pearl J., Mackenzie D. *The Book of Why*. Basic Books.  
+## Student resources {- #student-resources}
 
-**Supplementary Readings**:  
-Will be shared throughout the course.  
+[UCLA Center for Accessible Education](https://cae.ucla.edu/) · [UCLA Equity, Diversity and Inclusion](https://equity.ucla.edu/) · [Fielding School resources](https://ph.ucla.edu/about-fsph/fsph-equity-diversity-and-inclusion-taking-action-together)
 
-## Learning Objectives {.unnumbered}  
-
-This course introduces students to the foundations of causal inference in public health and medical sciences, with a strong emphasis on the difference between **association and causation**. Students will learn to critically evaluate causal claims, understand causal diagrams (DAGs), and assess study design choices in both randomized and observational studies.  
-
-We will explore how causal effects are identified and estimated, how to detect and adjust for biases (like confounding and selection bias), and how to use critical thinking tools when reviewing public health research. Students will also be introduced to concepts like effect modification, interaction, and systems thinking through real-world applications.  
-
-## Upon successful completion of this course, students will be able to: {.unnumbered}  
-
--   Communicate medical and public health findings and causal claims in written and oral forms  
--   Evaluate causal claims in academic and public health literature  
--   Design and assess both randomized trials and observational studies  
--   Construct and analyze causal diagrams for identifying sources of bias  
--   Apply concepts of effect modification, interaction, and confounding  
--   Interpret findings within the context of public health policy and practice  
--   Work independently and collaboratively to assess causal research  
-
-## Office Hours {.unnumbered}  
-
-Falco J. Bargagli-Stoffi (course, final project):
-
-- Wednesdays: 8:00pm to 9:00pm on [Zoom](https://ucla.zoom.us/my/falco)
-
-Xinghua Tao (assignments, grading):
-
-- Via email at [xhtao@g.ucla.edu](mailto:xhtao@g.ucla.edu)  
-
-
-## Tools {.unnumbered}  
-
-This course will make use of:   
-- **R** and **RStudio**   
-- Interactive R tutorials and guided analysis   
-- GitHub for accessing materials and submitting assignments    
-
-## Useful Links {.unnumbered}  
-
--   [UCLA Center for Accessible Education](http://www.cae.ucla.edu)  
--   [UCLA Equity, Diversity, and Inclusion](https://equity.ucla.edu)  
--   [FSPH Inclusive Excellence Initiative](https://ph.ucla.edu/about-fsph/fsph-equity-diversity-and-inclusion-taking-action-together) 
-
-## Acknowledgments {-}
-
-Special thanks to [Shravani Chiddarwar](https://www.linkedin.com/in/shravani-chiddarwar/), [Kevin Ngo](https://kevoinno.github.io/), and [Charlie Wang](https://www.linkedin.com/in/charliewang4615/) for their invaluable help in preparing this course.
+Thank you to [Shravani Chiddarwar](https://www.linkedin.com/in/shravani-chiddarwar/), [Kevin Ngo](https://kevoinno.github.io/) and [Charlie Wang](https://www.linkedin.com/in/charliewang4615/) for helping prepare the course.

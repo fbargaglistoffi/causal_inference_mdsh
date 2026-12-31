@@ -1,18 +1,47 @@
-# Presentation of Final Projects
+# Assignments and grading {.unnumbered #assignments}
 
-> ## Class materials
->
-> Slides: [**Final Project Overview**](https://your-slide-link.com)
->
-> Recording: [**Project Presentation Session**](https://your-recording-link.com)
+Both assignments build toward your [Research Incubator](research-incubator.html) project. You’ll earn 60 points for team work and 40 for your individual contributions. We assess material you have studied and practiced in class.
 
-> ## Guidelines
->
-> -   Presentation of Final Projects
-> -   Review of group projects
+| Assessment | Due | Team | Individual | Total |
+|:---|:---|---:|---:|---:|
+| [Assignment 1](#assignment-1) | Week 5 | 15 | 10 | **25** |
+| [Assignment 2](#assignment-2) | Week 8 | 15 | 10 | **25** |
+| [Final project](#symposium) | Week 10 | 30 | 10 | **40** |
+| [Attendance and participation](#participation) | Weekly | 0 | 10 | **10** |
+| **Total** | | **60** | **40** | **100** |
 
-## Final Project
+## Assignment 1 · Study protocol and appraisal {- #assignment-1}
 
-The final project is a group-based assignment designed to assess your ability to critically evaluate causal claims in real-world public health or epidemiological research. Working in teams of 3–4, you will select a published study and analyze it through the lens of causal inference. This includes clearly identifying the causal question the authors are attempting to answer, articulating the assumptions underlying their analysis, and evaluating whether the study’s design supports a valid causal interpretation. You’ll be expected to consider the use of tools like directed acyclic graphs (DAGs), potential confounders, selection bias, and whether the identification strategy is sound.
+**Week 5 · Modules 1–4**
 
-In addition to identifying strengths and weaknesses in the study, your team will propose potential improvements or alternative approaches that could enhance causal validity. This might involve suggesting better adjustment strategies, different data collection designs, or more transparent modeling techniques. Ultimately, your goal is to interpret the study’s findings not just statistically, but causally — and explain their relevance for real-world public health policy or interventions. Your work will culminate in a 10-minute group presentation during Week 10 and a 3–4 page written report submitted during finals week, both of which demonstrate your ability to apply course concepts to actual scientific literature.
+**Team protocol (15 points).** Compare three or four studies relevant to your question. Identify a gap, define your population, treatment, comparator, outcome and follow-up period, then state the causal effect you want to estimate. Draw a causal diagram, justify the adjustment set and describe the assumptions your comparison requires. Estimation comes later.
+
+**Individual appraisal (10 points).** Rank two papers from the [six-study reading pool](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies) by the end of Week 2. Timothy will confirm your paper. It can cover a different topic from your project. In **400 words or fewer**, describe the research question and design, explain one assumption needed for a causal interpretation, identify a specific threat and draw one lesson for your team. Cite the study and submit your appraisal individually.
+
+## Assignment 2 · Analysis and interpretation {- #assignment-2}
+
+**Week 8 · Through Module 6**
+
+**Team memo (15 points).** Use the workshop to check the analysis against your protocol. Document the sample, file version, comparison and settings. Apply one method practiced in class and report the estimate with its units and uncertainty. Explain any change from the original protocol.
+
+**Individual interpretation (10 points).** Explain what the result means for the decision, which assumptions matter most and what remains uncertain. Consider a baseline characteristic that could modify the effect and a possible pathway linking treatment to outcome. A conceptual explanation is enough. Module 7 is outside the scope of this assignment.
+
+## Week 9 · Peer review {- #peer-review}
+
+Exchange report drafts. Identify one strength, one threat to the conclusion and one specific revision. Check that a teammate can reproduce the main result from the saved inputs, settings and outputs. Use the feedback to revise your report. This workshop carries no separate grade.
+
+## Week 10 · Research symposium {- #symposium}
+
+<!--
+> Slides: [**Final Project Overview**](slides/final-project.pdf)
+-->
+
+**Team report (30 points).** Write a scientific manuscript for researchers or a professional decision report for a stakeholder. In either format, connect the decision to your study design, findings, uncertainty and limitations. Explain what the evidence supports, even if the result is inconclusive.
+
+**Individual presentation and defense (10 points).** Each team member presents part of the study and answers a question about the design, analysis or interpretation.
+
+**Submission.** Include the final report, presentation, protocol, diagram, data documentation, analysis record and outputs in your [private team repository](setup.html#github). Submit the repository URL and final commit identifier through the course submission channel.
+
+## Attendance and participation {- #participation}
+
+Attendance is mandatory. Timothy records attendance and participation throughout the quarter. Contribute to Mentimeter polls, class discussions and team workshops. Poll participation counts toward engagement, and incorrect answers carry no penalty.

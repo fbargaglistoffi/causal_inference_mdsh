@@ -1,40 +1,47 @@
 # Foundations of Causal Thinking
 
-> ## Class materials
->
+If we could predict a patient’s outcome perfectly under usual care, would we know which treatment to recommend?
+
+<!--
 > Slides: [**Module 1**](https://drive.google.com/file/d/1ztcI7--lyO7T5UyXDqWkM7QaJ8okA-c3/view?usp=sharing)
+-->
 
->## Textbook Reading
->
->[Hernán & Robins, *Causal Inference: What If* – Chapter 1](https://static1.squarespace.com/static/675db8b0dd37046447128f5f/t/677676888e31cc50c2c33877/1735816881944/hernanrobins_WhatIf_2jan25.pdf)
+**Textbook reading.** Hernán and Robins, [*Causal Inference: What If*, Chapter 1](https://miguelhernan.org/whatifbook).
 
->## Supplementary Reading
->
->[Pearl, J. and Mackenzie, D. (2018) *The Book of Why: The New Science of Cause and Effect*. Basic Books.](https://bayes.cs.ucla.edu/WHY/why-ch1.pdf) Selected public health news articles (provided on the course site).
+**Further reading**
 
->## Topics Covered
->
->- Association vs. Causation
->- Introduction to Counterfactuals and Potential Outcomes
->- Causal Estimands and Identification
->- Measuring Effects for Binary Outcomes
->- Critical reading exercise: analyzing causal claims in public health news
-
----
+- [Pearl, J. and Mackenzie, D. (2018) *The Book of Why: The New Science of Cause and Effect*. Basic Books.](https://bayes.cs.ucla.edu/WHY/why-ch1.pdf)
 
 ## Association vs. Causation
 
-**Association** refers to a statistical relationship where two variables move together, but one doesn't necessarily cause the other. For instance, ice cream sales and drowning incidents both rise in the summer, not because one causes the other, but because they share a third factor: temperature. In contrast, **causation** implies a direct cause-and-effect relationship, where changing one variable leads to changes in another. Establishing causation requires rigorous methods, such as randomized controlled trials, to rule out confounding factors.
+An **association** compares what happened to people who received different treatments. A **causal effect** compares what would happen to the same population under two alternatives. The distinction matters when the people most likely to receive a treatment are also the sickest.
 
-**Simpson's Paradox** occurs when a trend appears in separate groups but reverses when the data are combined. This paradox is driven by **confounding variables**, unaccounted factors that influence both the treatment and the outcome. It illustrates how aggregated data can be misleading and emphasizes the importance of analyzing relationships within subgroups to avoid drawing incorrect conclusions.
+> **Checklist item 1. Is the causal question well-defined?** Among patients admitted with pneumonia, how would the risk of death during that hospital stay change if everyone started treatment B instead of treatment A at admission?
 
-To demonstrate this paradox, we simulate a study comparing two pneumonia treatments across 2,000 people. Treatment A was mostly given to mild cases, while Treatment B was given to severe cases. When data are analyzed without considering severity, Treatment A seems more effective. However, when stratified by severity, Treatment B consistently shows lower death rates in both mild and severe groups.
+### Simpson's Paradox
 
-> **Checklist Item 1: What is the causal question?** Before looking at the data, let's define the question: *What is the effect of Treatment B (vs. Treatment A) on mortality risk in pneumonia patients?* Treatment ($W$): Treatment B vs. Treatment A. Outcome ($Y$): Death (binary). Population: Pneumonia patients. Estimand: Risk difference.
+In this illustrative study of 2,050 patients, the table gives deaths divided by the number of patients in each group. Compare the treatments in the last row first. Then compare them within each level of severity at admission.
 
-### Simulating Simpson's Paradox
+| Severity | Treatment A | Treatment B |
+|:---------|------------:|------------:|
+| Mild | 191/1,400 (13.6%) | 6/50 (12.0%) |
+| Severe | 38/100 (38.0%) | 102/500 (20.4%) |
+| **Overall** | **229/1,500 (15.3%)** | **108/550 (19.6%)** |
 
-```{r simpsons-data}
+Mortality was lower with B in both severity groups, yet higher with B overall. This reversal is **Simpson's paradox**. Severe cases made up 500 of the 550 patients given B, compared with only 100 of the 1,500 given A. The overall risks give very different weights to severe cases.
+
+**Discuss.** Would comparing patients with the same severity settle the question? Consider whether age or other conditions might also affect both the choice of treatment and the outcome.
+
+<details class="r-lab"><summary>Optional R programming · Simpson’s paradox</summary>
+
+**Simulating Simpson’s paradox**
+
+Recreate the example and compare the risks within each group. Try changing the treatment counts while keeping the same risks for each severity level.
+
+```r
+library(dplyr)
+library(ggplot2)
+
 set.seed(123)
 n <- 2050
 
@@ -68,11 +75,9 @@ cat("Overall death rate (Treatment A):", round(overall_a, 3), "\n")
 cat("Overall death rate (Treatment B):", round(overall_b, 3), "\n")
 ```
 
-### Visualizing Simpson's Paradox
+**Visualizing Simpson’s paradox**
 
-The plots below mirror the side-by-side comparison from the slides: the left panel shows the **aggregated** (misleading) view, while the right panel **stratifies by severity** to reveal the truth.
-
-```{r simpsons-viz, fig.width=10, fig.height=5}
+```r
 # Compute stratified death rates
 group_rates <- df %>%
   group_by(Severity, Treatment) %>%
@@ -80,7 +85,7 @@ group_rates <- df %>%
 
 # Build the two panels as separate data frames
 overall_df <- data.frame(
-  Panel = "Aggregated (Misleading)",
+  Panel = "Overall",
   Group = c("Treatment A", "Treatment B"),
   Treatment = c("Treatment A", "Treatment B"),
   Death_rate = c(overall_a, overall_b)
@@ -88,7 +93,7 @@ overall_df <- data.frame(
 
 stratified_df <- group_rates %>%
   mutate(
-    Panel = "Stratified by Severity (Truth)",
+    Panel = "By baseline severity",
     Group = paste(Severity, "-", Treatment)
   )
 
@@ -100,8 +105,8 @@ plot_df <- bind_rows(
 
 # Set factor order so panels and bars appear in the right sequence
 plot_df$Panel <- factor(plot_df$Panel,
-                        levels = c("Aggregated (Misleading)",
-                                   "Stratified by Severity (Truth)"))
+                        levels = c("Overall",
+                                   "By baseline severity"))
 plot_df$Group <- factor(plot_df$Group,
                         levels = c("Treatment A", "Treatment B",
                                    "Mild - Treatment A", "Mild - Treatment B",
@@ -123,48 +128,52 @@ ggplot(plot_df, aes(x = Group, y = Death_rate, fill = Treatment)) +
         strip.text = element_text(face = "bold", size = 11))
 ```
 
-Only after stratifying by the severity of the case are we able to observe that Treatment B is actually more effective than Treatment A for both mild and severe pneumonia cases. The confounding variable (severity) was distorting the overall comparison.
-
----
+</details>
 
 ## Why We Use Simulations
 
-Throughout this course, we use **simulations**. Simulations are computer-generated datasets where *we* control the true data-generating process. In the real world, we never know the true causal effect. In a simulation, we do. This lets us:
-
-- See *both* potential outcomes $Y(0)$ and $Y(1)$ for every person (impossible in reality)
-- Compute the true causal effect and compare it to what an analyst would estimate from observed data
-- Understand exactly when and why naive methods go wrong
-
-Think of a simulation as a laboratory for causal reasoning: we build a miniature world, set the rules, and then test whether our statistical tools recover the truth. The code below builds that intuition step by step.
-
----
+The pneumonia example uses simulated data. In a simulation we can specify how treatment is assigned, set both potential outcomes for each patient and compare the result of an analysis with a known effect. This helps us isolate what goes wrong when we compare groups with different starting risks.
 
 ## Introduction to Counterfactuals and Potential Outcomes
 
-At the heart of causal inference lies a simple yet powerful idea: **counterfactuals**, meaning what would have happened if something else had occurred. However, we can never observe both outcomes for the same person. This is known as the **Fundamental Problem of Causal Inference**. We only observe the outcome under the condition that actually occurred, and everything else is unobserved, or counterfactual.
-
-Building on the concept of counterfactuals, the **Average Treatment Effect (ATE)** provides a formal way to quantify the impact of a treatment or intervention across a population. Since we cannot observe both potential outcomes (treated and untreated) for the same individual, ATE instead compares the average outcome we would see if everyone received the treatment versus if no one did. Mathematically, it is the difference between the expected value of the potential outcome under treatment and the expected value under control. While individual causal effects remain unobservable, the ATE offers a population-level summary of the treatment's impact, a cornerstone of policy evaluation, randomized experiments, and observational causal analysis.
+Imagine a person who takes aspirin for a headache. We can ask about the pain they would have felt at the same time had they taken no aspirin. That missing outcome is the **counterfactual**. We can observe only one of the two potential outcomes for a given person on a given occasion. This is the **fundamental problem of causal inference**.
 
 ### Notation
 
-Counterfactuals can be represented using **potential outcomes notation**:
+Let $W = 1$ denote treatment and $W = 0$ denote the comparison condition. Write $Y(1)$ and $Y(0)$ for the corresponding potential outcomes. Under **consistency**, the observed outcome $Y$ equals the potential outcome under the treatment the person actually received.
 
-- $Y$ = the observed outcome
-- $Y(0)$ = the potential outcome under no treatment
-- $Y(1)$ = the potential outcome under treatment
-- $W$ = a binary variable that represents whether a unit was treated or not. If $W = 1$, then the unit was treated. If $W = 0$, then the unit was not treated.
-
-Notice that the observed outcome can be expressed in terms of potential outcomes:
-
-$$Y = W \cdot Y(1) + (1 - W) \cdot Y(0)$$
-
-So $Y = Y(1)$ if the unit was treated and $Y = Y(0)$ if the unit was not treated. This equation is known as **consistency**.
+$$Y = W \cdot Y(1) + (1-W) \cdot Y(0)$$
 
 ### The Potential Outcomes Table
 
-Let's make this concrete. We simulate 6 patients and, because this is a simulation, we get to see **both** potential outcomes for each person. This mirrors the HRT table from the slides.
+Here are six hypothetical patients. Headache intensity ranges from 0 to 100, with lower scores indicating less pain. The two middle columns give each patient's score at the same follow-up time under each alternative.
 
-```{r po-table}
+| Patient | No aspirin $Y(0)$ | Aspirin $Y(1)$ | Difference $Y(1)-Y(0)$ |
+|:--------|------------------:|---------------:|-----------------------:|
+| 1 | 75 | 25 | −50 |
+| 2 | 60 | 40 | −20 |
+| 3 | 80 | 55 | −25 |
+| 4 | 50 | 30 | −20 |
+| 5 | 70 | 50 | −20 |
+| 6 | 85 | 60 | −25 |
+
+The **average treatment effect (ATE)** across these six patients is $-160/6$, or about **−26.7 points**.
+
+### What Happens When Treatment Is Assigned?
+
+Suppose patients 1, 3 and 5 take aspirin. Cover their no-aspirin scores and cover the aspirin scores of the other patients. What can we still calculate?
+
+- The three patients who took aspirin averaged $(25+55+50)/3=43.3$ points.
+- The other three averaged $(60+50+85)/3=65$ points.
+- The observed difference is **−21.7 points**, five points closer to zero than the ATE.
+
+The patients who took aspirin would have averaged 75 points without it. The other patients averaged 65 without it. Even under the same treatment, the two groups would have differed. In an actual study we could not recover that missing average directly.
+
+<details class="r-lab"><summary>Optional R programming · Potential outcomes</summary>
+
+**Compare the full and observed tables**
+
+```r
 set.seed(42)
 
 # Six patients with known potential outcomes (headache intensity, 0-100)
@@ -176,7 +185,7 @@ po_table <- data.frame(
 
 po_table$Causal_Effect <- po_table$Y1 - po_table$Y0
 
-cat("=== God's-Eye View: Both Potential Outcomes ===\n\n")
+cat("=== Both potential outcomes ===\n\n")
 knitr::kable(po_table,
              col.names = c("Patient", "Y(0)", "Y(1)", "Causal Effect"),
              caption = "Complete potential outcomes table (only possible in a simulation)")
@@ -184,14 +193,10 @@ knitr::kable(po_table,
 cat("\nTrue ATE:", mean(po_table$Causal_Effect), "\n")
 ```
 
-Every patient benefits from aspirin (all causal effects are negative). The ATE tells us the average benefit. But in the real world, we cannot see both columns. Each patient either takes aspirin or doesn't.
+Change the treatment assignments below. Which average stays fixed?
 
-### What Happens When Treatment Is Assigned?
-
-Now let's assign treatment and see how the table changes. We mask the counterfactual outcome with "?". This is the **Fundamental Problem of Causal Inference** in action.
-
-```{r po-masked}
-# Assign treatment (not randomly; sicker patients more likely to get aspirin)
+```r
+# Assign aspirin to patients 1, 3 and 5
 po_table$W <- c(1, 0, 1, 0, 1, 0)  # patients 1, 3, 5 get aspirin
 
 # What we actually observe
@@ -219,57 +224,53 @@ cat("\nMean outcome (treated):", mean_treated, "\n")
 cat("Mean outcome (control):", mean_control, "\n")
 cat("Naive estimate (treated - control):", mean_treated - mean_control, "\n")
 cat("True ATE:", mean(po_table$Causal_Effect), "\n")
-cat("\nThe naive estimate differs from the true ATE because treatment was\n")
-cat("not randomly assigned. Sicker patients received aspirin.\n")
 ```
 
-Notice the gap: the naive comparison and the true ATE don't match. This is because patients 1, 3, and 5 (who got aspirin) had *higher* baseline headache scores than patients 2, 4, and 6. The naive comparison confounds the drug's effect with pre-existing differences between the groups, and this is exactly the problem that motivates everything in this course.
-
----
+</details>
 
 ## Causal Estimands and Identification
 
-**Causal estimands** are the quantities we aim to estimate to understand the effect of a treatment or intervention. The most common estimands include:
+A **causal estimand** specifies the effect we want to learn. Changing the population changes the question, even if we keep the treatment, comparison and outcome fixed.
 
-- **Average Treatment Effect (ATE):** Measures the average difference in outcomes if everyone received the treatment versus if no one did.
+| Whose effect? | Estimand | Definition |
+|:--------------|:---------|:-----------|
+| Everyone in the target population | Average treatment effect (ATE) | $E[Y(1)-Y(0)]$ |
+| Those who received treatment | Average treatment effect on the treated (ATT) | $E[Y(1)-Y(0) \mid W=1]$ |
+| A subgroup defined by a baseline characteristic, such as age | Conditional average treatment effect (CATE) | $E[Y(1)-Y(0) \mid X=x]$ |
 
-$$ATE = E[Y(1) - Y(0)]$$
-
-- **Average Treatment Effect on the Treated (ATT):** Measures the effect of treatment for those who actually received the treatment.
-
-$$ATT = E[Y(1) - Y(0) \mid W = 1]$$
-
-- **Conditional Average Treatment Effect (CATE):** Measures the treatment effect for subgroups defined by observed characteristics (e.g., older vs. younger patients).
-
-$$CATE = E[Y(1) - Y(0) \mid X = x]$$
-
-Think of $X = x$ where $X$ is some form of age classification and $x$ could be a value of the age classification, such as younger or older.
-
-**Identification** is the process of linking a causal estimand (like ATE) to observable data. Without valid identification, any estimates we produce may be biased or incorrect. One major challenge in causal inference is that we can never observe both potential outcomes for the same person, only the outcome under the actual treatment they received. This is the Fundamental Problem of Causal Inference.
-
----
+**Identification** asks whether we can express the chosen effect in terms of observable quantities under stated assumptions. For example, using the untreated group to learn how the treated group would have fared without aspirin requires a reason to believe the comparison is fair. In our six-patient example that assumption fails.
 
 ## Measuring Effects for Binary Outcomes
 
-Often in public health settings, we have to estimate the causal effect on a binary outcome such as survival. For example, if we are trying to measure the effect of a heart surgery on a patient's survival status, we can say that the outcome $Y = 1$ means that the patient died and $Y = 0$ means that the patient survived. There are only two possible outcomes. In this case, we try to quantify or measure the causal effect using two main **effect measures**.
-
-**Risk Difference** (additive scale):
-
-$$Pr[Y(1) = 1] - Pr[Y(0) = 1]$$
-
-For example, if we estimated the heart surgery to have a risk difference of $-0.5$, then on average, the surgery reduced the probability of death by 0.5.
-
-**Risk Ratio** (multiplicative scale):
-
-$$\frac{Pr[Y(1) = 1]}{Pr[Y(0) = 1]}$$
-
-For example, if the heart surgery was estimated to have a risk ratio of 0.5, then the risk of death under surgery is half compared to the risk of death under no surgery.
+Let $Y=1$ indicate death during follow-up and $Y=0$ survival. We can measure the same effect on an absolute or a relative scale.
 
 ### Simulation: Heart Surgery and Survival
 
-Let's put these measures to work. We simulate a study of 500 patients where we know the true potential outcomes for a heart surgery. Since this is a simulation, we can see *both* $Y(1)$ and $Y(0)$ for every patient, something we can never do in the real world. This lets us compute the true risk difference and risk ratio, and then see how the naive comparison (which ignores confounding) gets it wrong.
+In a hypothetical population of 500 patients, 101 would die under surgery and 155 would die without it. These numbers describe a teaching example.
 
-```{r binary-sim}
+**Risk difference.** Subtract the risk under the comparison condition from the risk under treatment.
+
+$$\Pr[Y(1)=1]-\Pr[Y(0)=1]=0.202-0.310=-0.108$$
+
+This is a reduction of **10.8 percentage points**, equivalent to 54 fewer deaths among 500 patients.
+
+**Risk ratio.** Divide the risk under treatment by the risk under the comparison condition.
+
+$$\frac{\Pr[Y(1)=1]}{\Pr[Y(0)=1]}=\frac{0.202}{0.310}\approx 0.65$$
+
+The risk under surgery is about 65% of the risk without surgery, a relative reduction of about 35%.
+
+### The Fundamental Problem in Action
+
+In this example, older patients and those in poorer health are more likely to undergo surgery. Comparing only the observed groups gives a risk difference of about **−2.7 percentage points**. Why might this comparison understate the benefit in this hypothetical population?
+
+<details class="r-lab"><summary>Optional R programming · Risk differences and risk ratios</summary>
+
+**Compare both potential outcomes**
+
+```r
+library(ggplot2)
+
 set.seed(123)
 n <- 500
 
@@ -284,7 +285,7 @@ health_score <- pmax(0, pmin(100, health_score))
 p0 <- plogis(-0.98 + 0.034 * age - 0.036 * health_score)
 p1 <- plogis(-0.98 + 0.034 * age - 0.036 * health_score - 0.51)  # surgery helps
 
-# Generate BOTH potential outcomes (God's-eye view)
+# Generate BOTH potential outcomes
 Y0 <- rbinom(n, 1, p0)
 Y1 <- rbinom(n, 1, p1)
 
@@ -299,13 +300,9 @@ cat("Risk Difference:", round(true_rd, 3), "\n")
 cat("Risk Ratio:", round(true_rr, 3), "\n")
 ```
 
-The surgery reduces the risk of death: the risk difference is negative and the risk ratio is below 1. But remember: in reality we never see both $Y(1)$ and $Y(0)$. Each patient walks only one path.
+**Observe one outcome per patient**
 
-### The Fundamental Problem in Action
-
-Now let's see what happens when treatment is *not* randomly assigned. Sicker patients (older, lower health scores) are more likely to receive the surgery, just as in the real world.
-
-```{r binary-naive}
+```r
 # Confounded treatment assignment: sicker patients get surgery
 W_prob <- plogis(-1 + 0.03 * age - 0.03 * health_score)
 W <- rbinom(n, 1, W_prob)
@@ -326,14 +323,14 @@ cat("Naive Risk Ratio:", round(naive_rr, 3), "\n\n")
 cat("=== Comparison ===\n")
 cat("True Risk Difference:", round(true_rd, 3), "\n")
 cat("Naive Risk Difference:", round(naive_rd, 3), "\n")
-cat("Bias:", round(naive_rd - true_rd, 3), "\n")
+cat("Estimation error:", round(naive_rd - true_rd, 3), "\n")
 ```
 
-The naive comparison is biased. It may even reverse the sign of the effect, making it look like the surgery *hurts* when it actually helps. This is exactly the HRT story from the slides: healthier women chose HRT, so the naive comparison confounded the treatment effect with pre-existing health differences.
+**Visualizing the bias**
 
-### Visualizing the Bias
+The null value is zero for the difference and one for the ratio.
 
-```{r binary-plot, fig.height=4.5}
+```r
 plot_df <- data.frame(
   Measure = rep(c("Risk Difference", "Risk Ratio"), each = 2),
   Type = rep(c("True (potential outcomes)", "Naive (observed)"), 2),
@@ -345,16 +342,20 @@ ggplot(plot_df, aes(x = Type, y = Value, fill = Type)) +
   facet_wrap(~ Measure, scales = "free_y") +
   scale_fill_manual(values = c("True (potential outcomes)" = "#2CA02C",
                                 "Naive (observed)" = "#D62728")) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+  geom_hline(data = data.frame(Measure = c("Risk Difference", "Risk Ratio"),
+                                Null = c(0, 1)),
+             aes(yintercept = Null), linetype = "dashed", color = "gray50") +
   labs(title = "True vs. Naive Effect Estimates Under Confounding",
-       subtitle = "Confounded treatment assignment biases both measures",
+       subtitle = "Dashed lines show the null value on each scale",
        y = "Estimate", x = "") +
   theme_minimal() +
   theme(legend.position = "none", axis.text.x = element_text(size = 8))
 ```
 
-This is the core challenge of causal inference with binary outcomes: without a valid study design, our estimates of risk differences and risk ratios can be severely misleading. Starting in module 2, we will learn how **randomization** solves this problem, and in later modules, we will learn estimation strategies for settings where randomization is not possible.
+</details>
 
----
+*Next module. How can randomized assignment help us make a fair comparison?*
 
-*Next module: Randomized Controlled Trials: why randomization solves the confounding problem, and we add Checklist Items 2-3 to our toolkit.*
+::: {.project-task}
+**Team project.** Choose one health decision from the [Causal Research Incubator](research-incubator.html). Draft a question that names the population, the two alternatives, the outcome and the follow-up period. Who would use your answer?
+:::

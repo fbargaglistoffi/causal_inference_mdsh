@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
+<html lang="en" xml:lang="en">
 <head>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>5 From Identification to Estimation | Causal-Inference-MDSH.knit</title>
-  <meta name="description" content="An undergraduate course on causal inference" />
+  <title>5 From Identification to Estimation | Causal Inference</title>
+  <meta name="description" content="BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoning and a team research project in public health and medicine." />
   <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="5 From Identification to Estimation | Causal-Inference-MDSH.knit" />
+  <meta property="og:title" content="5 From Identification to Estimation | Causal Inference" />
   <meta property="og:type" content="book" />
   
-  <meta property="og:description" content="An undergraduate course on causal inference" />
+  <meta property="og:description" content="BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoning and a team research project in public health and medicine." />
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="5 From Identification to Estimation | Causal-Inference-MDSH.knit" />
+  <meta name="twitter:title" content="5 From Identification to Estimation | Causal Inference" />
   
-  <meta name="twitter:description" content="An undergraduate course on causal inference" />
+  <meta name="twitter:description" content="BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoning and a team research project in public health and medicine." />
   
 
 
@@ -29,7 +29,7 @@
   
   
 <link rel="prev" href="introduction-to-causal-diagrams-dags.html"/>
-<link rel="next" href="effect-modification-and-interaction.html"/>
+<link rel="next" href="effect-modification-and-mediation.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -135,96 +135,59 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">Causal Inference</a></li>
+<li class="course-brand"><a href="./"><span>UCLA · BIOSTAT M235</span>Causal Inference<small>MDSH · Winter 2027</small></a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Welcome</a>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Course overview</a>
 <ul>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#course-description"><i class="fa fa-check"></i>Course Description</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#instructor"><i class="fa fa-check"></i>Instructor</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#teaching-assistants"><i class="fa fa-check"></i>Teaching Assistants</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#course-logistics"><i class="fa fa-check"></i>Course Logistics</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#materials"><i class="fa fa-check"></i>Materials</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#learning-objectives"><i class="fa fa-check"></i>Learning Objectives</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#upon-successful-completion-of-this-course-students-will-be-able-to"><i class="fa fa-check"></i>Upon successful completion of this course, students will be able to:</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#office-hours"><i class="fa fa-check"></i>Office Hours</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#tools"><i class="fa fa-check"></i>Tools</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#useful-links"><i class="fa fa-check"></i>Useful Links</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#acknowledgments"><i class="fa fa-check"></i>Acknowledgments</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#schedule"><i class="fa fa-check"></i>Weekly schedule</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#office-hours"><i class="fa fa-check"></i>Teaching team and office hours</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#tools"><i class="fa fa-check"></i>Readings and tools</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#student-resources"><i class="fa fa-check"></i>Student resources</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html"><i class="fa fa-check"></i>Setup</a>
+<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html"><i class="fa fa-check"></i>Getting started</a>
 <ul>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#installing-and-using-required-packages"><i class="fa fa-check"></i>Installing and Using Required Packages</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#loading-packages"><i class="fa fa-check"></i>Loading Packages</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#difference-between-install.packages-and-library"><i class="fa fa-check"></i>Difference Between install.packages() and library()</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#session-information"><i class="fa fa-check"></i>Session Information</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#why-include-this"><i class="fa fa-check"></i>Why include this?</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#base-r-version-simple"><i class="fa fa-check"></i>Base R version (simple)</a></li>
+<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#github"><i class="fa fa-check"></i>Set up your team repository</a></li>
+<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#browser-tools"><i class="fa fa-check"></i>Work in your browser</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html"><i class="fa fa-check"></i>Causal Research Incubator</a>
+<ul>
+<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#tracks"><i class="fa fa-check"></i>Research tracks</a></li>
+<li class="chapter" data-level="" data-path="research-incubator.html"><a href="research-incubator.html#study-design"><i class="fa fa-check"></i>From a question to a study</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html"><i class="fa fa-check"></i>Assignments and grading</a>
+<ul>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-1"><i class="fa fa-check"></i>Assignment 1 · Study protocol and appraisal</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#assignment-2"><i class="fa fa-check"></i>Assignment 2 · Analysis and interpretation</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#peer-review"><i class="fa fa-check"></i>Week 9 · Peer review</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#symposium"><i class="fa fa-check"></i>Week 10 · Research symposium</a></li>
+<li class="chapter" data-level="" data-path="assignments.html"><a href="assignments.html#participation"><i class="fa fa-check"></i>Attendance and participation</a></li>
 </ul></li>
 <li class="chapter" data-level="1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html"><i class="fa fa-check"></i><b>1</b> Foundations of Causal Thinking</a>
 <ul>
-<li class="chapter" data-level="1.1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#association-vs.-causation"><i class="fa fa-check"></i><b>1.1</b> Association vs. Causation</a>
-<ul>
-<li class="chapter" data-level="1.1.1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#simulating-simpsons-paradox"><i class="fa fa-check"></i><b>1.1.1</b> Simulating Simpson’s Paradox</a></li>
-<li class="chapter" data-level="1.1.2" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#visualizing-simpsons-paradox"><i class="fa fa-check"></i><b>1.1.2</b> Visualizing Simpson’s Paradox</a></li>
-</ul></li>
+<li class="chapter" data-level="1.1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#association-vs.-causation"><i class="fa fa-check"></i><b>1.1</b> Association vs. Causation</a></li>
 <li class="chapter" data-level="1.2" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#why-we-use-simulations"><i class="fa fa-check"></i><b>1.2</b> Why We Use Simulations</a></li>
-<li class="chapter" data-level="1.3" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#introduction-to-counterfactuals-and-potential-outcomes"><i class="fa fa-check"></i><b>1.3</b> Introduction to Counterfactuals and Potential Outcomes</a>
-<ul>
-<li class="chapter" data-level="1.3.1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#notation"><i class="fa fa-check"></i><b>1.3.1</b> Notation</a></li>
-<li class="chapter" data-level="1.3.2" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#the-potential-outcomes-table"><i class="fa fa-check"></i><b>1.3.2</b> The Potential Outcomes Table</a></li>
-<li class="chapter" data-level="1.3.3" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#what-happens-when-treatment-is-assigned"><i class="fa fa-check"></i><b>1.3.3</b> What Happens When Treatment Is Assigned?</a></li>
-</ul></li>
+<li class="chapter" data-level="1.3" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#introduction-to-counterfactuals-and-potential-outcomes"><i class="fa fa-check"></i><b>1.3</b> Introduction to Counterfactuals and Potential Outcomes</a></li>
 <li class="chapter" data-level="1.4" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#causal-estimands-and-identification"><i class="fa fa-check"></i><b>1.4</b> Causal Estimands and Identification</a></li>
-<li class="chapter" data-level="1.5" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#measuring-effects-for-binary-outcomes"><i class="fa fa-check"></i><b>1.5</b> Measuring Effects for Binary Outcomes</a>
-<ul>
-<li class="chapter" data-level="1.5.1" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#simulation-heart-surgery-and-survival"><i class="fa fa-check"></i><b>1.5.1</b> Simulation: Heart Surgery and Survival</a></li>
-<li class="chapter" data-level="1.5.2" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#the-fundamental-problem-in-action"><i class="fa fa-check"></i><b>1.5.2</b> The Fundamental Problem in Action</a></li>
-<li class="chapter" data-level="1.5.3" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#visualizing-the-bias"><i class="fa fa-check"></i><b>1.5.3</b> Visualizing the Bias</a></li>
-</ul></li>
+<li class="chapter" data-level="1.5" data-path="foundations-of-causal-thinking.html"><a href="foundations-of-causal-thinking.html#measuring-effects-for-binary-outcomes"><i class="fa fa-check"></i><b>1.5</b> Measuring Effects for Binary Outcomes</a></li>
 </ul></li>
 <li class="chapter" data-level="2" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html"><i class="fa fa-check"></i><b>2</b> Randomized Controlled Trials</a>
 <ul>
-<li class="chapter" data-level="2.1" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#review-the-selection-bias-problem"><i class="fa fa-check"></i><b>2.1</b> Review: The Selection Bias Problem</a>
-<ul>
-<li class="chapter" data-level="2.1.1" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#quick-demonstration-confounded-vs.-randomized-assignment"><i class="fa fa-check"></i><b>2.1.1</b> Quick Demonstration: Confounded vs. Randomized Assignment</a></li>
-</ul></li>
-<li class="chapter" data-level="2.2" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#simulating-a-randomized-experiment"><i class="fa fa-check"></i><b>2.2</b> Simulating a Randomized Experiment</a>
-<ul>
-<li class="chapter" data-level="2.2.1" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#setting-up-the-population"><i class="fa fa-check"></i><b>2.2.1</b> Setting Up the Population</a></li>
-<li class="chapter" data-level="2.2.2" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#randomization-treatment-assignment"><i class="fa fa-check"></i><b>2.2.2</b> Randomization: Treatment Assignment</a></li>
-<li class="chapter" data-level="2.2.3" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#checking-balance-does-randomization-work"><i class="fa fa-check"></i><b>2.2.3</b> Checking Balance: Does Randomization Work?</a></li>
-<li class="chapter" data-level="2.2.4" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#visualizing-balance"><i class="fa fa-check"></i><b>2.2.4</b> Visualizing Balance</a></li>
-</ul></li>
-<li class="chapter" data-level="2.3" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#estimating-the-ate"><i class="fa fa-check"></i><b>2.3</b> Estimating the ATE</a>
-<ul>
-<li class="chapter" data-level="2.3.1" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#generating-outcomes"><i class="fa fa-check"></i><b>2.3.1</b> Generating Outcomes</a></li>
-<li class="chapter" data-level="2.3.2" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#the-simple-estimator-difference-in-means"><i class="fa fa-check"></i><b>2.3.2</b> The Simple Estimator: Difference in Means</a></li>
-<li class="chapter" data-level="2.3.3" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#confidence-intervals"><i class="fa fa-check"></i><b>2.3.3</b> Confidence Intervals</a></li>
-<li class="chapter" data-level="2.3.4" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#using-a-t-test-equivalent-approach"><i class="fa fa-check"></i><b>2.3.4</b> Using a t-test (Equivalent Approach)</a></li>
-<li class="chapter" data-level="2.3.5" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#visualizing-the-treatment-effect"><i class="fa fa-check"></i><b>2.3.5</b> Visualizing the Treatment Effect</a></li>
-</ul></li>
+<li class="chapter" data-level="2.1" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#review-the-selection-bias-problem"><i class="fa fa-check"></i><b>2.1</b> Review: The Selection Bias Problem</a></li>
+<li class="chapter" data-level="2.2" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#simulating-a-randomized-experiment"><i class="fa fa-check"></i><b>2.2</b> Simulating a Randomized Experiment</a></li>
+<li class="chapter" data-level="2.3" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#estimating-the-ate"><i class="fa fa-check"></i><b>2.3</b> Estimating the ATE</a></li>
 <li class="chapter" data-level="2.4" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#repeated-experiments-the-sampling-distribution"><i class="fa fa-check"></i><b>2.4</b> Repeated Experiments: The Sampling Distribution</a></li>
 <li class="chapter" data-level="2.5" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#statistical-vs.-clinical-significance"><i class="fa fa-check"></i><b>2.5</b> Statistical vs. Clinical Significance</a></li>
-<li class="chapter" data-level="2.6" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#exercise-the-oregon-health-insurance-experiment"><i class="fa fa-check"></i><b>2.6</b> Exercise: The Oregon Health Insurance Experiment</a>
-<ul>
-<li class="chapter" data-level="2.6.1" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#background"><i class="fa fa-check"></i><b>2.6.1</b> Background</a></li>
-<li class="chapter" data-level="2.6.2" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#loading-the-data"><i class="fa fa-check"></i><b>2.6.2</b> Loading the Data</a></li>
-<li class="chapter" data-level="2.6.3" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#step-1-check-balance-table-1"><i class="fa fa-check"></i><b>2.6.3</b> Step 1: Check Balance (Table 1)</a></li>
-<li class="chapter" data-level="2.6.4" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#step-2-estimate-the-intent-to-treat-itt-effect"><i class="fa fa-check"></i><b>2.6.4</b> Step 2: Estimate the Intent-to-Treat (ITT) Effect</a></li>
-<li class="chapter" data-level="2.6.5" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#step-3-visualize-the-results"><i class="fa fa-check"></i><b>2.6.5</b> Step 3: Visualize the Results</a></li>
-<li class="chapter" data-level="2.6.6" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#a-nuance-itt-vs.-the-effect-of-having-insurance"><i class="fa fa-check"></i><b>2.6.6</b> A Nuance: ITT vs. the Effect of Having Insurance</a></li>
-</ul></li>
+<li class="chapter" data-level="2.6" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#exercise-the-oregon-health-insurance-experiment"><i class="fa fa-check"></i><b>2.6</b> Exercise: The Oregon Health Insurance Experiment</a></li>
 <li class="chapter" data-level="2.7" data-path="randomized-controlled-trials.html"><a href="randomized-controlled-trials.html#summary"><i class="fa fa-check"></i><b>2.7</b> Summary</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="observational-studies.html"><a href="observational-studies.html"><i class="fa fa-check"></i><b>3</b> Observational Studies</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="observational-studies.html"><a href="observational-studies.html#the-challenge-of-confounding-in-public-health-and-medical-research"><i class="fa fa-check"></i><b>3.1</b> The challenge of confounding in public health and medical research</a></li>
+<li class="chapter" data-level="3.1" data-path="observational-studies.html"><a href="observational-studies.html#how-confounding-arises"><i class="fa fa-check"></i><b>3.1</b> How confounding arises</a></li>
 <li class="chapter" data-level="3.2" data-path="observational-studies.html"><a href="observational-studies.html#from-bradford-hills-criteria-to-modern-causal-inference"><i class="fa fa-check"></i><b>3.2</b> From Bradford Hill’s criteria to modern causal inference</a></li>
 <li class="chapter" data-level="3.3" data-path="observational-studies.html"><a href="observational-studies.html#exchangeability-positivity-and-sutva"><i class="fa fa-check"></i><b>3.3</b> Exchangeability, positivity, and SUTVA</a></li>
 <li class="chapter" data-level="3.4" data-path="observational-studies.html"><a href="observational-studies.html#effect-identification-in-observational-studies"><i class="fa fa-check"></i><b>3.4</b> Effect identification in observational studies</a></li>
 <li class="chapter" data-level="3.5" data-path="observational-studies.html"><a href="observational-studies.html#checklist-item-4-could-confounding-explain-the-result"><i class="fa fa-check"></i><b>3.5</b> Checklist Item 4: Could confounding explain the result?</a></li>
-<li class="chapter" data-level="3.6" data-path="observational-studies.html"><a href="observational-studies.html#critical-reading-exercise-evaluating-the-framingham-heart-study"><i class="fa fa-check"></i><b>3.6</b> Critical reading exercise: evaluating the Framingham Heart Study</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="introduction-to-causal-diagrams-dags.html"><a href="introduction-to-causal-diagrams-dags.html"><i class="fa fa-check"></i><b>4</b> Introduction to Causal Diagrams (DAGs)</a>
 <ul>
@@ -244,72 +207,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="5.5" data-path="from-identification-to-estimation.html"><a href="from-identification-to-estimation.html#the-propensity-score"><i class="fa fa-check"></i><b>5.5</b> The propensity score</a></li>
 <li class="chapter" data-level="5.6" data-path="from-identification-to-estimation.html"><a href="from-identification-to-estimation.html#inverse-probability-weighting-ipw"><i class="fa fa-check"></i><b>5.6</b> Inverse probability weighting (IPW)</a></li>
 <li class="chapter" data-level="5.7" data-path="from-identification-to-estimation.html"><a href="from-identification-to-estimation.html#comparing-methods-and-choosing-the-right-approach"><i class="fa fa-check"></i><b>5.7</b> Comparing methods and choosing the right approach</a></li>
+<li class="chapter" data-level="5.8" data-path="from-identification-to-estimation.html"><a href="from-identification-to-estimation.html#guided-analysis"><i class="fa fa-check"></i><b>5.8</b> Guided analysis</a></li>
 </ul></li>
-<li class="chapter" data-level="6" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html"><i class="fa fa-check"></i><b>6</b> Effect Modification and Interaction</a>
+<li class="chapter" data-level="6" data-path="effect-modification-and-mediation.html"><a href="effect-modification-and-mediation.html"><i class="fa fa-check"></i><b>6</b> Effect Modification and Mediation</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#effect-modification-and-the-cate"><i class="fa fa-check"></i><b>6.1</b> Effect modification and the CATE</a>
-<ul>
-<li class="chapter" data-level="6.1.1" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#simulation-effect-modification-masks-opposite-subgroup-effects"><i class="fa fa-check"></i><b>6.1.1</b> Simulation: Effect modification masks opposite subgroup effects</a></li>
-<li class="chapter" data-level="6.1.2" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#visualizing-the-effect-modification"><i class="fa fa-check"></i><b>6.1.2</b> Visualizing the effect modification</a></li>
+<li class="chapter" data-level="6.1" data-path="effect-modification-and-mediation.html"><a href="effect-modification-and-mediation.html#effect-modification"><i class="fa fa-check"></i><b>6.1</b> Effect modification</a></li>
+<li class="chapter" data-level="6.2" data-path="effect-modification-and-mediation.html"><a href="effect-modification-and-mediation.html#interpreting-subgroup-differences"><i class="fa fa-check"></i><b>6.2</b> Interpreting subgroup differences</a></li>
+<li class="chapter" data-level="6.3" data-path="effect-modification-and-mediation.html"><a href="effect-modification-and-mediation.html#mediation"><i class="fa fa-check"></i><b>6.3</b> Mediation</a></li>
+<li class="chapter" data-level="6.4" data-path="effect-modification-and-mediation.html"><a href="effect-modification-and-mediation.html#checklist-item-7"><i class="fa fa-check"></i><b>6.4</b> Checklist item 7</a></li>
 </ul></li>
-<li class="chapter" data-level="6.2" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#additive-vs-multiplicative-interaction"><i class="fa fa-check"></i><b>6.2</b> Additive vs multiplicative interaction</a>
+<li class="chapter" data-level="7" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html"><i class="fa fa-check"></i><b>7</b> Common Pitfalls in Causal Analysis</a>
 <ul>
-<li class="chapter" data-level="6.2.1" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#simulation-multiplicative-model-but-additive-interaction"><i class="fa fa-check"></i><b>6.2.1</b> Simulation: Multiplicative model but additive interaction</a></li>
-</ul></li>
-<li class="chapter" data-level="6.3" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#subgroup-analysis-pitfalls-and-best-practices"><i class="fa fa-check"></i><b>6.3</b> Subgroup analysis: pitfalls and best practices</a>
-<ul>
-<li class="chapter" data-level="6.3.1" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#simulation-the-significance-fallacy"><i class="fa fa-check"></i><b>6.3.1</b> Simulation: The significance fallacy</a></li>
-<li class="chapter" data-level="6.3.2" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#best-practices-for-subgroup-analysis"><i class="fa fa-check"></i><b>6.3.2</b> Best practices for subgroup analysis</a></li>
-</ul></li>
-<li class="chapter" data-level="6.4" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#heterogeneous-treatment-effects-with-causal-forests"><i class="fa fa-check"></i><b>6.4</b> Heterogeneous treatment effects with causal forests</a>
-<ul>
-<li class="chapter" data-level="6.4.1" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#simulation-estimating-cates-with-causal-forests"><i class="fa fa-check"></i><b>6.4.1</b> Simulation: Estimating CATEs with causal forests</a></li>
-<li class="chapter" data-level="6.4.2" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#visualizing-estimated-vs-true-cate"><i class="fa fa-check"></i><b>6.4.2</b> Visualizing estimated vs true CATE</a></li>
-</ul></li>
-<li class="chapter" data-level="6.5" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#the-table-2-fallacy"><i class="fa fa-check"></i><b>6.5</b> The Table 2 fallacy</a></li>
-<li class="chapter" data-level="6.6" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html#checklist-item-6-could-the-effect-differ-across-subgroups"><i class="fa fa-check"></i><b>6.6</b> Checklist Item 6: Could the effect differ across subgroups?</a></li>
-</ul></li>
-<li class="chapter" data-level="7" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html"><i class="fa fa-check"></i><b>7</b> Other Common Pitfalls and How to Identify Them</a>
-<ul>
-<li class="chapter" data-level="7.1" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#measurement-error"><i class="fa fa-check"></i><b>7.1</b> Measurement Error</a>
-<ul>
-<li class="chapter" data-level="7.1.1" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#r-simulation-non-differential-measurement-error-in-treatment"><i class="fa fa-check"></i><b>7.1.1</b> R Simulation: Non-differential Measurement Error in Treatment</a></li>
-<li class="chapter" data-level="7.1.2" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#measurement-bias-the-smoking-and-lung-cancer-example"><i class="fa fa-check"></i><b>7.1.2</b> Measurement Bias: The Smoking and Lung Cancer Example</a></li>
-</ul></li>
-<li class="chapter" data-level="7.2" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#measurement-error-in-confounders"><i class="fa fa-check"></i><b>7.2</b> Measurement Error in Confounders</a>
-<ul>
-<li class="chapter" data-level="7.2.1" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#r-simulation-residual-confounding-from-imperfect-confounder-measurement"><i class="fa fa-check"></i><b>7.2.1</b> R Simulation: Residual Confounding from Imperfect Confounder Measurement</a></li>
-</ul></li>
-<li class="chapter" data-level="7.3" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#selection-bias"><i class="fa fa-check"></i><b>7.3</b> Selection Bias</a>
-<ul>
-<li class="chapter" data-level="7.3.1" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#r-simulation-spurious-association-from-selection-on-a-collider"><i class="fa fa-check"></i><b>7.3.1</b> R Simulation: Spurious Association from Selection on a Collider</a></li>
-</ul></li>
+<li class="chapter" data-level="7.1" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#measurement-error"><i class="fa fa-check"></i><b>7.1</b> Measurement Error</a></li>
+<li class="chapter" data-level="7.2" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#measurement-error-in-confounders"><i class="fa fa-check"></i><b>7.2</b> Measurement Error in Confounders</a></li>
+<li class="chapter" data-level="7.3" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#selection-bias"><i class="fa fa-check"></i><b>7.3</b> Selection Bias</a></li>
 <li class="chapter" data-level="7.4" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#non-compliance"><i class="fa fa-check"></i><b>7.4</b> Non-Compliance</a></li>
-<li class="chapter" data-level="7.5" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#immortal-time-bias"><i class="fa fa-check"></i><b>7.5</b> Immortal Time Bias</a>
-<ul>
-<li class="chapter" data-level="7.5.1" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#r-simulation-immortal-time-bias-in-a-survival-study"><i class="fa fa-check"></i><b>7.5.1</b> R Simulation: Immortal Time Bias in a Survival Study</a></li>
-</ul></li>
-<li class="chapter" data-level="7.6" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#ecological-fallacy"><i class="fa fa-check"></i><b>7.6</b> Ecological Fallacy</a>
-<ul>
-<li class="chapter" data-level="7.6.1" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#r-simulation-group-level-correlation-without-individual-level-effect"><i class="fa fa-check"></i><b>7.6.1</b> R Simulation: Group-Level Correlation Without Individual-Level Effect</a></li>
-</ul></li>
+<li class="chapter" data-level="7.5" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#immortal-time-bias"><i class="fa fa-check"></i><b>7.5</b> Immortal Time Bias</a></li>
+<li class="chapter" data-level="7.6" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#ecological-fallacy"><i class="fa fa-check"></i><b>7.6</b> Ecological Fallacy</a></li>
 <li class="chapter" data-level="7.7" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#non-causal-diagrams"><i class="fa fa-check"></i><b>7.7</b> Non-Causal Diagrams</a></li>
 <li class="chapter" data-level="7.8" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#publication-bias-and-p-hacking"><i class="fa fa-check"></i><b>7.8</b> Publication Bias and P-Hacking</a></li>
 <li class="chapter" data-level="7.9" data-path="other-common-pitfalls-and-how-to-identify-them.html"><a href="other-common-pitfalls-and-how-to-identify-them.html#over--and-mis-interpretation-of-statistical-analyses"><i class="fa fa-check"></i><b>7.9</b> Over- and Mis-Interpretation of Statistical Analyses</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html"><i class="fa fa-check"></i>The Complete Causal Credibility Checklist</a>
-<ul>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#item-1-is-the-causal-question-well-defined"><i class="fa fa-check"></i>Item 1: Is the causal question well-defined?</a></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#item-2-is-there-a-valid-comparison-group"><i class="fa fa-check"></i>Item 2: Is there a valid comparison group?</a></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#item-3-was-the-assignment-mechanism-understood"><i class="fa fa-check"></i>Item 3: Was the assignment mechanism understood?</a></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#item-4-could-confounding-explain-the-result"><i class="fa fa-check"></i>Item 4: Could confounding explain the result?</a></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#item-5-are-the-right-variables-being-adjusted-for"><i class="fa fa-check"></i>Item 5: Are the right variables being adjusted for?</a></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#item-6-could-the-effect-differ-across-subgroups"><i class="fa fa-check"></i>Item 6: Could the effect differ across subgroups?</a></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#item-7-are-there-other-sources-of-bias"><i class="fa fa-check"></i>Item 7: Are there other sources of bias?</a></li>
-<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html#summary-systematic-evaluation-of-causal-claims"><i class="fa fa-check"></i>Summary: Systematic Evaluation of Causal Claims</a></li>
-</ul></li>
+<li class="chapter" data-level="" data-path="the-complete-causal-credibility-checklist.html"><a href="the-complete-causal-credibility-checklist.html"><i class="fa fa-check"></i>Causal credibility checklist</a></li>
 <li class="divider"></li>
-<li><a href="https://www.falcobargaglistoffi.com/" target="blank">Instructor: Falco J. Bargagli-Stoffi</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></li>
+<li><a href="https://linktr.ee/causal_inference_mdsh">Course Linktree</a></li>
 
 </ul>
 
@@ -320,7 +243,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./"></a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Causal Inference</a>
           </h1>
         </div>
 
@@ -330,254 +253,300 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="from-identification-to-estimation" class="section level1 hasAnchor" number="5">
 <h1><span class="header-section-number">5</span> From Identification to Estimation<a href="from-identification-to-estimation.html#from-identification-to-estimation" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<blockquote>
-<h2 id="class-materials-4" class="hasAnchor">Class materials<a href="from-identification-to-estimation.html#class-materials-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Slides: <a href="https://drive.google.com/file/d/1NgVc_1jLJR_aCDIgoI6N6tSSAOwSkOA4/view?usp=sharing"><strong>Module 5</strong></a></p>
-<p>Interactive: <a href="https://causalapp.streamlit.app/"><strong>Causal Inference Playground</strong></a></p>
-</blockquote>
-<blockquote>
-<h2 id="textbook-reading-4" class="hasAnchor">Textbook reading<a href="from-identification-to-estimation.html#textbook-reading-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><a href="https://static1.squarespace.com/static/675db8b0dd37046447128f5f/t/677676888e31cc50c2c33877/1735816881944/hernanrobins_WhatIf_2jan25.pdf"><strong>Hernán &amp; Robins, Causal Inference: What If – Chapters 12–15</strong></a></p>
-</blockquote>
-<blockquote>
-<h2 id="supplementary-reading-3" class="hasAnchor">Supplementary reading<a href="from-identification-to-estimation.html#supplementary-reading-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><a href="https://academic.oup.com/biomet/article/70/1/41/284423"><strong>Rosenbaum PR, Rubin DB. (1983). The Central Role of the Propensity Score in Observational Studies for Causal Effects. Biometrika, 70(1), 41–55.</strong></a><br />
-<a href="https://projecteuclid.org/journals/statistical-science/volume-25/issue-1/Matching-Methods-for-Causal-Inference--A-Review-and-a/10.1214/09-STS313.full"><strong>Stuart EA. (2010). Matching Methods for Causal Inference: A Review and a Look Forward. Statistical Science, 25(1), 1–21.</strong></a></p>
-</blockquote>
-<blockquote>
-<h2 id="topics-covered-4" class="hasAnchor">Topics covered<a href="from-identification-to-estimation.html#topics-covered-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>If older patients receive treatment more often, how can we estimate what would happen if everyone in the study received it?</strong> Start by deciding which patients to compare and whose outcomes the estimate should represent.</p>
+<p><strong>Textbook reading.</strong> <a href="https://miguelhernan.org/whatifbook">Hernán and Robins, <em>Causal Inference: What If</em>, Chapters 12–15</a></p>
+<p><strong>Further reading</strong></p>
 <ul>
-<li>Identification vs estimation: why they are separate tasks</li>
-<li>Stratification and the curse of dimensionality</li>
-<li>Regression adjustment and g-computation</li>
-<li>Matching: exact, nearest-neighbor, propensity score, and coarsened exact</li>
-<li>The propensity score as a unifying concept</li>
-<li>Inverse probability weighting (IPW)</li>
-<li>Comparing methods: when to use what</li>
-<li>When the backdoor criterion cannot be satisfied: IV, DiD, RDD</li>
+<li><a href="https://academic.oup.com/biomet/article/70/1/41/284423">Rosenbaum and Rubin (1983). The central role of the propensity score in observational studies for causal effects.</a></li>
+<li><a href="https://projecteuclid.org/journals/statistical-science/volume-25/issue-1/Matching-Methods-for-Causal-Inference--A-Review-and-a/10.1214/09-STS313.full">Stuart (2010). Matching methods for causal inference: A review and a look forward.</a></li>
 </ul>
-</blockquote>
 <div id="identification-vs-estimation" class="section level2 hasAnchor" number="5.1">
 <h2><span class="header-section-number">5.1</span> Identification vs estimation<a href="from-identification-to-estimation.html#identification-vs-estimation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Every causal analysis involves two fundamentally different tasks, and conflating them is one of the most common mistakes in applied research.</p>
-<p><strong>Identification</strong> asks: can we express the causal quantity in terms of observable data? This is a conceptual question that does not depend on the dataset or sample size. It is answered by the tools from Module 4 — DAGs, the backdoor criterion, d-separation. For example: “If we adjust for age and smoking status, is the causal effect of the treatment on mortality identifiable?” If the answer is no (because of unmeasured confounders, collider bias, or some other structural problem), then no statistical method can rescue the analysis.</p>
-<p><strong>Estimation</strong> asks: given that identification holds, how do we compute the answer from a finite sample? This is a statistical question that depends on the data, the sample size, and our modeling choices. It is answered by the methods we will study in this module: stratification, regression, matching, IPW, and g-computation.</p>
-<p>The key insight is that these are separate tasks with a strict ordering: identification must come first. A brilliant estimation strategy cannot rescue a failed identification argument. Conversely, a valid identification argument can be undermined by a poor estimator, but at least the conceptual foundation is sound.</p>
-<p>In much applied research, the workflow jumps straight to estimation: collect data, run a regression “controlling for” available covariates, and report the treatment coefficient. This skips identification entirely — no DAG is drawn, no argument is made for <em>why</em> these variables (and not others) should be in the model. Some of the “control variables” may in fact be colliders or mediators, and adjusting for them can introduce bias rather than remove it.</p>
-<p>This module assumes that identification has been established via the tools from Module 4. Our question from here on is: <strong>given</strong> the right adjustment set, what is the best way to estimate the causal effect?</p>
+<p><strong>Identification</strong> asks whether the observed data and assumptions determine the causal quantity we want. For an observational study, use your causal diagram to justify the baseline variables <span class="math inline">\(X\)</span> that would block confounding paths. Consider whether people with the same <span class="math inline">\(X\)</span> could plausibly have received either treatment and whether each treatment is well defined.</p>
+<p><strong>Estimation</strong> asks how to learn that quantity from a sample. Two teams can agree on the adjustment set and use different methods to compare outcomes. A precise estimate still depends on the assumptions that justified the comparison.</p>
+<p>Suppose the target is the average treatment effect (ATE) on blood pressure for all eligible patients. Older patients have higher baseline pressure and receive treatment more often. A comparison of everyone treated with everyone untreated mixes differences in age with the effect of treatment.</p>
 </div>
 <div id="stratification" class="section level2 hasAnchor" number="5.2">
 <h2><span class="header-section-number">5.2</span> Stratification<a href="from-identification-to-estimation.html#stratification" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Stratification is the most intuitive approach to confounding adjustment: divide the data into subgroups (strata) defined by confounders, estimate the treatment effect within each stratum, then combine the stratum-specific estimates into an overall effect. This is precisely the adjustment formula from Module 3:</p>
+<p>First compare treated and untreated patients within each age group. Then weight each difference by that group’s share of the target population. Here is an illustrative example with equal numbers of younger and older patients.</p>
+<table>
+<colgroup>
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Age group</th>
+<th align="right">Share treated</th>
+<th align="right">Treated mean</th>
+<th align="right">Untreated mean</th>
+<th align="right">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Younger</td>
+<td align="right">30%</td>
+<td align="right">115</td>
+<td align="right">120</td>
+<td align="right">−5</td>
+</tr>
+<tr class="even">
+<td align="left">Older</td>
+<td align="right">70%</td>
+<td align="right">130</td>
+<td align="right">135</td>
+<td align="right">−5</td>
+</tr>
+</tbody>
+</table>
+<p>Blood pressure is measured in mmHg. For this example, assume that age group is sufficient for exchangeability.</p>
+<p>Among treated patients, 70% are older. Among untreated patients, only 30% are older. The crude means are therefore 125.5 and 124.5 mmHg. Treatment appears to <strong>raise</strong> blood pressure by 1 mmHg overall even though the difference within each age group is <strong>−5 mmHg</strong>. Giving both groups the same age distribution recovers the −5 mmHg contrast.</p>
+<p>For a discrete adjustment set <span class="math inline">\(X\)</span> and binary treatment <span class="math inline">\(W\)</span>, the adjustment formula is</p>
 <p><span class="math display">\[
 \text{ATE} = \sum_x \Big\{ E[Y \mid W = 1, X = x] - E[Y \mid W = 0, X = x] \Big\} \Pr(X = x)
 \]</span></p>
-<p>Stratification is transparent and requires no modeling assumptions. However, it suffers from the curse of dimensionality: with many confounders, the number of strata grows exponentially (5 binary confounders produce 32 strata; 10 produce 1,024), and most strata will be empty or contain too few observations for meaningful comparisons. This makes stratification impractical as the sole adjustment strategy in most real-world studies, motivating the more scalable methods below.</p>
-<div class="sourceCode" id="cb198"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb198-1"><a href="from-identification-to-estimation.html#cb198-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb198-2"><a href="from-identification-to-estimation.html#cb198-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
-<span id="cb198-3"><a href="from-identification-to-estimation.html#cb198-3" tabindex="-1"></a>age_group <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;Young&quot;</span>, <span class="st">&quot;Old&quot;</span>), n, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>))</span>
-<span id="cb198-4"><a href="from-identification-to-estimation.html#cb198-4" tabindex="-1"></a><span class="co"># Confounding: older patients more likely to be treated</span></span>
-<span id="cb198-5"><a href="from-identification-to-estimation.html#cb198-5" tabindex="-1"></a>treat_prob <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(age_group <span class="sc">==</span> <span class="st">&quot;Old&quot;</span>, <span class="fl">0.7</span>, <span class="fl">0.3</span>)</span>
-<span id="cb198-6"><a href="from-identification-to-estimation.html#cb198-6" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, treat_prob)</span>
-<span id="cb198-7"><a href="from-identification-to-estimation.html#cb198-7" tabindex="-1"></a><span class="co"># True treatment effect = -5 (reduces BP), but old have higher baseline BP</span></span>
-<span id="cb198-8"><a href="from-identification-to-estimation.html#cb198-8" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">120</span> <span class="sc">+</span> <span class="dv">15</span> <span class="sc">*</span> (age_group <span class="sc">==</span> <span class="st">&quot;Old&quot;</span>) <span class="sc">-</span> <span class="dv">5</span> <span class="sc">*</span> W <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">10</span>)</span>
-<span id="cb198-9"><a href="from-identification-to-estimation.html#cb198-9" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(age_group, W, Y)</span>
-<span id="cb198-10"><a href="from-identification-to-estimation.html#cb198-10" tabindex="-1"></a></span>
-<span id="cb198-11"><a href="from-identification-to-estimation.html#cb198-11" tabindex="-1"></a><span class="co"># Naive estimate (biased by confounding)</span></span>
-<span id="cb198-12"><a href="from-identification-to-estimation.html#cb198-12" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb198-13"><a href="from-identification-to-estimation.html#cb198-13" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Naive estimate:&quot;</span>, <span class="fu">round</span>(naive, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## Naive estimate: 1.29</code></pre>
-<div class="sourceCode" id="cb200"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb200-1"><a href="from-identification-to-estimation.html#cb200-1" tabindex="-1"></a><span class="co"># Stratified estimate</span></span>
-<span id="cb200-2"><a href="from-identification-to-estimation.html#cb200-2" tabindex="-1"></a>strata <span class="ot">&lt;-</span> <span class="fu">split</span>(df, df<span class="sc">$</span>age_group)</span>
-<span id="cb200-3"><a href="from-identification-to-estimation.html#cb200-3" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">sapply</span>(strata, <span class="cf">function</span>(s) <span class="fu">mean</span>(s<span class="sc">$</span>Y[s<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(s<span class="sc">$</span>Y[s<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>]))</span>
-<span id="cb200-4"><a href="from-identification-to-estimation.html#cb200-4" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">sapply</span>(strata, nrow) <span class="sc">/</span> n</span>
-<span id="cb200-5"><a href="from-identification-to-estimation.html#cb200-5" tabindex="-1"></a>stratified <span class="ot">&lt;-</span> <span class="fu">sum</span>(effects <span class="sc">*</span> weights)</span>
-<span id="cb200-6"><a href="from-identification-to-estimation.html#cb200-6" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Stratified estimate:&quot;</span>, <span class="fu">round</span>(stratified, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## Stratified estimate: -4.38</code></pre>
-<div class="sourceCode" id="cb202"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb202-1"><a href="from-identification-to-estimation.html#cb202-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True effect: -5</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## True effect: -5</code></pre>
-<p>The naive estimate is biased because older patients (who have higher baseline blood pressure) are more likely to receive treatment. The stratified estimate, which compares treated and control patients within each age group before averaging, recovers an estimate close to the true effect of -5.</p>
+<p>Five binary confounders create 32 strata. Ten create 1,024. When a stratum lacks either treatment group, the data cannot supply a direct comparison there. A model can fill in the missing value only by making assumptions.</p>
+<details class="r-lab">
+<summary>
+Optional R programming · Compare crude and age-adjusted means
+</summary>
+<p>The example generates a sample of 2,000 patients. Compare the sample estimates with the population values above.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="from-identification-to-estimation.html#cb34-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb34-2"><a href="from-identification-to-estimation.html#cb34-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb34-3"><a href="from-identification-to-estimation.html#cb34-3" tabindex="-1"></a>age_group <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;Young&quot;</span>, <span class="st">&quot;Old&quot;</span>), n, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>))</span>
+<span id="cb34-4"><a href="from-identification-to-estimation.html#cb34-4" tabindex="-1"></a><span class="co"># Confounding: older patients more likely to be treated</span></span>
+<span id="cb34-5"><a href="from-identification-to-estimation.html#cb34-5" tabindex="-1"></a>treat_prob <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(age_group <span class="sc">==</span> <span class="st">&quot;Old&quot;</span>, <span class="fl">0.7</span>, <span class="fl">0.3</span>)</span>
+<span id="cb34-6"><a href="from-identification-to-estimation.html#cb34-6" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, treat_prob)</span>
+<span id="cb34-7"><a href="from-identification-to-estimation.html#cb34-7" tabindex="-1"></a><span class="co"># True treatment effect = -5 (reduces BP), but old have higher baseline BP</span></span>
+<span id="cb34-8"><a href="from-identification-to-estimation.html#cb34-8" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">120</span> <span class="sc">+</span> <span class="dv">15</span> <span class="sc">*</span> (age_group <span class="sc">==</span> <span class="st">&quot;Old&quot;</span>) <span class="sc">-</span> <span class="dv">5</span> <span class="sc">*</span> W <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">10</span>)</span>
+<span id="cb34-9"><a href="from-identification-to-estimation.html#cb34-9" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(age_group, W, Y)</span>
+<span id="cb34-10"><a href="from-identification-to-estimation.html#cb34-10" tabindex="-1"></a></span>
+<span id="cb34-11"><a href="from-identification-to-estimation.html#cb34-11" tabindex="-1"></a><span class="co"># Naive estimate (biased by confounding)</span></span>
+<span id="cb34-12"><a href="from-identification-to-estimation.html#cb34-12" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb34-13"><a href="from-identification-to-estimation.html#cb34-13" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Naive estimate:&quot;</span>, <span class="fu">round</span>(naive, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb34-14"><a href="from-identification-to-estimation.html#cb34-14" tabindex="-1"></a></span>
+<span id="cb34-15"><a href="from-identification-to-estimation.html#cb34-15" tabindex="-1"></a><span class="co"># Stratified estimate</span></span>
+<span id="cb34-16"><a href="from-identification-to-estimation.html#cb34-16" tabindex="-1"></a>strata <span class="ot">&lt;-</span> <span class="fu">split</span>(df, df<span class="sc">$</span>age_group)</span>
+<span id="cb34-17"><a href="from-identification-to-estimation.html#cb34-17" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">sapply</span>(strata, <span class="cf">function</span>(s) <span class="fu">mean</span>(s<span class="sc">$</span>Y[s<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(s<span class="sc">$</span>Y[s<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>]))</span>
+<span id="cb34-18"><a href="from-identification-to-estimation.html#cb34-18" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">sapply</span>(strata, nrow) <span class="sc">/</span> n</span>
+<span id="cb34-19"><a href="from-identification-to-estimation.html#cb34-19" tabindex="-1"></a>stratified <span class="ot">&lt;-</span> <span class="fu">sum</span>(effects <span class="sc">*</span> weights)</span>
+<span id="cb34-20"><a href="from-identification-to-estimation.html#cb34-20" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Stratified estimate:&quot;</span>, <span class="fu">round</span>(stratified, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb34-21"><a href="from-identification-to-estimation.html#cb34-21" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True effect: -5</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+</details>
 </div>
 <div id="regression-adjustment-and-g-computation" class="section level2 hasAnchor" number="5.3">
 <h2><span class="header-section-number">5.3</span> Regression adjustment and g-computation<a href="from-identification-to-estimation.html#regression-adjustment-and-g-computation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Regression adjustment is the most common approach to confounding control in applied research. The basic idea is to fit a model that includes both the treatment and the confounders, then interpret the treatment coefficient as the adjusted causal effect:</p>
+<p>A regression model predicts the mean outcome for patients with a particular treatment and baseline profile. In the simple model</p>
 <p><span class="math display">\[
 Y_i = \beta_0 + \beta_1 W_i + \beta_2 X_i + \varepsilon_i
 \]</span></p>
-<p>Under this model, <span class="math inline">\(\beta_1\)</span> represents the treatment effect “adjusted for” <span class="math inline">\(X\)</span>. However, this interpretation relies on assumptions that are often left unstated: linearity (the effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> is linear), no interaction (the treatment effect is the same at every level of <span class="math inline">\(X\)</span>), and correct specification (no omitted confounders, no unnecessary variables). When these assumptions fail, the regression coefficient may not correspond to any meaningful causal estimand.</p>
-<p><strong>G-computation</strong> (also called standardization or the parametric g-formula) offers a more principled alternative. Rather than reading off a coefficient, g-computation proceeds in three steps: (1) fit a model for <span class="math inline">\(E[Y \mid W, X]\)</span> that can include interactions and nonlinearities, (2) predict each person’s outcome under treatment (<span class="math inline">\(W=1\)</span>) and under control (<span class="math inline">\(W=0\)</span>), and (3) average the individual-level contrasts. This approach explicitly targets the ATE and allows for treatment effect heterogeneity.</p>
-<div class="sourceCode" id="cb204"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb204-1"><a href="from-identification-to-estimation.html#cb204-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb204-2"><a href="from-identification-to-estimation.html#cb204-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
-<span id="cb204-3"><a href="from-identification-to-estimation.html#cb204-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb204-4"><a href="from-identification-to-estimation.html#cb204-4" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="fl">0.5</span> <span class="sc">*</span> X))</span>
-<span id="cb204-5"><a href="from-identification-to-estimation.html#cb204-5" tabindex="-1"></a><span class="co"># True effect varies with X: ATE = E[2 + 0.5*X] = 2</span></span>
-<span id="cb204-6"><a href="from-identification-to-estimation.html#cb204-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> X) <span class="sc">*</span> W <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb204-7"><a href="from-identification-to-estimation.html#cb204-7" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, W, Y)</span>
-<span id="cb204-8"><a href="from-identification-to-estimation.html#cb204-8" tabindex="-1"></a></span>
-<span id="cb204-9"><a href="from-identification-to-estimation.html#cb204-9" tabindex="-1"></a><span class="co"># Standard regression (assumes constant effect)</span></span>
-<span id="cb204-10"><a href="from-identification-to-estimation.html#cb204-10" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">+</span> X, <span class="at">data =</span> df)</span>
-<span id="cb204-11"><a href="from-identification-to-estimation.html#cb204-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Regression coefficient for W:&quot;</span>, <span class="fu">round</span>(<span class="fu">coef</span>(reg)[<span class="st">&quot;W&quot;</span>], <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## Regression coefficient for W: 1.985</code></pre>
-<div class="sourceCode" id="cb206"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb206-1"><a href="from-identification-to-estimation.html#cb206-1" tabindex="-1"></a><span class="co"># G-computation (allows heterogeneous effects)</span></span>
-<span id="cb206-2"><a href="from-identification-to-estimation.html#cb206-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">*</span> X, <span class="at">data =</span> df)</span>
-<span id="cb206-3"><a href="from-identification-to-estimation.html#cb206-3" tabindex="-1"></a>df<span class="sc">$</span>Y1 <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">transform</span>(df, <span class="at">W =</span> <span class="dv">1</span>))</span>
-<span id="cb206-4"><a href="from-identification-to-estimation.html#cb206-4" tabindex="-1"></a>df<span class="sc">$</span>Y0 <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">transform</span>(df, <span class="at">W =</span> <span class="dv">0</span>))</span>
-<span id="cb206-5"><a href="from-identification-to-estimation.html#cb206-5" tabindex="-1"></a>gcomp_ate <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y1 <span class="sc">-</span> df<span class="sc">$</span>Y0)</span>
-<span id="cb206-6"><a href="from-identification-to-estimation.html#cb206-6" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;G-computation ATE:&quot;</span>, <span class="fu">round</span>(gcomp_ate, <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## G-computation ATE: 1.981</code></pre>
-<div class="sourceCode" id="cb208"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb208-1"><a href="from-identification-to-estimation.html#cb208-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True ATE: 2</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## True ATE: 2</code></pre>
-<p>Both the standard regression and g-computation recover estimates close to the true ATE of 2 in this example. However, g-computation is more transparent about what it estimates: it explicitly constructs counterfactual predictions for each individual, making the estimand clear. In settings with strong treatment effect heterogeneity or nonlinear confounding, g-computation can outperform simple regression adjustment.</p>
+<p>the predicted difference between treatment and control is <span class="math inline">\(\beta_1\)</span> at every value of <span class="math inline">\(X\)</span>. Interpreting it causally requires a defensible adjustment set, the identification assumptions and a correctly specified mean model.</p>
+<p><strong>G-computation</strong> uses those predictions to estimate a contrast for a particular population. It also works when the predicted effect varies with age.</p>
+<ol style="list-style-type: decimal">
+<li>Fit a model for the mean outcome given treatment and baseline variables.</li>
+<li>For each patient in the target sample, predict the mean outcome under each treatment strategy, keeping their baseline profile fixed.</li>
+<li>Average the differences across the sample to estimate the ATE.</li>
+</ol>
+<p>These predictions describe averages for people with similar profiles. An individual’s two potential outcomes remain unobserved as a pair.</p>
+<details class="r-lab">
+<summary>
+Optional R programming · Standardize model predictions
+</summary>
+<p>The average effect in this example is 2, but the conditional effect changes with <span class="math inline">\(X\)</span>. Compare the coefficient from a constant-effect model with the average of the predicted contrasts.</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="from-identification-to-estimation.html#cb35-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb35-2"><a href="from-identification-to-estimation.html#cb35-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
+<span id="cb35-3"><a href="from-identification-to-estimation.html#cb35-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb35-4"><a href="from-identification-to-estimation.html#cb35-4" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="fl">0.5</span> <span class="sc">*</span> X))</span>
+<span id="cb35-5"><a href="from-identification-to-estimation.html#cb35-5" tabindex="-1"></a><span class="co"># True effect varies with X: ATE = E[2 + 0.5*X] = 2</span></span>
+<span id="cb35-6"><a href="from-identification-to-estimation.html#cb35-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> X) <span class="sc">*</span> W <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb35-7"><a href="from-identification-to-estimation.html#cb35-7" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, W, Y)</span>
+<span id="cb35-8"><a href="from-identification-to-estimation.html#cb35-8" tabindex="-1"></a></span>
+<span id="cb35-9"><a href="from-identification-to-estimation.html#cb35-9" tabindex="-1"></a><span class="co"># Standard regression (assumes constant effect)</span></span>
+<span id="cb35-10"><a href="from-identification-to-estimation.html#cb35-10" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">+</span> X, <span class="at">data =</span> df)</span>
+<span id="cb35-11"><a href="from-identification-to-estimation.html#cb35-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Regression coefficient for W:&quot;</span>, <span class="fu">round</span>(<span class="fu">coef</span>(reg)[<span class="st">&quot;W&quot;</span>], <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb35-12"><a href="from-identification-to-estimation.html#cb35-12" tabindex="-1"></a></span>
+<span id="cb35-13"><a href="from-identification-to-estimation.html#cb35-13" tabindex="-1"></a><span class="co"># G-computation (allows heterogeneous effects)</span></span>
+<span id="cb35-14"><a href="from-identification-to-estimation.html#cb35-14" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">*</span> X, <span class="at">data =</span> df)</span>
+<span id="cb35-15"><a href="from-identification-to-estimation.html#cb35-15" tabindex="-1"></a>df<span class="sc">$</span>Y1 <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">transform</span>(df, <span class="at">W =</span> <span class="dv">1</span>))</span>
+<span id="cb35-16"><a href="from-identification-to-estimation.html#cb35-16" tabindex="-1"></a>df<span class="sc">$</span>Y0 <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">transform</span>(df, <span class="at">W =</span> <span class="dv">0</span>))</span>
+<span id="cb35-17"><a href="from-identification-to-estimation.html#cb35-17" tabindex="-1"></a>gcomp_ate <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y1 <span class="sc">-</span> df<span class="sc">$</span>Y0)</span>
+<span id="cb35-18"><a href="from-identification-to-estimation.html#cb35-18" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;G-computation ATE:&quot;</span>, <span class="fu">round</span>(gcomp_ate, <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb35-19"><a href="from-identification-to-estimation.html#cb35-19" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True ATE: 2</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+</details>
 </div>
 <div id="matching" class="section level2 hasAnchor" number="5.4">
 <h2><span class="header-section-number">5.4</span> Matching<a href="from-identification-to-estimation.html#matching" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Matching tries to reconstruct what a randomized experiment would have looked like by finding, for each treated unit, one or more control units with similar confounder values. The treatment effect is then estimated by comparing outcomes within matched pairs.</p>
-<p>There are several matching approaches: <strong>exact matching</strong> requires identical confounder values (perfect balance but often infeasible), <strong>nearest-neighbor matching</strong> pairs units based on a distance metric like Mahalanobis distance, <strong>propensity score matching</strong> reduces the problem to matching on the estimated probability of treatment, and <strong>coarsened exact matching (CEM)</strong> bins confounders into categories before exact matching. Each approach has trade-offs between balance quality, feasibility, and sample size retention.</p>
-<p>A critical step after any matching procedure is checking <strong>covariate balance</strong>: comparing the distribution of each confounder between the matched treated and control groups. Standardized mean differences (SMDs) below 0.1 are generally considered acceptable. If balance is poor, the matching has failed and the effect estimate will be biased.</p>
-<div class="sourceCode" id="cb210"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb210-1"><a href="from-identification-to-estimation.html#cb210-1" tabindex="-1"></a><span class="co"># install.packages(&quot;MatchIt&quot;) # if needed</span></span>
-<span id="cb210-2"><a href="from-identification-to-estimation.html#cb210-2" tabindex="-1"></a><span class="fu">library</span>(MatchIt)</span></code></pre></div>
-<pre><code>## 
-## Attaching package: &#39;MatchIt&#39;</code></pre>
-<pre><code>## The following object is masked from &#39;package:cobalt&#39;:
-## 
-##     lalonde</code></pre>
-<div class="sourceCode" id="cb213"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb213-1"><a href="from-identification-to-estimation.html#cb213-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb213-2"><a href="from-identification-to-estimation.html#cb213-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
-<span id="cb213-3"><a href="from-identification-to-estimation.html#cb213-3" tabindex="-1"></a>X1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb213-4"><a href="from-identification-to-estimation.html#cb213-4" tabindex="-1"></a>X2 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb213-5"><a href="from-identification-to-estimation.html#cb213-5" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.8</span> <span class="sc">*</span> X1 <span class="sc">+</span> <span class="fl">0.6</span> <span class="sc">*</span> X2))</span>
-<span id="cb213-6"><a href="from-identification-to-estimation.html#cb213-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">*</span> W <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> X1 <span class="sc">+</span> X2 <span class="sc">+</span> <span class="fu">rnorm</span>(n)  <span class="co"># True ATE = 3</span></span>
-<span id="cb213-7"><a href="from-identification-to-estimation.html#cb213-7" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X1, X2, W, Y)</span>
-<span id="cb213-8"><a href="from-identification-to-estimation.html#cb213-8" tabindex="-1"></a></span>
-<span id="cb213-9"><a href="from-identification-to-estimation.html#cb213-9" tabindex="-1"></a><span class="co"># Naive estimate</span></span>
-<span id="cb213-10"><a href="from-identification-to-estimation.html#cb213-10" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb213-11"><a href="from-identification-to-estimation.html#cb213-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Naive estimate:&quot;</span>, <span class="fu">round</span>(naive, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## Naive estimate: 4.46</code></pre>
-<div class="sourceCode" id="cb215"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb215-1"><a href="from-identification-to-estimation.html#cb215-1" tabindex="-1"></a><span class="co"># Propensity score matching</span></span>
-<span id="cb215-2"><a href="from-identification-to-estimation.html#cb215-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matchit</span>(W <span class="sc">~</span> X1 <span class="sc">+</span> X2, <span class="at">data =</span> df, <span class="at">method =</span> <span class="st">&quot;nearest&quot;</span>, <span class="at">ratio =</span> <span class="dv">1</span>)</span>
-<span id="cb215-3"><a href="from-identification-to-estimation.html#cb215-3" tabindex="-1"></a>matched_df <span class="ot">&lt;-</span> <span class="fu">match.data</span>(m)</span>
-<span id="cb215-4"><a href="from-identification-to-estimation.html#cb215-4" tabindex="-1"></a></span>
-<span id="cb215-5"><a href="from-identification-to-estimation.html#cb215-5" tabindex="-1"></a><span class="co"># Check balance</span></span>
-<span id="cb215-6"><a href="from-identification-to-estimation.html#cb215-6" tabindex="-1"></a><span class="fu">summary</span>(m)</span></code></pre></div>
-<pre><code>## 
-## Call:
-## matchit(formula = W ~ X1 + X2, data = df, method = &quot;nearest&quot;, 
-##     ratio = 1)
-## 
-## Summary of Balance for All Data:
-##          Means Treated Means Control Std. Mean Diff. Var. Ratio eCDF Mean eCDF Max
-## distance        0.3916        0.2413          0.8204     1.4353    0.2423   0.3674
-## X1              0.4445       -0.1980          0.7041     0.8921    0.1850   0.2987
-## X2              0.3812       -0.1686          0.5492     1.0651    0.1567   0.2417
-## 
-## Summary of Balance for Matched Data:
-##          Means Treated Means Control Std. Mean Diff. Var. Ratio eCDF Mean eCDF Max Std. Pair Dist.
-## distance        0.3916        0.3648          0.1466     1.4242    0.0188   0.1127          0.1471
-## X1              0.4445        0.3885          0.0614     1.1145    0.0132   0.0440          0.7915
-## X2              0.3812        0.2621          0.1189     1.2269    0.0332   0.0951          0.8820
-## 
-## Sample Sizes:
-##           Control Treated
-## All          1432     568
-## Matched       568     568
-## Unmatched     864       0
-## Discarded       0       0</code></pre>
-<div class="sourceCode" id="cb217"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb217-1"><a href="from-identification-to-estimation.html#cb217-1" tabindex="-1"></a><span class="co"># Estimate ATT from matched data</span></span>
-<span id="cb217-2"><a href="from-identification-to-estimation.html#cb217-2" tabindex="-1"></a>att <span class="ot">&lt;-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>Y[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>Y[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb217-3"><a href="from-identification-to-estimation.html#cb217-3" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Matched estimate (ATT):&quot;</span>, <span class="fu">round</span>(att, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## Matched estimate (ATT): 3.12</code></pre>
-<div class="sourceCode" id="cb219"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb219-1"><a href="from-identification-to-estimation.html#cb219-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True effect: 3</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## True effect: 3</code></pre>
-<div class="sourceCode" id="cb221"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb221-1"><a href="from-identification-to-estimation.html#cb221-1" tabindex="-1"></a><span class="co"># Visualize balance improvement</span></span>
-<span id="cb221-2"><a href="from-identification-to-estimation.html#cb221-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb221-3"><a href="from-identification-to-estimation.html#cb221-3" tabindex="-1"></a>balance_before <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb221-4"><a href="from-identification-to-estimation.html#cb221-4" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">&quot;X1&quot;</span>, <span class="st">&quot;X2&quot;</span>),</span>
-<span id="cb221-5"><a href="from-identification-to-estimation.html#cb221-5" tabindex="-1"></a>  <span class="at">SMD =</span> <span class="fu">c</span>(</span>
-<span id="cb221-6"><a href="from-identification-to-estimation.html#cb221-6" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(df<span class="sc">$</span>X1[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>X1[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(df<span class="sc">$</span>X1),</span>
-<span id="cb221-7"><a href="from-identification-to-estimation.html#cb221-7" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(df<span class="sc">$</span>X2[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>X2[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(df<span class="sc">$</span>X2)</span>
-<span id="cb221-8"><a href="from-identification-to-estimation.html#cb221-8" tabindex="-1"></a>  ),</span>
-<span id="cb221-9"><a href="from-identification-to-estimation.html#cb221-9" tabindex="-1"></a>  <span class="at">Stage =</span> <span class="st">&quot;Before Matching&quot;</span></span>
-<span id="cb221-10"><a href="from-identification-to-estimation.html#cb221-10" tabindex="-1"></a>)</span>
-<span id="cb221-11"><a href="from-identification-to-estimation.html#cb221-11" tabindex="-1"></a>balance_after <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb221-12"><a href="from-identification-to-estimation.html#cb221-12" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">&quot;X1&quot;</span>, <span class="st">&quot;X2&quot;</span>),</span>
-<span id="cb221-13"><a href="from-identification-to-estimation.html#cb221-13" tabindex="-1"></a>  <span class="at">SMD =</span> <span class="fu">c</span>(</span>
-<span id="cb221-14"><a href="from-identification-to-estimation.html#cb221-14" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(matched_df<span class="sc">$</span>X1[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>X1[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(matched_df<span class="sc">$</span>X1),</span>
-<span id="cb221-15"><a href="from-identification-to-estimation.html#cb221-15" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(matched_df<span class="sc">$</span>X2[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>X2[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(matched_df<span class="sc">$</span>X2)</span>
-<span id="cb221-16"><a href="from-identification-to-estimation.html#cb221-16" tabindex="-1"></a>  ),</span>
-<span id="cb221-17"><a href="from-identification-to-estimation.html#cb221-17" tabindex="-1"></a>  <span class="at">Stage =</span> <span class="st">&quot;After Matching&quot;</span></span>
-<span id="cb221-18"><a href="from-identification-to-estimation.html#cb221-18" tabindex="-1"></a>)</span>
-<span id="cb221-19"><a href="from-identification-to-estimation.html#cb221-19" tabindex="-1"></a>balance <span class="ot">&lt;-</span> <span class="fu">rbind</span>(balance_before, balance_after)</span>
-<span id="cb221-20"><a href="from-identification-to-estimation.html#cb221-20" tabindex="-1"></a></span>
-<span id="cb221-21"><a href="from-identification-to-estimation.html#cb221-21" tabindex="-1"></a><span class="fu">ggplot</span>(balance, <span class="fu">aes</span>(<span class="at">x =</span> Variable, <span class="at">y =</span> SMD, <span class="at">fill =</span> Stage)) <span class="sc">+</span></span>
-<span id="cb221-22"><a href="from-identification-to-estimation.html#cb221-22" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>, <span class="at">width =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb221-23"><a href="from-identification-to-estimation.html#cb221-23" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.1</span>, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb221-24"><a href="from-identification-to-estimation.html#cb221-24" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">2.4</span>, <span class="at">y =</span> <span class="fl">0.12</span>, <span class="at">label =</span> <span class="st">&quot;SMD = 0.1 threshold&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb221-25"><a href="from-identification-to-estimation.html#cb221-25" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Covariate Balance Before and After Matching&quot;</span>,</span>
-<span id="cb221-26"><a href="from-identification-to-estimation.html#cb221-26" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Standardized Mean Difference&quot;</span>, <span class="at">x =</span> <span class="st">&quot;&quot;</span>) <span class="sc">+</span></span>
-<span id="cb221-27"><a href="from-identification-to-estimation.html#cb221-27" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="Causal-Inference-MDSH_files/figure-html/unnamed-chunk-19-1.png" width="672" /></p>
-<p>The naive estimate overestimates the treatment effect because confounders <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are associated with both treatment and outcome. After propensity score matching, the standardized mean differences drop below the 0.1 threshold, indicating good balance. The matched estimate recovers a value close to the true effect of 3. The balance plot makes it easy to assess whether matching succeeded — a key advantage of matching as a design strategy.</p>
+<p>For each treated patient, look for untreated patients with similar baseline characteristics. <strong>Exact matching</strong> requires identical values. <strong>Coarsened exact matching</strong> first groups values into categories, such as age bands. <strong>Nearest-neighbor matching</strong> chooses the closest available comparisons using a distance measure or a propensity score.</p>
+<p>Check who remains after matching. If each treated patient gets one suitable control, the comparison can target the average treatment effect among the treated (ATT). Excluding treated patients without matches changes the population represented by the estimate.</p>
+<p>Compare the distribution of each baseline variable before and after matching. An absolute standardized mean difference below 0.1 is a common diagnostic guideline. Even excellent balance on measured covariates cannot rule out unmeasured confounding.</p>
+<details class="r-lab">
+<summary>
+Optional R programming · Assess balance after matching
+</summary>
+<p>Use the matching summary and plot to see which covariates still differ across groups. The treatment effect is fixed at 3 in this example.</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="from-identification-to-estimation.html#cb36-1" tabindex="-1"></a><span class="co"># install.packages(&quot;MatchIt&quot;) # if needed</span></span>
+<span id="cb36-2"><a href="from-identification-to-estimation.html#cb36-2" tabindex="-1"></a><span class="fu">library</span>(MatchIt)</span>
+<span id="cb36-3"><a href="from-identification-to-estimation.html#cb36-3" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb36-4"><a href="from-identification-to-estimation.html#cb36-4" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="from-identification-to-estimation.html#cb36-5" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb36-6"><a href="from-identification-to-estimation.html#cb36-6" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb36-7"><a href="from-identification-to-estimation.html#cb36-7" tabindex="-1"></a>X1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb36-8"><a href="from-identification-to-estimation.html#cb36-8" tabindex="-1"></a>X2 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb36-9"><a href="from-identification-to-estimation.html#cb36-9" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.8</span> <span class="sc">*</span> X1 <span class="sc">+</span> <span class="fl">0.6</span> <span class="sc">*</span> X2))</span>
+<span id="cb36-10"><a href="from-identification-to-estimation.html#cb36-10" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">*</span> W <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> X1 <span class="sc">+</span> X2 <span class="sc">+</span> <span class="fu">rnorm</span>(n)  <span class="co"># True ATE = 3</span></span>
+<span id="cb36-11"><a href="from-identification-to-estimation.html#cb36-11" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X1, X2, W, Y)</span>
+<span id="cb36-12"><a href="from-identification-to-estimation.html#cb36-12" tabindex="-1"></a></span>
+<span id="cb36-13"><a href="from-identification-to-estimation.html#cb36-13" tabindex="-1"></a><span class="co"># Naive estimate</span></span>
+<span id="cb36-14"><a href="from-identification-to-estimation.html#cb36-14" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb36-15"><a href="from-identification-to-estimation.html#cb36-15" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Naive estimate:&quot;</span>, <span class="fu">round</span>(naive, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb36-16"><a href="from-identification-to-estimation.html#cb36-16" tabindex="-1"></a></span>
+<span id="cb36-17"><a href="from-identification-to-estimation.html#cb36-17" tabindex="-1"></a><span class="co"># Propensity score matching</span></span>
+<span id="cb36-18"><a href="from-identification-to-estimation.html#cb36-18" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matchit</span>(W <span class="sc">~</span> X1 <span class="sc">+</span> X2, <span class="at">data =</span> df, <span class="at">method =</span> <span class="st">&quot;nearest&quot;</span>, <span class="at">ratio =</span> <span class="dv">1</span>)</span>
+<span id="cb36-19"><a href="from-identification-to-estimation.html#cb36-19" tabindex="-1"></a>matched_df <span class="ot">&lt;-</span> <span class="fu">match.data</span>(m)</span>
+<span id="cb36-20"><a href="from-identification-to-estimation.html#cb36-20" tabindex="-1"></a></span>
+<span id="cb36-21"><a href="from-identification-to-estimation.html#cb36-21" tabindex="-1"></a><span class="co"># Check balance</span></span>
+<span id="cb36-22"><a href="from-identification-to-estimation.html#cb36-22" tabindex="-1"></a><span class="fu">summary</span>(m)</span>
+<span id="cb36-23"><a href="from-identification-to-estimation.html#cb36-23" tabindex="-1"></a></span>
+<span id="cb36-24"><a href="from-identification-to-estimation.html#cb36-24" tabindex="-1"></a><span class="co"># Estimate ATT from matched data</span></span>
+<span id="cb36-25"><a href="from-identification-to-estimation.html#cb36-25" tabindex="-1"></a>att <span class="ot">&lt;-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>Y[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>Y[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb36-26"><a href="from-identification-to-estimation.html#cb36-26" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Matched estimate (ATT):&quot;</span>, <span class="fu">round</span>(att, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb36-27"><a href="from-identification-to-estimation.html#cb36-27" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True effect: 3</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="from-identification-to-estimation.html#cb37-1" tabindex="-1"></a><span class="co"># Visualize balance before and after matching</span></span>
+<span id="cb37-2"><a href="from-identification-to-estimation.html#cb37-2" tabindex="-1"></a>balance_before <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-3"><a href="from-identification-to-estimation.html#cb37-3" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">&quot;X1&quot;</span>, <span class="st">&quot;X2&quot;</span>),</span>
+<span id="cb37-4"><a href="from-identification-to-estimation.html#cb37-4" tabindex="-1"></a>  <span class="at">SMD =</span> <span class="fu">c</span>(</span>
+<span id="cb37-5"><a href="from-identification-to-estimation.html#cb37-5" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(df<span class="sc">$</span>X1[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>X1[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(df<span class="sc">$</span>X1),</span>
+<span id="cb37-6"><a href="from-identification-to-estimation.html#cb37-6" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(df<span class="sc">$</span>X2[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>X2[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(df<span class="sc">$</span>X2)</span>
+<span id="cb37-7"><a href="from-identification-to-estimation.html#cb37-7" tabindex="-1"></a>  ),</span>
+<span id="cb37-8"><a href="from-identification-to-estimation.html#cb37-8" tabindex="-1"></a>  <span class="at">Stage =</span> <span class="st">&quot;Before Matching&quot;</span></span>
+<span id="cb37-9"><a href="from-identification-to-estimation.html#cb37-9" tabindex="-1"></a>)</span>
+<span id="cb37-10"><a href="from-identification-to-estimation.html#cb37-10" tabindex="-1"></a>balance_after <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-11"><a href="from-identification-to-estimation.html#cb37-11" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">&quot;X1&quot;</span>, <span class="st">&quot;X2&quot;</span>),</span>
+<span id="cb37-12"><a href="from-identification-to-estimation.html#cb37-12" tabindex="-1"></a>  <span class="at">SMD =</span> <span class="fu">c</span>(</span>
+<span id="cb37-13"><a href="from-identification-to-estimation.html#cb37-13" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(matched_df<span class="sc">$</span>X1[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>X1[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(df<span class="sc">$</span>X1),</span>
+<span id="cb37-14"><a href="from-identification-to-estimation.html#cb37-14" tabindex="-1"></a>    <span class="fu">abs</span>(<span class="fu">mean</span>(matched_df<span class="sc">$</span>X2[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(matched_df<span class="sc">$</span>X2[matched_df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="fu">sd</span>(df<span class="sc">$</span>X2)</span>
+<span id="cb37-15"><a href="from-identification-to-estimation.html#cb37-15" tabindex="-1"></a>  ),</span>
+<span id="cb37-16"><a href="from-identification-to-estimation.html#cb37-16" tabindex="-1"></a>  <span class="at">Stage =</span> <span class="st">&quot;After Matching&quot;</span></span>
+<span id="cb37-17"><a href="from-identification-to-estimation.html#cb37-17" tabindex="-1"></a>)</span>
+<span id="cb37-18"><a href="from-identification-to-estimation.html#cb37-18" tabindex="-1"></a>balance <span class="ot">&lt;-</span> <span class="fu">rbind</span>(balance_before, balance_after)</span>
+<span id="cb37-19"><a href="from-identification-to-estimation.html#cb37-19" tabindex="-1"></a></span>
+<span id="cb37-20"><a href="from-identification-to-estimation.html#cb37-20" tabindex="-1"></a><span class="fu">ggplot</span>(balance, <span class="fu">aes</span>(<span class="at">x =</span> Variable, <span class="at">y =</span> SMD, <span class="at">fill =</span> Stage)) <span class="sc">+</span></span>
+<span id="cb37-21"><a href="from-identification-to-estimation.html#cb37-21" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>, <span class="at">width =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb37-22"><a href="from-identification-to-estimation.html#cb37-22" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.1</span>, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb37-23"><a href="from-identification-to-estimation.html#cb37-23" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">2.4</span>, <span class="at">y =</span> <span class="fl">0.12</span>, <span class="at">label =</span> <span class="st">&quot;SMD = 0.1 threshold&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb37-24"><a href="from-identification-to-estimation.html#cb37-24" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Covariate Balance Before and After Matching&quot;</span>,</span>
+<span id="cb37-25"><a href="from-identification-to-estimation.html#cb37-25" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Standardized Mean Difference&quot;</span>, <span class="at">x =</span> <span class="st">&quot;&quot;</span>) <span class="sc">+</span></span>
+<span id="cb37-26"><a href="from-identification-to-estimation.html#cb37-26" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+</details>
 </div>
 <div id="the-propensity-score" class="section level2 hasAnchor" number="5.5">
 <h2><span class="header-section-number">5.5</span> The propensity score<a href="from-identification-to-estimation.html#the-propensity-score" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The propensity score, <span class="math inline">\(e(X) = \Pr(W = 1 \mid X)\)</span>, is the probability of receiving treatment given the observed confounders. The foundational result of Rosenbaum and Rubin (1983) shows that if treatment is conditionally ignorable given confounders <span class="math inline">\(X\)</span>, then it is also conditionally ignorable given the propensity score alone:</p>
+<p>The <strong>propensity score</strong> <span class="math inline">\(e(X) = \Pr(W = 1 \mid X)\)</span> is the probability of receiving treatment for a given set of baseline characteristics. If treatment is exchangeable given <span class="math inline">\(X\)</span>, it is also exchangeable given the true propensity score.</p>
 <p><span class="math display">\[
 Y(0), Y(1) \perp W \mid X \quad \Longrightarrow \quad Y(0), Y(1) \perp W \mid e(X)
 \]</span></p>
-<p>This reduces a potentially high-dimensional adjustment problem (many confounders) to a one-dimensional problem (the propensity score). The propensity score is not a method itself — it is a tool that can be used within matching, weighting, stratification, or regression. In practice, the propensity score is estimated using logistic regression or machine learning methods (random forests, gradient boosting). The goal is not to predict treatment assignment as accurately as possible, but to achieve covariate balance between treated and control groups. A propensity score model that perfectly predicts treatment can actually be harmful, producing extreme weights that inflate variance.</p>
+<p>In practice, we estimate the score. Plot its distribution separately for treated and untreated patients. Where the groups barely overlap, similar comparisons are scarce. A model that predicts treatment almost perfectly may reveal that we have little evidence about what would happen under the alternative treatment.</p>
 </div>
 <div id="inverse-probability-weighting-ipw" class="section level2 hasAnchor" number="5.6">
 <h2><span class="header-section-number">5.6</span> Inverse probability weighting (IPW)<a href="from-identification-to-estimation.html#inverse-probability-weighting-ipw" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Inverse probability weighting takes a different approach from matching: instead of selecting comparable units, it reweights each observation to create a pseudo-population where treatment is independent of confounders. The IPW estimator for the ATE is:</p>
+<p>A patient who received a treatment with a probability of 0.2 gets a weight of <span class="math inline">\(1/0.2 = 5\)</span>. Someone who received a treatment with probability 0.8 gets a weight of <span class="math inline">\(1/0.8 = 1.25\)</span>. Weighting gives more influence to patients whose observed treatment is uncommon for their baseline profile.</p>
+<p>One estimator for the ATE is</p>
 <p><span class="math display">\[
 \widehat{\text{ATE}}_{\text{IPW}} = \frac{1}{n}\sum_{i=1}^n \frac{W_i Y_i}{\hat{e}(X_i)} - \frac{1}{n}\sum_{i=1}^n \frac{(1 - W_i) Y_i}{1 - \hat{e}(X_i)}
 \]</span></p>
-<p>The intuition is straightforward: if a treated person had a low probability of being treated, they represent many similar people who were not treated, so we upweight them. This reweighting creates a pseudo-population where treatment is balanced across confounder levels, mimicking what an RCT would have produced.</p>
-<div class="sourceCode" id="cb222"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb222-1"><a href="from-identification-to-estimation.html#cb222-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb222-2"><a href="from-identification-to-estimation.html#cb222-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
-<span id="cb222-3"><a href="from-identification-to-estimation.html#cb222-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb222-4"><a href="from-identification-to-estimation.html#cb222-4" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="fl">0.8</span> <span class="sc">*</span> X))</span>
-<span id="cb222-5"><a href="from-identification-to-estimation.html#cb222-5" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> W <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)  <span class="co"># True ATE = 2</span></span>
-<span id="cb222-6"><a href="from-identification-to-estimation.html#cb222-6" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, W, Y)</span>
-<span id="cb222-7"><a href="from-identification-to-estimation.html#cb222-7" tabindex="-1"></a></span>
-<span id="cb222-8"><a href="from-identification-to-estimation.html#cb222-8" tabindex="-1"></a><span class="co"># Estimate propensity score</span></span>
-<span id="cb222-9"><a href="from-identification-to-estimation.html#cb222-9" tabindex="-1"></a>ps_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(W <span class="sc">~</span> X, <span class="at">data =</span> df, <span class="at">family =</span> binomial)</span>
-<span id="cb222-10"><a href="from-identification-to-estimation.html#cb222-10" tabindex="-1"></a>df<span class="sc">$</span>ps <span class="ot">&lt;-</span> <span class="fu">predict</span>(ps_model, <span class="at">type =</span> <span class="st">&quot;response&quot;</span>)</span>
-<span id="cb222-11"><a href="from-identification-to-estimation.html#cb222-11" tabindex="-1"></a></span>
-<span id="cb222-12"><a href="from-identification-to-estimation.html#cb222-12" tabindex="-1"></a><span class="co"># IPW weights</span></span>
-<span id="cb222-13"><a href="from-identification-to-estimation.html#cb222-13" tabindex="-1"></a>df<span class="sc">$</span>weight <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> df<span class="sc">$</span>ps, <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> df<span class="sc">$</span>ps))</span>
-<span id="cb222-14"><a href="from-identification-to-estimation.html#cb222-14" tabindex="-1"></a></span>
-<span id="cb222-15"><a href="from-identification-to-estimation.html#cb222-15" tabindex="-1"></a><span class="co"># IPW estimate</span></span>
-<span id="cb222-16"><a href="from-identification-to-estimation.html#cb222-16" tabindex="-1"></a>ipw_ate <span class="ot">&lt;-</span> <span class="fu">weighted.mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>], df<span class="sc">$</span>weight[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span></span>
-<span id="cb222-17"><a href="from-identification-to-estimation.html#cb222-17" tabindex="-1"></a>           <span class="fu">weighted.mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>], df<span class="sc">$</span>weight[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb222-18"><a href="from-identification-to-estimation.html#cb222-18" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;IPW estimate:&quot;</span>, <span class="fu">round</span>(ipw_ate, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## IPW estimate: 2.02</code></pre>
-<div class="sourceCode" id="cb224"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb224-1"><a href="from-identification-to-estimation.html#cb224-1" tabindex="-1"></a><span class="co"># Compare to naive and regression</span></span>
-<span id="cb224-2"><a href="from-identification-to-estimation.html#cb224-2" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb224-3"><a href="from-identification-to-estimation.html#cb224-3" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">+</span> X, <span class="at">data =</span> df))[<span class="st">&quot;W&quot;</span>]</span>
-<span id="cb224-4"><a href="from-identification-to-estimation.html#cb224-4" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Naive estimate:&quot;</span>, <span class="fu">round</span>(naive, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## Naive estimate: 3.09</code></pre>
-<div class="sourceCode" id="cb226"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb226-1"><a href="from-identification-to-estimation.html#cb226-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Regression estimate:&quot;</span>, <span class="fu">round</span>(reg, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## Regression estimate: 2</code></pre>
-<div class="sourceCode" id="cb228"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb228-1"><a href="from-identification-to-estimation.html#cb228-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True ATE: 2</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## True ATE: 2</code></pre>
-<div class="sourceCode" id="cb230"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb230-1"><a href="from-identification-to-estimation.html#cb230-1" tabindex="-1"></a><span class="co"># Visualize propensity score distributions</span></span>
-<span id="cb230-2"><a href="from-identification-to-estimation.html#cb230-2" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> ps, <span class="at">fill =</span> <span class="fu">factor</span>(W))) <span class="sc">+</span></span>
-<span id="cb230-3"><a href="from-identification-to-estimation.html#cb230-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">bins =</span> <span class="dv">40</span>) <span class="sc">+</span></span>
-<span id="cb230-4"><a href="from-identification-to-estimation.html#cb230-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Propensity Score Distributions by Treatment Group&quot;</span>,</span>
-<span id="cb230-5"><a href="from-identification-to-estimation.html#cb230-5" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Propensity Score&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Treatment&quot;</span>) <span class="sc">+</span></span>
-<span id="cb230-6"><a href="from-identification-to-estimation.html#cb230-6" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;0&quot;</span> <span class="ot">=</span> <span class="st">&quot;#d62728&quot;</span>, <span class="st">&quot;1&quot;</span> <span class="ot">=</span> <span class="st">&quot;#1f77b4&quot;</span>),</span>
-<span id="cb230-7"><a href="from-identification-to-estimation.html#cb230-7" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Control&quot;</span>, <span class="st">&quot;Treated&quot;</span>)) <span class="sc">+</span></span>
-<span id="cb230-8"><a href="from-identification-to-estimation.html#cb230-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="Causal-Inference-MDSH_files/figure-html/unnamed-chunk-21-1.png" width="672" /></p>
-<p>The propensity score histogram reveals the overlap between treated and control groups. Good overlap (substantial region where both distributions have mass) is essential for IPW to work well. When propensity scores are near 0 or 1, weights become extreme and estimates become unstable — a signal of positivity violation. Practical remedies include trimming (dropping units with extreme scores) and stabilized weights (multiplying by the marginal probability of treatment).</p>
+<p>Very large weights can make the estimate depend on just a few patients. Inspect overlap, the largest weights and balance after weighting. If you restrict the analysis to regions of overlap, describe the new population and reconsider whether it answers the original question.</p>
+<details class="r-lab">
+<summary>
+Optional R programming · Inspect overlap and calculate weighted means
+</summary>
+<p>This example normalizes the weights within each treatment group by dividing by their sum. Compare that estimate with the unadjusted difference and the regression estimate. Which patients receive the largest weights?</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="from-identification-to-estimation.html#cb38-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb38-2"><a href="from-identification-to-estimation.html#cb38-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
+<span id="cb38-3"><a href="from-identification-to-estimation.html#cb38-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb38-4"><a href="from-identification-to-estimation.html#cb38-4" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="fl">0.8</span> <span class="sc">*</span> X))</span>
+<span id="cb38-5"><a href="from-identification-to-estimation.html#cb38-5" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> W <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)  <span class="co"># True ATE = 2</span></span>
+<span id="cb38-6"><a href="from-identification-to-estimation.html#cb38-6" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, W, Y)</span>
+<span id="cb38-7"><a href="from-identification-to-estimation.html#cb38-7" tabindex="-1"></a></span>
+<span id="cb38-8"><a href="from-identification-to-estimation.html#cb38-8" tabindex="-1"></a><span class="co"># Estimate propensity score</span></span>
+<span id="cb38-9"><a href="from-identification-to-estimation.html#cb38-9" tabindex="-1"></a>ps_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(W <span class="sc">~</span> X, <span class="at">data =</span> df, <span class="at">family =</span> binomial)</span>
+<span id="cb38-10"><a href="from-identification-to-estimation.html#cb38-10" tabindex="-1"></a>df<span class="sc">$</span>ps <span class="ot">&lt;-</span> <span class="fu">predict</span>(ps_model, <span class="at">type =</span> <span class="st">&quot;response&quot;</span>)</span>
+<span id="cb38-11"><a href="from-identification-to-estimation.html#cb38-11" tabindex="-1"></a></span>
+<span id="cb38-12"><a href="from-identification-to-estimation.html#cb38-12" tabindex="-1"></a><span class="co"># IPW weights</span></span>
+<span id="cb38-13"><a href="from-identification-to-estimation.html#cb38-13" tabindex="-1"></a>df<span class="sc">$</span>weight <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> df<span class="sc">$</span>ps, <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> df<span class="sc">$</span>ps))</span>
+<span id="cb38-14"><a href="from-identification-to-estimation.html#cb38-14" tabindex="-1"></a></span>
+<span id="cb38-15"><a href="from-identification-to-estimation.html#cb38-15" tabindex="-1"></a><span class="co"># IPW estimate</span></span>
+<span id="cb38-16"><a href="from-identification-to-estimation.html#cb38-16" tabindex="-1"></a>ipw_ate <span class="ot">&lt;-</span> <span class="fu">weighted.mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>], df<span class="sc">$</span>weight[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span></span>
+<span id="cb38-17"><a href="from-identification-to-estimation.html#cb38-17" tabindex="-1"></a>           <span class="fu">weighted.mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>], df<span class="sc">$</span>weight[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb38-18"><a href="from-identification-to-estimation.html#cb38-18" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;IPW estimate:&quot;</span>, <span class="fu">round</span>(ipw_ate, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb38-19"><a href="from-identification-to-estimation.html#cb38-19" tabindex="-1"></a></span>
+<span id="cb38-20"><a href="from-identification-to-estimation.html#cb38-20" tabindex="-1"></a><span class="co"># Compare to naive and regression</span></span>
+<span id="cb38-21"><a href="from-identification-to-estimation.html#cb38-21" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>Y[df<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb38-22"><a href="from-identification-to-estimation.html#cb38-22" tabindex="-1"></a>reg <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">+</span> X, <span class="at">data =</span> df))[<span class="st">&quot;W&quot;</span>]</span>
+<span id="cb38-23"><a href="from-identification-to-estimation.html#cb38-23" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Naive estimate:&quot;</span>, <span class="fu">round</span>(naive, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb38-24"><a href="from-identification-to-estimation.html#cb38-24" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Regression estimate:&quot;</span>, <span class="fu">round</span>(reg, <span class="dv">2</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb38-25"><a href="from-identification-to-estimation.html#cb38-25" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;True ATE: 2</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="from-identification-to-estimation.html#cb39-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb39-2"><a href="from-identification-to-estimation.html#cb39-2" tabindex="-1"></a><span class="co"># Visualize propensity score distributions</span></span>
+<span id="cb39-3"><a href="from-identification-to-estimation.html#cb39-3" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> ps, <span class="at">fill =</span> <span class="fu">factor</span>(W))) <span class="sc">+</span></span>
+<span id="cb39-4"><a href="from-identification-to-estimation.html#cb39-4" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">bins =</span> <span class="dv">40</span>) <span class="sc">+</span></span>
+<span id="cb39-5"><a href="from-identification-to-estimation.html#cb39-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Propensity Score Distributions by Treatment Group&quot;</span>,</span>
+<span id="cb39-6"><a href="from-identification-to-estimation.html#cb39-6" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Propensity Score&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Treatment&quot;</span>) <span class="sc">+</span></span>
+<span id="cb39-7"><a href="from-identification-to-estimation.html#cb39-7" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;0&quot;</span> <span class="ot">=</span> <span class="st">&quot;#d62728&quot;</span>, <span class="st">&quot;1&quot;</span> <span class="ot">=</span> <span class="st">&quot;#1f77b4&quot;</span>),</span>
+<span id="cb39-8"><a href="from-identification-to-estimation.html#cb39-8" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Control&quot;</span>, <span class="st">&quot;Treated&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb39-9"><a href="from-identification-to-estimation.html#cb39-9" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+</details>
 </div>
 <div id="comparing-methods-and-choosing-the-right-approach" class="section level2 hasAnchor" number="5.7">
 <h2><span class="header-section-number">5.7</span> Comparing methods and choosing the right approach<a href="from-identification-to-estimation.html#comparing-methods-and-choosing-the-right-approach" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>No single adjustment method is always best. Stratification is transparent but limited to few confounders. Regression is the most common but relies on functional form assumptions. Matching is intuitive and nonparametric but typically estimates the ATT rather than the ATE. IPW uses all observations and can target either estimand but is sensitive to extreme propensity scores. <strong>Doubly robust</strong> estimators combine regression and IPW, providing consistent estimates if either the outcome model or the propensity score model is correctly specified — a powerful insurance policy.</p>
-<p>The most important insight from this module is that the choice of which variables to adjust for (Module 4’s backdoor criterion) matters more than the choice of how to adjust. A perfect matching algorithm applied to the wrong set of variables will still produce biased results. Conversely, even simple regression on the right set of variables can yield credible estimates.</p>
-<p>When the backdoor criterion cannot be satisfied — because there are unmeasured confounders that cannot be adjusted for — researchers must turn to alternative identification strategies. <strong>Instrumental variables (IV)</strong> exploit a source of exogenous variation that affects treatment but not the outcome directly. <strong>Difference-in-differences (DiD)</strong> uses before/after comparisons with a control group to difference out time-invariant confounders. <strong>Regression discontinuity (RDD)</strong> exploits threshold rules for treatment assignment. These quasi-experimental designs relax the no-unmeasured-confounding assumption but require different, often equally strong, assumptions. We will revisit these strategies in Module 7.</p>
-
+<p><strong>Checklist item 6. Is the estimation strategy appropriate?</strong> Start with the population and treatment contrast in the protocol. Use the diagnostics to decide whether the available data support them.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Method</th>
+<th align="left">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Stratification</td>
+<td align="left">Are both strategies represented in each stratum?</td>
+</tr>
+<tr class="even">
+<td align="left">Regression and g-computation</td>
+<td align="left">Where do predictions depend on extrapolation?</td>
+</tr>
+<tr class="odd">
+<td align="left">Matching</td>
+<td align="left">Who remains in the sample, and how well do the groups balance?</td>
+</tr>
+<tr class="even">
+<td align="left">Weighting</td>
+<td align="left">Do a few observations dominate the result?</td>
+</tr>
+</tbody>
+</table>
+<p>Doubly robust estimators combine outcome and treatment models. Under the identification and regularity assumptions, they can be consistent when either model is correctly specified. They still require adequate overlap and a defensible adjustment set.</p>
+<p>When an important confounder is missing, consider what additional information the study design offers. A treatment threshold might support a regression discontinuity analysis, for example. An instrument or a comparison group observed before and after a policy change would require its own identification argument. If the design cannot support a causal conclusion, state that limit.</p>
+</div>
+<div id="guided-analysis" class="section level2 hasAnchor" number="5.8">
+<h2><span class="header-section-number">5.8</span> Guided analysis<a href="from-identification-to-estimation.html#guided-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ol style="list-style-type: decimal">
+<li>Find your track in the <a href="research-incubator.html">Causal Research Incubator</a>. Read the brief and download the raw <code>no_code.csv</code> file.</li>
+<li>Check what one row represents and which units the complete-case file excludes. Confirm the binary treatment and outcome match the question you intend to answer.</li>
+<li>Open the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>. Load the file, select the treatment and outcome, and use your DAG to justify each adjustment variable. Leave the identifier out of the adjustment set.</li>
+<li>Check overlap and record the method, sample, settings, estimate and uncertainty. Describe one assumption the app cannot check. For county data, consider whether shared exposures or spillovers make the independence assumption questionable.</li>
+</ol>
+<div class="project-task">
+<p><strong>Team project.</strong> Submit the protocol for Assignment 1 in Week 5. The individual study appraisal is separate. Both cover Modules 1–4. For the next stage, identify one estimation strategy that fits your question and one diagnostic that could lead you to revise the analysis.</p>
+</div>
 </div>
 </div>
             </section>
@@ -586,7 +555,7 @@ Y(0), Y(1) \perp W \mid X \quad \Longrightarrow \quad Y(0), Y(1) \perp W \mid e(
         </div>
       </div>
 <a href="introduction-to-causal-diagrams-dags.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="effect-modification-and-interaction.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="effect-modification-and-mediation.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
@@ -602,20 +571,20 @@ gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
   "sharing": false,
   "fontsettings": {
-    "theme": "night",
+    "theme": "white",
     "family": "sans",
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/fbargaglistoffi/causal_inference_mdsh/edit/main/05_identification_estimation.Rmd",
-    "text": "Edit"
+    "link": null,
+    "text": null
   },
   "history": {
     "link": null,
     "text": null
   },
   "view": {
-    "link": "https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/05_identification_estimation.Rmd",
+    "link": null,
     "text": null
   },
   "download": null,

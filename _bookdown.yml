@@ -1,12 +1,11 @@
 book_filename: "Causal-Inference-MDSH"
 output_dir: docs
 delete_merged_file: true
-edit: https://github.com/fbargaglistoffi/causal_inference_mdsh/edit/main/%s
-view: https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/%s
-
 rmd_files:
   - index.Rmd
   - setup.Rmd
+  - research_incubator.Rmd
+  - final_project.Rmd
   - 01_potential_outcomes.Rmd
   - 02_rcts.Rmd
   - 03_observational_studies.Rmd
@@ -15,8 +14,6 @@ rmd_files:
   - 06_effect_modification.Rmd
   - 07_common_pitfalls.Rmd
   - causal_credibility_checklist.Rmd
-
 language:
   ui:
     chapter_name: ""
-

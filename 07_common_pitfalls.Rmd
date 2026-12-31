@@ -1,43 +1,33 @@
-# Other Common Pitfalls and How to Identify Them
+# Common Pitfalls in Causal Analysis {#other-common-pitfalls-and-how-to-identify-them}
 
-> ## Class materials
->
+**What could make a treatment appear beneficial even if it had no effect?** Follow one person from eligibility through measurement, treatment and follow-up. Look for decisions that change who enters the comparison or how their outcomes are recorded.
+
+<!--
 > Slides: [**Module 7**](https://drive.google.com/file/d/1Hy4E4ql9JCevZickhy3o5KUFXZI7Jukm/view?usp=sharing)
+-->
 
-> ## Textbook reading
->
-> [**Hernán & Robins, Causal Inference: What If – Chapters 8, 12**](https://static1.squarespace.com/static/675db8b0dd37046447128f5f/t/677676888e31cc50c2c33877/1735816881944/hernanrobins_WhatIf_2jan25.pdf)
+**Textbook reading.** [Hernán and Robins, *Causal Inference: What If*, Chapters 8 and 12](https://miguelhernan.org/whatifbook)
 
-> ## Supplementary reading
->
-> [**Hernán MA, Hernández-Díaz S, Robins JM. (2004). A Structural Approach to Selection Bias. Epidemiology, 15(5), 615–625.**](https://doi.org/10.1097/01.ede.0000135174.63482.43)\
-> [**Lévesque LE, Hanley JA, Kezouh A, Suissa S. (2010). Problem of Immortal Time Bias in Cohort Studies: Example Using Statins and Cancer. BMJ, 340, b5087.**](https://doi.org/10.1136/bmj.b5087)
+**Further reading**
 
-> ## Topics covered
->
-> -   Measurement error: non-differential and differential measurement bias
-> -   Selection bias and its connection to DAGs (colliders)
-> -   Non-compliance: assigned vs. received treatment
-> -   Competing risks and immortal time bias
-> -   Ecological fallacy and reverse causation
-> -   Non-causal diagrams
-> -   Publication bias and p-hacking
-> -   Over- and mis-interpretation of statistical analyses
-> -   The complete Causal Credibility Checklist
+- [Hernán, Hernández-Díaz and Robins (2004). A structural approach to selection bias.](https://doi.org/10.1097/01.ede.0000135174.63482.43)
+- [Lévesque and colleagues (2010). Problem of immortal time bias in cohort studies: Example using statins and cancer.](https://doi.org/10.1136/bmj.b5087)
 
 ## Measurement Error
 
-Measurement error occurs when the recorded or observed value of a variable differs from its true value. Even with the best intentions, measurements are rarely perfect. There are two main types of measurement error:
+Consider a study of weekly physical activity. A questionnaire asks participants to recall their total hours of exercise. What would happen if two people with the same activity level remembered it differently?
 
-**Non-differential measurement error** is random and does not depend on other variables in the analysis. The measurement error is equally likely to push the recorded value up or down, independent of the true treatment status or outcome. In causal inference, non-differential measurement error in the **treatment** typically attenuates (biases toward zero) the estimated causal effect, making true effects appear smaller than they actually are. The amount of attenuation depends on the ratio of true variance to total variance (true plus error) — a relationship known as the "reliability ratio."
+**Nondifferential exposure error** means the recorded exposure, given the true exposure and relevant covariates, does not depend on the outcome. In a simple linear regression with independent, mean-zero additive exposure error, the slope shrinks toward zero. This direction of bias does not hold for every form of nondifferential error.
 
-**Differential measurement error** depends on other variables — for example, the error might be larger for treated individuals or for those with higher outcomes. Differential measurement error can bias results in any direction, making it particularly dangerous because we cannot easily predict the direction of bias.
+Suppose true activity and measurement error both have a standard deviation of two hours. The true activity accounts for half of the measured variance, $4/(4+4) = 0.5$. Under this model, a true slope of 2 outcome units per hour would appear as a slope of 1 in the population. Increasing the sample size can make that biased estimate more precise.
 
-### R Simulation: Non-differential Measurement Error in Treatment
+**Differential exposure error** arises if people with the same exposure recall it differently depending on their outcome. The observed association could become larger, smaller or even change direction.
 
-Let's simulate a simple example where true treatment has a causal effect of 2 units on the outcome, but the treatment is measured with random error:
+<details class="r-lab"><summary>Optional R programming · Measure the effect of exposure noise</summary>
 
-```{r}
+Compare slopes for true and recorded activity. Change the error standard deviation and predict how the slope will change before running the example again.
+
+```r
 set.seed(42)
 n <- 5000
 # True treatment (continuous: e.g., physical activity level in hours/week)
@@ -57,35 +47,37 @@ cat("True effect: 2\n")
 cat("Attenuation factor:", round(coef(model_measured)["W_measured"] / coef(model_true)["W_true"], 3), "\n")
 ```
 
-**What we learn:** Non-differential measurement error in the treatment attenuates the estimated effect toward zero. The measured treatment shows an effect estimate noticeably smaller than 2 (typically around 1.1–1.2). The attenuation factor reflects how much "signal" is lost in the noisy measurement: the ratio of true variance to total variance (true variance plus error variance). In this example, the measurement error standard deviation is 2, while the true treatment standard deviation is 2, so the reliability is approximately 0.5, and we expect the effect estimate to be reduced by roughly half.
+</details>
 
-### Measurement Bias: The Smoking and Lung Cancer Example
+### Measurement bias in a smoking study
 
-Measurement bias occurs when the method used to collect data leads to systematic errors in the values recorded for a variable. This can happen when an exposure, outcome, or confounder is misclassified or inaccurately measured in a way that consistently overstates or understates the true value. Measurement bias is problematic because it can distort observed associations and lead to incorrect conclusions about the relationships between variables. Unlike random measurement error, which tends to cancel out over large samples, measurement bias introduces consistent errors that don't disappear with more data. It can arise from faulty instruments, poorly worded survey questions, or inconsistent data collection procedures, and it often goes unnoticed unless explicitly tested for.
+Suppose participants in a lung cancer study underreport smoking. If everyone understates their daily consumption by exactly one cigarette, a linear model with an intercept keeps the same slope. If the amount of underreporting varies, the slope may change. Ask whether the study validated the reports and whether reporting errors differed by diagnosis.
 
-In public health and medical research, measurement bias can affect both exposure and outcome variables. For example, if smoking behavior is self-reported and individuals tend to underreport how much they smoke, the study will underestimate the true relationship between smoking and lung cancer. Similarly, if age is recorded in broad categories rather than precise years, it can limit the ability to adjust accurately for confounding. Even adjusting for confounders may not correct measurement bias if those confounders are also measured with error. This makes it critical to use reliable, validated measurement tools and to account for potential misclassification during analysis, especially in observational studies where data quality may vary widely.
+A diagram can distinguish true smoking exposure $W$ from the report $W^*$. Both the true exposure and a reporting factor $U$ can influence the recorded value, giving $W \rightarrow W^* \leftarrow U$. The reporting process matters even when the study measures the outcome accurately.
 
-This simulation demonstrates measurement bias by comparing the estimated effect of smoking on lung cancer using the true smoking values versus mismeasured (underreported) smoking. The model using mismeasured smoking underestimates the true effect, showing how systematic error in recording an exposure can bias causal estimates toward zero:
+<details class="r-lab"><summary>Optional R programming · Compare true and recorded exposure</summary>
 
-```{r}
+This illustration uses a continuous outcome score and arbitrary exposure units. Compare the two fitted slopes, then set the reporting error standard deviation to zero to isolate the constant shift.
+
+```r
 set.seed(42)
 n <- 2000
 age <- rnorm(n, mean = 50, sd = 10)
 true_smoking <- 2 * age + rnorm(n)
-# no age to isolate measurement bias in smoking
-lung_cancer <- 3 * true_smoking + rnorm(n)
+# Age has no direct effect on the outcome in this example.
+outcome_score <- 3 * true_smoking + rnorm(n)
 measured_smoking <- true_smoking - rnorm(n, mean = 1, sd = 0.5)
-true_model <- lm(lung_cancer ~ true_smoking + age)
-biased_model <- lm(lung_cancer ~ measured_smoking + age)
+true_model <- lm(outcome_score ~ true_smoking + age)
+biased_model <- lm(outcome_score ~ measured_smoking + age)
 true_coef <- summary(true_model)$coefficients["true_smoking", "Estimate"]
 biased_coef <- summary(biased_model)$coefficients["measured_smoking", "Estimate"]
 true_coef
 biased_coef
 ```
 
-We can capture measurement bias in DAGs as well by denoting the measured exposure variable as W*. In the example below, the measured treatment W* is affected both by confounders and the exposure variable W:
+**Draw the measurement diagram.** Here $U$ represents a factor that influences reporting.
 
-```{r}
+```r
 library(bnlearn)
 library(igraph)
 set.seed(42)
@@ -94,20 +86,24 @@ dag <- model2network("[W][Y|W][W*|W:U][U]")
 g <- as.igraph(dag)
 plot(
   g,
-  layout = layout_as_tree(g, root = "W*"),
+  layout = layout_as_tree(g, root = c("W", "U")),
   vertex.size = 40,
   vertex.label.color = "black",
   edge.arrow.size = 1
 )
 ```
 
+</details>
+
 ## Measurement Error in Confounders
 
-Measurement error in **confounders** creates a different problem. Even if we adjust for a confounder, if that confounder is measured with error, we cannot perfectly remove its confounding effect. The result is **residual confounding** — some bias remains even after adjustment.
+**Residual confounding** can remain after adjustment when a measured variable captures only part of a shared cause of treatment and outcome. If a study adjusts for age using a single group for everyone over 65, treated patients could still be older within that group. Ask how precisely the investigators measured the confounder and whether a better measure is available.
 
-### R Simulation: Residual Confounding from Imperfect Confounder Measurement
+<details class="r-lab"><summary>Optional R programming · Adjust for a noisy confounder</summary>
 
-```{r}
+The treatment effect is 3 in this example. Compare the unadjusted estimate with estimates adjusted for the true confounder and for its noisy proxy.
+
+```r
 set.seed(42)
 n <- 5000
 X_true <- rnorm(n)  # True confounder
@@ -128,19 +124,21 @@ cat("Adjusted (measured confounder):", round(coef(model_meas_adj)["W"], 3), "\n"
 cat("True effect: 3\n")
 ```
 
-**What we learn:** Adjusting for the true confounder removes confounding bias and gives an estimate very close to the true effect of 3. Adjusting for the measured (noisy) confounder reduces bias compared to the unadjusted estimate but does not remove it entirely — the estimate falls somewhere between the fully biased (unadjusted) and fully corrected (true confounder) values. This demonstrates a major practical challenge in observational studies: confounders are almost always measured with some degree of imprecision (questionnaire responses, proxy measures, historical records), and this imprecision leaves residual confounding. Understanding this limitation helps explain why observational estimates often differ from randomized trials.
+</details>
 
 ## Selection Bias
 
-Selection bias occurs when the process of selecting participants into the study depends on both treatment and outcome (or on causes of both). In the language of directed acyclic graphs (DAGs), selection bias arises from conditioning on a **collider** — a variable that is caused by two other variables in the causal graph.
+Who appears in the analysis? Hospital admission, continued employment, survey response and complete follow-up can all determine whether a person's outcome is observed.
 
-A collider is a variable that has arrows from two different causes pointing into it. When we condition on a collider (by restricting analysis to a selected sample), we create a spurious association between those two causes, even if they are independent in the full population. This is one of the most insidious sources of bias because it can create associations where none exist.
+Suppose both treatment $W$ and a high outcome value $Y$ increase the chance of appearing in a study. Selection $S$ is a **collider** on $W \rightarrow S \leftarrow Y$. Restricting the analysis to $S=1$ opens this path. Among selected participants, untreated people may disproportionately have high outcomes. An apparent treatment benefit can arise even when treatment has no effect.
 
-### R Simulation: Spurious Association from Selection on a Collider
+Compare the eligibility criteria with the final analytic sample. Identify every exclusion, ask what might cause it and draw those causes on the DAG. A high response rate alone cannot establish that the comparison is fair.
 
-In this example, treatment W and outcome Y are completely independent in the source population. However, selection into the study depends on both W and Y, creating a spurious negative association:
+<details class="r-lab"><summary>Optional R programming · Compare a source population with a selected sample</summary>
 
-```{r}
+Treatment and outcome are independent in the source population. Compare the observed mean differences before and after selecting participants, then inspect the distributions.
+
+```r
 set.seed(42)
 n <- 10000
 # In the population: W and Y are independent!
@@ -164,9 +162,7 @@ cat("Study sample estimate (biased):",
 cat("Study sample size:", nrow(df_study), "out of", n, "\n")
 ```
 
-Now let's visualize the difference:
-
-```{r}
+```r
 library(ggplot2)
 plot_df <- rbind(
   data.frame(W = factor(df_pop$W), Y = df_pop$Y, Sample = "Population"),
@@ -184,23 +180,19 @@ ggplot(plot_df, aes(x = W, y = Y, fill = W)) +
   theme(legend.position = "bottom")
 ```
 
-**What we learn:** In the full population, treatment and outcome are completely independent — the true effect is zero. However, when selection into the study depends on both treatment and outcome, analyzing only the selected sample creates a spurious negative association. This occurs because the sample selection mechanism created a collider: those who are treated were "allowed in" to the study even without high outcomes, while untreated individuals needed high outcomes to be selected. This negative correlation is purely a feature of the selection process, not a true causal effect.
-
-Selection bias is particularly concerning in:
-- Studies with low response rates (who refuses to participate?)
-- Analyses restricted to a subset with available data (missing data mechanisms)
-- Hospital-based studies (which patients are hospitalized?)
-- Occupational cohort studies (who stays employed in the occupation?)
-
-Identifying selection bias requires understanding the selection mechanism and checking whether it depends on both exposure and outcome.
+</details>
 
 ## Non-Compliance
 
-In randomized experiments, we assume that participants receive the treatment they are assigned to. However, in real experiments, sometimes participants might not comply with the treatment they are assigned to. For example, if our example is about the effect of a heart transplant on 5-year mortality, some patients might not undergo surgery even if they were assigned to the surgery group.
+A trial randomly assigns patients to an offer of care coordination. Some patients decline the offer. Comparing groups by assignment $Z$ preserves randomization and targets the effect of offering the program, assuming appropriate outcome follow-up. Comparing people by actual participation $W$ answers a different question.
 
-This is a threat to validity specific to randomized controlled trials (discussed in Module 2). To account for the potential mismatch between the treatment assigned and the treatment received for a patient in DAG notation, we use two variables. Z represents the assigned treatment, and W represents the received treatment. This is different from how we denote measurement bias because Z can have a causal effect on Y.
+People who participate might have more time, better transportation or different health needs. Those factors can affect the outcome too. To estimate the effect of participation, explain how the analysis addresses those differences. Dropping people who declined can undo the original comparability.
 
-```{r}
+<details class="r-lab"><summary>Optional R programming · Draw assignment and treatment receipt separately</summary>
+
+In this DAG, $U$ affects both participation and the outcome. The arrow from $Z$ to $Y$ allows an offer to influence outcomes through pathways other than participation. Trace the path that could confound a comparison based on $W$.
+
+```r
 library(bnlearn)
 library(igraph)
 set.seed(42)
@@ -231,18 +223,19 @@ plot(
 )
 ```
 
+</details>
+
 ## Immortal Time Bias
 
-Immortal time bias is a specific type of time-based selection bias that occurs in cohort studies where treatment status is determined after enrollment. The "immortal time" is a period during which the outcome (usually death or another event) cannot occur by definition — because an individual must survive or remain follow-up-eligible to be classified as "treated." Including this immortal time in the analysis artificially inflates the follow-up time in the treated group, biasing results in favor of the treatment even if there is no true effect.
+A cohort study starts follow-up at hospital discharge and classifies patients as treated if they ever start a drug. Someone who starts on day 30 had to survive the first 30 days to enter the treated group. A patient who died on day 10 had no such opportunity. Counting those 30 days as treated time can make the drug appear protective.
 
-Classic examples include:
-- Studies of "Oscar winners" where individuals must be alive to win an Oscar
-- Cohort studies of drug users where treatment is defined by use during follow-up
-- Analyses of occupational exposures where workers must remain employed to be "exposed"
+Draw a timeline for each group. Align eligibility, treatment assignment and the start of follow-up. If treatment starts at different times, consider a design that compares patients who are eligible at the same time or a method that accounts for changing treatment status and relevant confounding. Resetting the clock for treated patients alone leaves the comparison unresolved.
 
-### R Simulation: Immortal Time Bias in a Survival Study
+<details class="r-lab"><summary>Optional R programming · Compare survival with and without immortal time</summary>
 
-```{r}
+Treatment has no effect in this example. First group patients by whether they ever receive treatment. Then count the time before treatment starts as untreated time and compare event rates. This second calculation works for this simple example with independent treatment timing and constant hazards.
+
+```r
 set.seed(42)
 n <- 2000
 
@@ -262,25 +255,26 @@ cat("\n=== Biased analysis (includes immortal time) ===\n")
 cat("Mean survival, treated:", round(mean(true_survival[treated]), 2), "years\n")
 cat("Mean survival, untreated:", round(mean(true_survival[!treated]), 2), "years\n")
 cat("Difference:", round(mean(true_survival[treated]) - mean(true_survival[!treated]), 2), "years\n")
-
-# CORRECT analysis: Count survival from time of treatment
-survival_from_treatment <- true_survival[treated] - time_to_treatment[treated]
-cat("\n=== Correct analysis (from treatment time) ===\n")
-cat("Mean survival from treatment:", round(mean(survival_from_treatment), 2), "years\n")
-cat("Expected if no effect: ~10 years (memoryless property)\n")
+# Compare death rates per person-year with treatment status updated at initiation
+untreated_time <- sum(pmin(true_survival, time_to_treatment))
+treated_time <- sum(pmax(true_survival - time_to_treatment, 0))
+cat("Untreated death rate:", sum(!treated) / untreated_time, "\n")
+cat("Treated death rate:", sum(treated) / treated_time, "\n")
 ```
 
-**What we learn:** Even though treatment has no true effect on survival, the biased analysis shows treated individuals living substantially longer on average. This is because the classification of "treated" itself requires survival — you can only "receive treatment" (or "win an Oscar") if you survive long enough. The time before treatment is "immortal time" where death is impossible by definition. The correct approach counts follow-up time and events only from the moment of treatment onward. This bias has appeared in prominent published studies and demonstrates why careful attention to the timeline is critical in observational studies.
+</details>
 
 ## Ecological Fallacy
 
-The ecological fallacy is the error of inferring individual-level causal relationships from group-level (aggregate) data. Just because two variables are correlated at the group level does not mean they are causally related at the individual level. Group-level correlations often arise from confounding variables that operate at the group level rather than from direct individual-level effects.
+Suppose counties with more wildfire smoke have higher respiratory hospitalization rates. These county averages alone cannot tell us whether the residents with the greatest exposure were the ones hospitalized. An **ecological fallacy** occurs when we use a group-level association to draw an unsupported conclusion about individuals.
 
-A famous (humorous) example is Messerli (2012), which found a strong correlation between chocolate consumption and Nobel Prize winners across countries. The ecological fallacy here is obvious: eating chocolate does not make individuals win Nobel Prizes. Instead, both chocolate consumption and Nobel achievements are driven by overall national wealth and development.
+County-level evidence can still address county-level decisions. Match the population in your conclusion to the unit you analyzed, and consider shared causes such as geography or access to care.
 
-### R Simulation: Group-Level Correlation Without Individual-Level Effect
+<details class="r-lab"><summary>Optional R programming · Compare individual and country-level associations</summary>
 
-```{r}
+In this illustration, country wealth influences both chocolate consumption and a hypothetical achievement score. Compare the association across country averages with the association between individuals after adjustment for wealth.
+
+```r
 set.seed(42)
 n_countries <- 30
 n_per_country <- 200
@@ -296,12 +290,12 @@ wealth <- rep(country_wealth, each = n_per_country)
 chocolate <- 0.3 * wealth + rnorm(n_countries * n_per_country, sd = 10)
 
 # Nobel-like achievement: driven by country wealth + individual noise
-# NO direct effect of chocolate
+# NO direct association with chocolate
 achievement <- 0.2 * wealth + rnorm(n_countries * n_per_country, sd = 8)
 
 # Individual-level: controlling for wealth, no chocolate-achievement link
 model_individual <- lm(achievement ~ chocolate + wealth)
-cat("Individual-level effect of chocolate (adjusted):",
+cat("Individual-level association with chocolate (adjusted):",
     round(coef(model_individual)["chocolate"], 4), "\n")
 
 # Country-level aggregation
@@ -310,13 +304,11 @@ country_df <- data.frame(
   achievement = tapply(achievement, country_id, mean)
 )
 model_ecological <- lm(achievement ~ chocolate, data = country_df)
-cat("Ecological (country-level) effect of chocolate:",
+cat("Ecological (country-level) association with chocolate:",
     round(coef(model_ecological)["chocolate"], 4), "\n")
 ```
 
-Now let's visualize the ecological fallacy:
-
-```{r}
+```r
 library(ggplot2)
 ggplot(country_df, aes(x = chocolate, y = achievement)) +
   geom_point(color = "#1f77b4", size = 3) +
@@ -327,29 +319,26 @@ ggplot(country_df, aes(x = chocolate, y = achievement)) +
   theme_minimal()
 ```
 
-**What we learn:** At the individual level, chocolate consumption has essentially zero effect on achievement even before controlling for wealth — and the effect remains near zero after adjusting for wealth. But at the country level, there is a clear positive correlation between average chocolate consumption and average achievement. This group-level association arises entirely from country wealth, which influences both variables. Interpreting the country-level association as an individual-level causal effect would be the ecological fallacy.
-
-Ecological fallacies commonly occur in:
-- Policy analyses based on cross-sectional country or region comparisons
-- Studies using aggregate census or administrative data
-- Marketing or epidemiological analyses based on geographic variation
-
-The lesson is: **group-level associations do not imply individual-level causal effects**. To make individual-level causal inferences, we need individual-level data and adjustment for relevant confounders.
+</details>
 
 ## Non-Causal Diagrams
 
-Non-causal diagrams represent associations between variables that do not imply direct cause-and-effect relationships. These diagrams are useful for illustrating statistical relationships that arise from shared causes, correlations due to bias, or measurement artifacts. In non-causal diagrams, arrows may still indicate directional influence, but they are used to reflect associations or data-generating processes, not claims about interventions. Unlike causal diagrams, which are designed to identify and estimate the effects of manipulating one variable on another, non-causal diagrams help clarify patterns in the data without asserting that changing one variable will necessarily change another.
+A diagram of correlations can show which variables move together. A causal DAG goes further by stating which variables may cause others. Before choosing an adjustment set, explain what each arrow represents and which events happened first.
 
-In the context of our simulation, we can use a non-causal diagram to represent the observed association between age and lung cancer without assuming a direct causal relationship. While age and lung cancer may be strongly correlated — older individuals tend to have higher cancer risk — this relationship does not imply that age causes lung cancer in an interventional sense. Instead, age may be acting as a proxy for other underlying factors like cumulative exposure to smoking or environmental risks. A non-causal diagram helps us visualize this statistical association without attributing it to a direct, manipulable pathway, highlighting that not all observed relationships in data should be interpreted as causal.
+For example, patients with more symptoms may seek care more often. An association between visits and symptom severity could reflect symptoms driving visits. Check whether the outcome process began before the recorded treatment, a form of reverse causation.
 
 ## Publication Bias and P-Hacking
 
-Publication bias occurs when the likelihood of a study being published depends on the nature or direction of its results — typically favoring studies with statistically significant or "positive" findings. This creates a distorted picture of the evidence in a field, because null or contradictory results are less likely to be seen. P-hacking refers to the practice of manipulating statistical analyses or data collection until a desired (usually statistically significant) result is achieved. This can include selectively reporting outcomes, running many analyses and only publishing those with low p-values, or stopping data collection once a significant result appears. Both practices inflate false-positive rates and undermine the credibility of scientific findings.
+If studies with striking results are more likely to appear in journals, a literature review may overstate the evidence. This is **publication bias**. A related problem arises within a study when investigators try many outcomes, subgroups or models and report only those with small p-values. This selective practice is often called **p-hacking**.
 
-In the context of the simulations we have run — whether they involve confounding, selection bias, or measurement error — it's easy to see how p-hacking or publication bias could skew interpretations. For example, imagine rerunning the simulation many times and only reporting the version where the naive model shows a significant effect of smoking on lung cancer (even if the underlying data or causal structure doesn't support it). Or selectively reporting only the adjusted model that produces a "clean" result while hiding others. These practices can make even a carefully designed simulation appear misleading. The simulations reinforce the idea that statistical significance is not the same as truth, and that transparency in modeling choices and full reporting of results are critical for avoiding biased conclusions.
+Compare the published analysis with the protocol. Which outcomes were planned? Which analyses were exploratory? In your own report, document changes and explain what prompted them, including when the results were inconclusive.
 
 ## Over- and Mis-Interpretation of Statistical Analyses
 
-Over-interpretation occurs when researchers draw stronger conclusions from statistical results than the data can justify, while mis-interpretation involves misunderstanding what the results actually mean. A common example is interpreting a statistically significant association as proof of causation, even when the study design or model does not support that claim. Another frequent error is overstating the practical importance of a small effect size or assuming that a non-significant result means "no effect." These issues are often driven by pressure to produce definitive conclusions, even when the data are limited, noisy, or confounded. Careful interpretation requires understanding the limits of the methods used and being transparent about uncertainty, assumptions, and alternative explanations.
+A narrow confidence interval can coexist with serious bias. A wide interval that covers zero may also include effects large enough to matter. State the estimated contrast in the outcome's units, describe the uncertainty and explain which conclusions depend on unverified assumptions.
 
-In the simulations we have conducted — such as estimating the effect of smoking on lung cancer under different types of bias — it's easy to see how results can be over- or mis-interpreted. For instance, in a model affected by measurement bias or confounding, one might find a statistically significant association between smoking and lung cancer, but incorrectly conclude that the estimated effect size reflects the true causal effect. Alternatively, if the biased model appears significant and the true model does not, someone might misinterpret that as evidence that adjustment "eliminated" the effect, when in fact it corrected for bias. These examples highlight how even simple models can be misunderstood or overstated, and underscore the importance of grounding interpretation in study design, data limitations, and causal reasoning — not just statistical output.
+**Checklist item 8. What other threats could undermine the conclusions?** Name a plausible source of bias, explain how it could change the comparison and identify what evidence would help you assess it. If you cannot predict the direction of bias, say why.
+
+::: {.project-task}
+**Team project.** Check your data against the protocol. Trace one row from eligibility to outcome, identify who was excluded and flag one threat to your interpretation. Record a feasible check or limitation for the final report. This Week 7 exercise is ungraded. Assignment 2 covers material through Module 6.
+:::

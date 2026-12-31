@@ -1,0 +1,30 @@
+# Causal Research Incubator {.unnumbered #research-incubator}
+
+Your team of **three or four** will study one health decision throughout the quarter. Who would use the result, and what might they do differently? Choose a track, read its study brief and refine one of the questions below or propose your own.
+
+## Research tracks {- #tracks}
+
+Each track links to the study brief, readings, variable definitions and research files. The CSV column opens the smaller file for the classroom app. On GitHub, choose **Download raw file**.
+
+| Track | Starting question | Data |
+|:---|:---|:---|
+| [Air pollution and healthcare use](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution) | How does hospital use vary with long-term fine particle exposure? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv){aria-label="Open the Air pollution and healthcare use CSV on GitHub"} |
+| [Wildfire smoke and respiratory health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) | Do counties with more wildfire smoke have more respiratory hospitalizations the following year? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv){aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub"} |
+| [Extreme heat and health disparities](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/03-extreme-heat) | How does the burden of extreme heat relate to hospital use across counties? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/03-extreme-heat/no_code.csv){aria-label="Open the Extreme heat and health disparities CSV on GitHub"} |
+| [Environmental exposures and maternal health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health) | How does the percentage of preterm births vary across county pollution levels? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv){aria-label="Open the Environmental exposures and maternal health CSV on GitHub"} |
+| [Healthcare access and preventable hospital stays](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access) | Do counties with fewer primary care providers have more preventable hospital stays? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv){aria-label="Open the Healthcare access and preventable hospital stays CSV on GitHub"} |
+| [Camden care coordination](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/06-camden-hotspotting) | Did offering intensive care coordination reduce readmissions within 180 days? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/06-camden-hotspotting/no_code.csv){aria-label="Open the Camden care coordination CSV on GitHub"} |
+| [Smoking cessation incentives](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/07-smoking-cessation) | Did offering a commitment savings account increase verified smoking cessation after a year? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv){aria-label="Open the Smoking cessation incentives CSV on GitHub"} |
+| [Personalized medicine (SUPPORT)](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/08-personalized-medicine) | How did 30-day mortality differ among critically ill older adults who did and did not undergo right-heart catheterization? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv){aria-label="Open the Personalized medicine (SUPPORT) CSV on GitHub"} |
+
+## From a question to a study {- #study-design}
+
+**Define the comparison.** Write down who is eligible, when follow-up starts, which two strategies or exposure levels you will compare, and when and how you will measure the outcome. For a randomized offer, distinguish receiving the offer from taking it up.
+
+**Check what one row represents.** The first five tracks describe counties. Conclusions about county rates may differ from conclusions about individual patients. The Camden and smoking cessation tracks use randomized offers. SUPPORT is observational, so consider why some patients received the procedure.
+
+**Choose the file that fits the question.** The classroom CSV uses one row per unit, a binary treatment, an outcome and candidate baseline variables. It includes complete cases for that example. Check whom it excludes. The broader research file preserves additional variables and missing values. Document changes to the population or contrast. The example cutoffs are teaching choices.
+
+**Explain your analysis.** Use your diagram to choose covariates. Check whether both comparison groups are represented across the relevant baseline characteristics. For county data, consider how neighboring counties might share exposures and how that could affect uncertainty.
+
+[Open the full data documentation](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator) · [Set up your team repository](setup.html#github) · [Review the assignments](assignments.html)

@@ -1,57 +1,52 @@
 # From Identification to Estimation
 
-> ## Class materials
->
+**If older patients receive treatment more often, how can we estimate what would happen if everyone in the study received it?** Start by deciding which patients to compare and whose outcomes the estimate should represent.
+
+<!--
 > Slides: [**Module 5**](https://drive.google.com/file/d/1NgVc_1jLJR_aCDIgoI6N6tSSAOwSkOA4/view?usp=sharing)
->
-> Interactive: [**Causal Inference Playground**](https://causalapp.streamlit.app/)
+-->
 
-> ## Textbook reading
->
-> [**Hernán & Robins, Causal Inference: What If – Chapters 12–15**](https://static1.squarespace.com/static/675db8b0dd37046447128f5f/t/677676888e31cc50c2c33877/1735816881944/hernanrobins_WhatIf_2jan25.pdf)
+**Textbook reading.** [Hernán and Robins, *Causal Inference: What If*, Chapters 12–15](https://miguelhernan.org/whatifbook)
 
-> ## Supplementary reading
->
-> [**Rosenbaum PR, Rubin DB. (1983). The Central Role of the Propensity Score in Observational Studies for Causal Effects. Biometrika, 70(1), 41–55.**](https://academic.oup.com/biomet/article/70/1/41/284423)\
-> [**Stuart EA. (2010). Matching Methods for Causal Inference: A Review and a Look Forward. Statistical Science, 25(1), 1–21.**](https://projecteuclid.org/journals/statistical-science/volume-25/issue-1/Matching-Methods-for-Causal-Inference--A-Review-and-a/10.1214/09-STS313.full)
+**Further reading**
 
-> ## Topics covered
->
-> -   Identification vs estimation: why they are separate tasks
-> -   Stratification and the curse of dimensionality
-> -   Regression adjustment and g-computation
-> -   Matching: exact, nearest-neighbor, propensity score, and coarsened exact
-> -   The propensity score as a unifying concept
-> -   Inverse probability weighting (IPW)
-> -   Comparing methods: when to use what
-> -   When the backdoor criterion cannot be satisfied: IV, DiD, RDD
-
+- [Rosenbaum and Rubin (1983). The central role of the propensity score in observational studies for causal effects.](https://academic.oup.com/biomet/article/70/1/41/284423)
+- [Stuart (2010). Matching methods for causal inference: A review and a look forward.](https://projecteuclid.org/journals/statistical-science/volume-25/issue-1/Matching-Methods-for-Causal-Inference--A-Review-and-a/10.1214/09-STS313.full)
 
 ## Identification vs estimation
 
-Every causal analysis involves two fundamentally different tasks, and conflating them is one of the most common mistakes in applied research.
+**Identification** asks whether the observed data and assumptions determine the causal quantity we want. For an observational study, use your causal diagram to justify the baseline variables $X$ that would block confounding paths. Consider whether people with the same $X$ could plausibly have received either treatment and whether each treatment is well defined.
 
-**Identification** asks: can we express the causal quantity in terms of observable data? This is a conceptual question that does not depend on the dataset or sample size. It is answered by the tools from Module 4 — DAGs, the backdoor criterion, d-separation. For example: "If we adjust for age and smoking status, is the causal effect of the treatment on mortality identifiable?" If the answer is no (because of unmeasured confounders, collider bias, or some other structural problem), then no statistical method can rescue the analysis.
+**Estimation** asks how to learn that quantity from a sample. Two teams can agree on the adjustment set and use different methods to compare outcomes. A precise estimate still depends on the assumptions that justified the comparison.
 
-**Estimation** asks: given that identification holds, how do we compute the answer from a finite sample? This is a statistical question that depends on the data, the sample size, and our modeling choices. It is answered by the methods we will study in this module: stratification, regression, matching, IPW, and g-computation.
-
-The key insight is that these are separate tasks with a strict ordering: identification must come first. A brilliant estimation strategy cannot rescue a failed identification argument. Conversely, a valid identification argument can be undermined by a poor estimator, but at least the conceptual foundation is sound.
-
-In much applied research, the workflow jumps straight to estimation: collect data, run a regression "controlling for" available covariates, and report the treatment coefficient. This skips identification entirely — no DAG is drawn, no argument is made for *why* these variables (and not others) should be in the model. Some of the "control variables" may in fact be colliders or mediators, and adjusting for them can introduce bias rather than remove it.
-
-This module assumes that identification has been established via the tools from Module 4. Our question from here on is: **given** the right adjustment set, what is the best way to estimate the causal effect?
+Suppose the target is the average treatment effect (ATE) on blood pressure for all eligible patients. Older patients have higher baseline pressure and receive treatment more often. A comparison of everyone treated with everyone untreated mixes differences in age with the effect of treatment.
 
 ## Stratification
 
-Stratification is the most intuitive approach to confounding adjustment: divide the data into subgroups (strata) defined by confounders, estimate the treatment effect within each stratum, then combine the stratum-specific estimates into an overall effect. This is precisely the adjustment formula from Module 3:
+First compare treated and untreated patients within each age group. Then weight each difference by that group's share of the target population. Here is an illustrative example with equal numbers of younger and older patients.
+
+| Age group | Share treated | Treated mean | Untreated mean | Difference |
+|:--|--:|--:|--:|--:|
+| Younger | 30% | 115 | 120 | −5 |
+| Older | 70% | 130 | 135 | −5 |
+
+Blood pressure is measured in mmHg. For this example, assume that age group is sufficient for exchangeability.
+
+Among treated patients, 70% are older. Among untreated patients, only 30% are older. The crude means are therefore 125.5 and 124.5 mmHg. Treatment appears to **raise** blood pressure by 1 mmHg overall even though the difference within each age group is **−5 mmHg**. Giving both groups the same age distribution recovers the −5 mmHg contrast.
+
+For a discrete adjustment set $X$ and binary treatment $W$, the adjustment formula is
 
 $$
 \text{ATE} = \sum_x \Big\{ E[Y \mid W = 1, X = x] - E[Y \mid W = 0, X = x] \Big\} \Pr(X = x)
 $$
 
-Stratification is transparent and requires no modeling assumptions. However, it suffers from the curse of dimensionality: with many confounders, the number of strata grows exponentially (5 binary confounders produce 32 strata; 10 produce 1,024), and most strata will be empty or contain too few observations for meaningful comparisons. This makes stratification impractical as the sole adjustment strategy in most real-world studies, motivating the more scalable methods below.
+Five binary confounders create 32 strata. Ten create 1,024. When a stratum lacks either treatment group, the data cannot supply a direct comparison there. A model can fill in the missing value only by making assumptions.
 
-```{r}
+<details class="r-lab"><summary>Optional R programming · Compare crude and age-adjusted means</summary>
+
+The example generates a sample of 2,000 patients. Compare the sample estimates with the population values above.
+
+```r
 set.seed(42)
 n <- 2000
 age_group <- sample(c("Young", "Old"), n, replace = TRUE, prob = c(0.5, 0.5))
@@ -75,21 +70,31 @@ cat("Stratified estimate:", round(stratified, 2), "\n")
 cat("True effect: -5\n")
 ```
 
-The naive estimate is biased because older patients (who have higher baseline blood pressure) are more likely to receive treatment. The stratified estimate, which compares treated and control patients within each age group before averaging, recovers an estimate close to the true effect of -5.
+</details>
 
 ## Regression adjustment and g-computation
 
-Regression adjustment is the most common approach to confounding control in applied research. The basic idea is to fit a model that includes both the treatment and the confounders, then interpret the treatment coefficient as the adjusted causal effect:
+A regression model predicts the mean outcome for patients with a particular treatment and baseline profile. In the simple model
 
 $$
 Y_i = \beta_0 + \beta_1 W_i + \beta_2 X_i + \varepsilon_i
 $$
 
-Under this model, $\beta_1$ represents the treatment effect "adjusted for" $X$. However, this interpretation relies on assumptions that are often left unstated: linearity (the effect of $X$ on $Y$ is linear), no interaction (the treatment effect is the same at every level of $X$), and correct specification (no omitted confounders, no unnecessary variables). When these assumptions fail, the regression coefficient may not correspond to any meaningful causal estimand.
+the predicted difference between treatment and control is $\beta_1$ at every value of $X$. Interpreting it causally requires a defensible adjustment set, the identification assumptions and a correctly specified mean model.
 
-**G-computation** (also called standardization or the parametric g-formula) offers a more principled alternative. Rather than reading off a coefficient, g-computation proceeds in three steps: (1) fit a model for $E[Y \mid W, X]$ that can include interactions and nonlinearities, (2) predict each person's outcome under treatment ($W=1$) and under control ($W=0$), and (3) average the individual-level contrasts. This approach explicitly targets the ATE and allows for treatment effect heterogeneity.
+**G-computation** uses those predictions to estimate a contrast for a particular population. It also works when the predicted effect varies with age.
 
-```{r}
+1. Fit a model for the mean outcome given treatment and baseline variables.
+2. For each patient in the target sample, predict the mean outcome under each treatment strategy, keeping their baseline profile fixed.
+3. Average the differences across the sample to estimate the ATE.
+
+These predictions describe averages for people with similar profiles. An individual's two potential outcomes remain unobserved as a pair.
+
+<details class="r-lab"><summary>Optional R programming · Standardize model predictions</summary>
+
+The average effect in this example is 2, but the conditional effect changes with $X$. Compare the coefficient from a constant-effect model with the average of the predicted contrasts.
+
+```r
 set.seed(42)
 n <- 3000
 X <- rnorm(n)
@@ -111,19 +116,24 @@ cat("G-computation ATE:", round(gcomp_ate, 3), "\n")
 cat("True ATE: 2\n")
 ```
 
-Both the standard regression and g-computation recover estimates close to the true ATE of 2 in this example. However, g-computation is more transparent about what it estimates: it explicitly constructs counterfactual predictions for each individual, making the estimand clear. In settings with strong treatment effect heterogeneity or nonlinear confounding, g-computation can outperform simple regression adjustment.
+</details>
 
 ## Matching
 
-Matching tries to reconstruct what a randomized experiment would have looked like by finding, for each treated unit, one or more control units with similar confounder values. The treatment effect is then estimated by comparing outcomes within matched pairs.
+For each treated patient, look for untreated patients with similar baseline characteristics. **Exact matching** requires identical values. **Coarsened exact matching** first groups values into categories, such as age bands. **Nearest-neighbor matching** chooses the closest available comparisons using a distance measure or a propensity score.
 
-There are several matching approaches: **exact matching** requires identical confounder values (perfect balance but often infeasible), **nearest-neighbor matching** pairs units based on a distance metric like Mahalanobis distance, **propensity score matching** reduces the problem to matching on the estimated probability of treatment, and **coarsened exact matching (CEM)** bins confounders into categories before exact matching. Each approach has trade-offs between balance quality, feasibility, and sample size retention.
+Check who remains after matching. If each treated patient gets one suitable control, the comparison can target the average treatment effect among the treated (ATT). Excluding treated patients without matches changes the population represented by the estimate.
 
-A critical step after any matching procedure is checking **covariate balance**: comparing the distribution of each confounder between the matched treated and control groups. Standardized mean differences (SMDs) below 0.1 are generally considered acceptable. If balance is poor, the matching has failed and the effect estimate will be biased.
+Compare the distribution of each baseline variable before and after matching. An absolute standardized mean difference below 0.1 is a common diagnostic guideline. Even excellent balance on measured covariates cannot rule out unmeasured confounding.
 
-```{r}
+<details class="r-lab"><summary>Optional R programming · Assess balance after matching</summary>
+
+Use the matching summary and plot to see which covariates still differ across groups. The treatment effect is fixed at 3 in this example.
+
+```r
 # install.packages("MatchIt") # if needed
 library(MatchIt)
+library(ggplot2)
 
 set.seed(42)
 n <- 2000
@@ -150,9 +160,8 @@ cat("Matched estimate (ATT):", round(att, 2), "\n")
 cat("True effect: 3\n")
 ```
 
-```{r}
-# Visualize balance improvement
-library(ggplot2)
+```r
+# Visualize balance before and after matching
 balance_before <- data.frame(
   Variable = c("X1", "X2"),
   SMD = c(
@@ -164,8 +173,8 @@ balance_before <- data.frame(
 balance_after <- data.frame(
   Variable = c("X1", "X2"),
   SMD = c(
-    abs(mean(matched_df$X1[matched_df$W == 1]) - mean(matched_df$X1[matched_df$W == 0])) / sd(matched_df$X1),
-    abs(mean(matched_df$X2[matched_df$W == 1]) - mean(matched_df$X2[matched_df$W == 0])) / sd(matched_df$X2)
+    abs(mean(matched_df$X1[matched_df$W == 1]) - mean(matched_df$X1[matched_df$W == 0])) / sd(df$X1),
+    abs(mean(matched_df$X2[matched_df$W == 1]) - mean(matched_df$X2[matched_df$W == 0])) / sd(df$X2)
   ),
   Stage = "After Matching"
 )
@@ -180,29 +189,35 @@ ggplot(balance, aes(x = Variable, y = SMD, fill = Stage)) +
   theme_minimal()
 ```
 
-The naive estimate overestimates the treatment effect because confounders $X_1$ and $X_2$ are associated with both treatment and outcome. After propensity score matching, the standardized mean differences drop below the 0.1 threshold, indicating good balance. The matched estimate recovers a value close to the true effect of 3. The balance plot makes it easy to assess whether matching succeeded — a key advantage of matching as a design strategy.
+</details>
 
 ## The propensity score
 
-The propensity score, $e(X) = \Pr(W = 1 \mid X)$, is the probability of receiving treatment given the observed confounders. The foundational result of Rosenbaum and Rubin (1983) shows that if treatment is conditionally ignorable given confounders $X$, then it is also conditionally ignorable given the propensity score alone:
+The **propensity score** $e(X) = \Pr(W = 1 \mid X)$ is the probability of receiving treatment for a given set of baseline characteristics. If treatment is exchangeable given $X$, it is also exchangeable given the true propensity score.
 
 $$
 Y(0), Y(1) \perp W \mid X \quad \Longrightarrow \quad Y(0), Y(1) \perp W \mid e(X)
 $$
 
-This reduces a potentially high-dimensional adjustment problem (many confounders) to a one-dimensional problem (the propensity score). The propensity score is not a method itself — it is a tool that can be used within matching, weighting, stratification, or regression. In practice, the propensity score is estimated using logistic regression or machine learning methods (random forests, gradient boosting). The goal is not to predict treatment assignment as accurately as possible, but to achieve covariate balance between treated and control groups. A propensity score model that perfectly predicts treatment can actually be harmful, producing extreme weights that inflate variance.
+In practice, we estimate the score. Plot its distribution separately for treated and untreated patients. Where the groups barely overlap, similar comparisons are scarce. A model that predicts treatment almost perfectly may reveal that we have little evidence about what would happen under the alternative treatment.
 
 ## Inverse probability weighting (IPW)
 
-Inverse probability weighting takes a different approach from matching: instead of selecting comparable units, it reweights each observation to create a pseudo-population where treatment is independent of confounders. The IPW estimator for the ATE is:
+A patient who received a treatment with a probability of 0.2 gets a weight of $1/0.2 = 5$. Someone who received a treatment with probability 0.8 gets a weight of $1/0.8 = 1.25$. Weighting gives more influence to patients whose observed treatment is uncommon for their baseline profile.
+
+One estimator for the ATE is
 
 $$
 \widehat{\text{ATE}}_{\text{IPW}} = \frac{1}{n}\sum_{i=1}^n \frac{W_i Y_i}{\hat{e}(X_i)} - \frac{1}{n}\sum_{i=1}^n \frac{(1 - W_i) Y_i}{1 - \hat{e}(X_i)}
 $$
 
-The intuition is straightforward: if a treated person had a low probability of being treated, they represent many similar people who were not treated, so we upweight them. This reweighting creates a pseudo-population where treatment is balanced across confounder levels, mimicking what an RCT would have produced.
+Very large weights can make the estimate depend on just a few patients. Inspect overlap, the largest weights and balance after weighting. If you restrict the analysis to regions of overlap, describe the new population and reconsider whether it answers the original question.
 
-```{r}
+<details class="r-lab"><summary>Optional R programming · Inspect overlap and calculate weighted means</summary>
+
+This example normalizes the weights within each treatment group by dividing by their sum. Compare that estimate with the unadjusted difference and the regression estimate. Which patients receive the largest weights?
+
+```r
 set.seed(42)
 n <- 3000
 X <- rnorm(n)
@@ -230,7 +245,8 @@ cat("Regression estimate:", round(reg, 2), "\n")
 cat("True ATE: 2\n")
 ```
 
-```{r}
+```r
+library(ggplot2)
 # Visualize propensity score distributions
 ggplot(df, aes(x = ps, fill = factor(W))) +
   geom_histogram(alpha = 0.5, position = "identity", bins = 40) +
@@ -241,12 +257,30 @@ ggplot(df, aes(x = ps, fill = factor(W))) +
   theme_minimal()
 ```
 
-The propensity score histogram reveals the overlap between treated and control groups. Good overlap (substantial region where both distributions have mass) is essential for IPW to work well. When propensity scores are near 0 or 1, weights become extreme and estimates become unstable — a signal of positivity violation. Practical remedies include trimming (dropping units with extreme scores) and stabilized weights (multiplying by the marginal probability of treatment).
+</details>
 
 ## Comparing methods and choosing the right approach
 
-No single adjustment method is always best. Stratification is transparent but limited to few confounders. Regression is the most common but relies on functional form assumptions. Matching is intuitive and nonparametric but typically estimates the ATT rather than the ATE. IPW uses all observations and can target either estimand but is sensitive to extreme propensity scores. **Doubly robust** estimators combine regression and IPW, providing consistent estimates if either the outcome model or the propensity score model is correctly specified — a powerful insurance policy.
+**Checklist item 6. Is the estimation strategy appropriate?** Start with the population and treatment contrast in the protocol. Use the diagnostics to decide whether the available data support them.
 
-The most important insight from this module is that the choice of which variables to adjust for (Module 4's backdoor criterion) matters more than the choice of how to adjust. A perfect matching algorithm applied to the wrong set of variables will still produce biased results. Conversely, even simple regression on the right set of variables can yield credible estimates.
+| Method | What to check |
+|:--|:--|
+| Stratification | Are both strategies represented in each stratum? |
+| Regression and g-computation | Where do predictions depend on extrapolation? |
+| Matching | Who remains in the sample, and how well do the groups balance? |
+| Weighting | Do a few observations dominate the result? |
 
-When the backdoor criterion cannot be satisfied — because there are unmeasured confounders that cannot be adjusted for — researchers must turn to alternative identification strategies. **Instrumental variables (IV)** exploit a source of exogenous variation that affects treatment but not the outcome directly. **Difference-in-differences (DiD)** uses before/after comparisons with a control group to difference out time-invariant confounders. **Regression discontinuity (RDD)** exploits threshold rules for treatment assignment. These quasi-experimental designs relax the no-unmeasured-confounding assumption but require different, often equally strong, assumptions. We will revisit these strategies in Module 7.
+Doubly robust estimators combine outcome and treatment models. Under the identification and regularity assumptions, they can be consistent when either model is correctly specified. They still require adequate overlap and a defensible adjustment set.
+
+When an important confounder is missing, consider what additional information the study design offers. A treatment threshold might support a regression discontinuity analysis, for example. An instrument or a comparison group observed before and after a policy change would require its own identification argument. If the design cannot support a causal conclusion, state that limit.
+
+## Guided analysis
+
+1. Find your track in the [Causal Research Incubator](research-incubator.html). Read the brief and download the raw `no_code.csv` file.
+2. Check what one row represents and which units the complete-case file excludes. Confirm the binary treatment and outcome match the question you intend to answer.
+3. Open the [Causal Inference app](https://causalapp.streamlit.app/). Load the file, select the treatment and outcome, and use your DAG to justify each adjustment variable. Leave the identifier out of the adjustment set.
+4. Check overlap and record the method, sample, settings, estimate and uncertainty. Describe one assumption the app cannot check. For county data, consider whether shared exposures or spillovers make the independence assumption questionable.
+
+::: {.project-task}
+**Team project.** Submit the protocol for Assignment 1 in Week 5. The individual study appraisal is separate. Both cover Modules 1–4. For the next stage, identify one estimation strategy that fits your question and one diagnostic that could lead you to revise the analysis.
+:::

@@ -1,13 +1,17 @@
 bookdown::gitbook:
   css: style.css
+  pandoc_args: ["--strip-comments"]
+  toc_depth: 2
   config:
     fontsettings:
-      theme: night
+      theme: white
     toc:
       collapse: section
       before: |
-        <li><a href="./">Causal Inference</a></li>
+        <li class="course-brand"><a href="./"><span>UCLA · BIOSTAT M235</span>Causal Inference<small>MDSH · Winter 2027</small></a></li>
       after: |
-        <li><a href="https://www.falcobargaglistoffi.com/" target="blank">Instructor: Falco J. Bargagli-Stoffi</a></li>
+        <li class="divider"></li>
+        <li><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></li>
+        <li><a href="https://linktr.ee/causal_inference_mdsh">Course Linktree</a></li>
     sharing: false
     info: false

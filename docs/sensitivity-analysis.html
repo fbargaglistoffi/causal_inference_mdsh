@@ -1,303 +1,278 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensitivity Analysis Explorer — BIOSTAT M235</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0f172a; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; padding: 24px 16px; }
+  .container { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid #334155; margin-bottom: 16px; }
+  .card-label { color: #94a3b8; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
 
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>8 Sensitivity Analysis | Causal-Inference-Graduate.knit</title>
-  <meta name="description" content="An undergraduate course on causal inference" />
-  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
+  /* Sliders */
+  .slider-group { margin-bottom: 20px; }
+  .slider-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .slider-title { font-size: 14px; font-weight: 600; }
+  .slider-value { font-size: 14px; font-weight: 700; font-family: monospace; }
+  .slider-sub { color: #94a3b8; font-size: 12px; margin-bottom: 6px; }
+  input[type=range] { width: 100%; cursor: pointer; accent-color: #3b82f6; }
+  .slider-range { display: flex; justify-content: space-between; color: #64748b; font-size: 11px; }
 
-  <meta property="og:title" content="8 Sensitivity Analysis | Causal-Inference-Graduate.knit" />
-  <meta property="og:type" content="book" />
-  
-  <meta property="og:description" content="An undergraduate course on causal inference" />
-  
+  /* Bars */
+  .bar-row { margin-bottom: 14px; }
+  .bar-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .bar-label { font-size: 13px; }
+  .bar-value { font-size: 14px; font-weight: 700; font-family: monospace; }
+  .bar-track { background: #334155; border-radius: 6px; height: 28px; position: relative; overflow: hidden; }
+  .bar-fill { position: absolute; height: 100%; border-radius: 6px; transition: all 0.3s ease; }
+  .bar-center { position: absolute; left: 50%; top: 0; width: 2px; height: 100%; background: #94a3b844; }
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="8 Sensitivity Analysis | Causal-Inference-Graduate.knit" />
-  
-  <meta name="twitter:description" content="An undergraduate course on causal inference" />
-  
+  /* Formula */
+  .formula-box { background: #0f172a; border-radius: 8px; padding: 16px; text-align: center; margin-bottom: 12px; line-height: 2.1; font-size: 15px; }
+  .c-obs { color: #60a5fa; }
+  .c-true { color: #22c55e; }
+  .c-bias { color: #ef4444; }
+  .mono { font-family: monospace; font-weight: 700; }
 
+  /* Interpretation */
+  .interp-card { border-radius: 12px; padding: 20px; border-width: 1px 1px 1px 4px; border-style: solid; }
+  .interp-text { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .null-warning { border-radius: 8px; padding: 10px 14px; margin-top: 8px; font-size: 13px; font-weight: 600; }
+  .interp-note { color: #94a3b8; font-size: 12px; margin-top: 10px; line-height: 1.5; }
 
+  /* DAG */
+  .dag-circle { stroke-width: 2; }
+  .dag-text { font-weight: bold; font-family: system-ui; font-size: 16px; }
+  .dag-note { fill: #94a3b8; font-size: 10px; font-style: italic; }
+  .dag-edge-label { font-family: monospace; font-size: 12px; font-weight: 600; }
 
+  /* Try This */
+  .try-this { color: #94a3b8; font-size: 13px; line-height: 1.7; }
+  .try-this strong { color: #f1f5f9; }
 
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  
-  
-<link rel="prev" href="measurement-missing-data-and-selection-bias.html"/>
-<link rel="next" href="systems-thinking-and-policy-translation.html"/>
-<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
-<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
-<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
-<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
-<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
-<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
-<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
-<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
-
-
-
-
-
-
-
-
-<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
-<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
-<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
-
-
-<style type="text/css">
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-    color: #aaaaaa;
-  }
-pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
-code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-code span.at { color: #7d9029; } /* Attribute */
-code span.bn { color: #40a070; } /* BaseN */
-code span.bu { color: #008000; } /* BuiltIn */
-code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-code span.ch { color: #4070a0; } /* Char */
-code span.cn { color: #880000; } /* Constant */
-code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-code span.dt { color: #902000; } /* DataType */
-code span.dv { color: #40a070; } /* DecVal */
-code span.er { color: #ff0000; font-weight: bold; } /* Error */
-code span.ex { } /* Extension */
-code span.fl { color: #40a070; } /* Float */
-code span.fu { color: #06287e; } /* Function */
-code span.im { color: #008000; font-weight: bold; } /* Import */
-code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-code span.op { color: #666666; } /* Operator */
-code span.ot { color: #007020; } /* Other */
-code span.pp { color: #bc7a00; } /* Preprocessor */
-code span.sc { color: #4070a0; } /* SpecialChar */
-code span.ss { color: #bb6688; } /* SpecialString */
-code span.st { color: #4070a0; } /* String */
-code span.va { color: #19177c; } /* Variable */
-code span.vs { color: #4070a0; } /* VerbatimString */
-code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  /* Footer */
+  .footer { text-align: center; color: #475569; font-size: 11px; margin-top: 24px; }
 </style>
-
-<style type="text/css">
-  
-  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-</style>
-
-<link rel="stylesheet" href="style.css" type="text/css" />
 </head>
-
 <body>
 
+<div class="container">
+  <h1>Sensitivity Analysis Explorer</h1>
+  <p class="subtitle">How strong would an unmeasured confounder need to be to explain away your result?</p>
 
+  <div class="grid">
+    <!-- LEFT COLUMN -->
+    <div>
+      <!-- DAG -->
+      <div class="card">
+        <div class="card-label">Causal Diagram</div>
+        <svg id="dag" viewBox="0 0 320 160" style="width:100%">
+          <!-- W node -->
+          <circle cx="50" cy="80" r="28" fill="#3b82f622" stroke="#3b82f6" class="dag-circle"/>
+          <text x="50" y="85" text-anchor="middle" fill="#3b82f6" class="dag-text">W</text>
+          <!-- Y node -->
+          <circle cx="270" cy="80" r="28" fill="#22c55e22" stroke="#22c55e" class="dag-circle"/>
+          <text x="270" y="85" text-anchor="middle" fill="#22c55e" class="dag-text">Y</text>
+          <!-- X node -->
+          <circle cx="160" cy="30" r="28" fill="#ef444422" stroke="#ef4444" class="dag-circle"/>
+          <text x="160" y="35" text-anchor="middle" fill="#ef4444" class="dag-text">X</text>
+          <!-- W→Y arrow -->
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#60a5fa"/></marker>
+            <marker id="arr-red" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#ef4444"/></marker>
+          </defs>
+          <line id="arrow-wy" x1="80" y1="80" x2="240" y2="80" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+          <text id="label-wy" x="160" y="73" text-anchor="middle" fill="#60a5fa" class="dag-edge-label"></text>
+          <!-- X→W arrow -->
+          <line id="arrow-xw" x1="138" y1="48" x2="72" y2="62" stroke="#ef4444" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+          <text id="label-xw" x="95" y="42" text-anchor="middle" fill="#ef4444" class="dag-edge-label"></text>
+          <!-- X→Y arrow -->
+          <line id="arrow-xy" x1="182" y1="48" x2="248" y2="62" stroke="#ef4444" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+          <text id="label-xy" x="225" y="42" text-anchor="middle" fill="#ef4444" class="dag-edge-label"></text>
+          <text x="160" y="155" text-anchor="middle" class="dag-note">X = unmeasured confounder (dashed = hypothetical)</text>
+        </svg>
+      </div>
 
-  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
-
-    <div class="book-summary">
-      <nav role="navigation">
-
-<ul class="summary">
-<li><a href="./">Causal Inference</a></li>
-
-<li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Welcome</a>
-<ul>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#course-description"><i class="fa fa-check"></i>Course Description</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#instructor"><i class="fa fa-check"></i>Instructor</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#teaching-assistants"><i class="fa fa-check"></i>Teaching Assistants</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#course-logistics"><i class="fa fa-check"></i>Course Logistics</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#required-materials"><i class="fa fa-check"></i>Required Materials</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#learning-objectives"><i class="fa fa-check"></i>Learning Objectives</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#upon-successful-completion-of-this-course-students-will-be-able-to"><i class="fa fa-check"></i>Upon successful completion of this course, students will be able to:</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#tools"><i class="fa fa-check"></i>Tools</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#useful-links"><i class="fa fa-check"></i>Useful Links</a></li>
-</ul></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html"><i class="fa fa-check"></i>Setup</a>
-<ul>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#installing-and-using-required-packages"><i class="fa fa-check"></i>Installing and Using Required Packages</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#loading-packages"><i class="fa fa-check"></i>Loading Packages</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#difference-between-install.packages-and-library"><i class="fa fa-check"></i>Difference Between install.packages() and library()</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#session-information"><i class="fa fa-check"></i>Session Information</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#why-include-this"><i class="fa fa-check"></i>Why include this?</a></li>
-<li class="chapter" data-level="" data-path="setup.html"><a href="setup.html#base-r-version-simple"><i class="fa fa-check"></i>Base R version (simple)</a></li>
-</ul></li>
-<li class="chapter" data-level="1" data-path="foundations-of-causal-thinking-in-public-health.html"><a href="foundations-of-causal-thinking-in-public-health.html"><i class="fa fa-check"></i><b>1</b> Foundations of Causal Thinking in Public Health</a>
-<ul>
-<li class="chapter" data-level="1.1" data-path="foundations-of-causal-thinking-in-public-health.html"><a href="foundations-of-causal-thinking-in-public-health.html#association-vs.-causation"><i class="fa fa-check"></i><b>1.1</b> Association vs. Causation</a></li>
-<li class="chapter" data-level="1.2" data-path="foundations-of-causal-thinking-in-public-health.html"><a href="foundations-of-causal-thinking-in-public-health.html#introduction-to-counterfactuals-and-potential-outcomes"><i class="fa fa-check"></i><b>1.2</b> Introduction to Counterfactuals and Potential Outcomes</a></li>
-<li class="chapter" data-level="1.3" data-path="foundations-of-causal-thinking-in-public-health.html"><a href="foundations-of-causal-thinking-in-public-health.html#causal-estimands-and-identification"><i class="fa fa-check"></i><b>1.3</b> Causal Estimands and Identification</a></li>
-</ul></li>
-<li class="chapter" data-level="2" data-path="randomized-control-trials.html"><a href="randomized-control-trials.html"><i class="fa fa-check"></i><b>2</b> Randomized Control Trials</a>
-<ul>
-<li class="chapter" data-level="2.1" data-path="randomized-control-trials.html"><a href="randomized-control-trials.html#randomized-controlled-trials-the-gold-standard"><i class="fa fa-check"></i><b>2.1</b> Randomized controlled trials: the gold standard</a></li>
-<li class="chapter" data-level="2.2" data-path="randomized-control-trials.html"><a href="randomized-control-trials.html#basic-experimental-design-principles"><i class="fa fa-check"></i><b>2.2</b> Basic Experimental Design Principles</a></li>
-<li class="chapter" data-level="2.3" data-path="randomized-control-trials.html"><a href="randomized-control-trials.html#limitations-of-rcts-in-public-health-contexts"><i class="fa fa-check"></i><b>2.3</b> Limitations of RCTs in Public Health Contexts</a></li>
-<li class="chapter" data-level="2.4" data-path="randomized-control-trials.html"><a href="randomized-control-trials.html#common-threats-to-internal-and-external-validity"><i class="fa fa-check"></i><b>2.4</b> Common Threats to Internal and External Validity</a></li>
-</ul></li>
-<li class="chapter" data-level="3" data-path="observational-studies.html"><a href="observational-studies.html"><i class="fa fa-check"></i><b>3</b> Observational Studies</a>
-<ul>
-<li class="chapter" data-level="3.1" data-path="observational-studies.html"><a href="observational-studies.html#the-challenge-of-confounding-in-public-health-and-medical-research"><i class="fa fa-check"></i><b>3.1</b> The challenge of confounding in public health and medical research</a></li>
-<li class="chapter" data-level="3.2" data-path="observational-studies.html"><a href="observational-studies.html#exchangeability-positivity-and-consistency"><i class="fa fa-check"></i><b>3.2</b> Exchangeability, positivity, and consistency</a></li>
-<li class="chapter" data-level="3.3" data-path="observational-studies.html"><a href="observational-studies.html#effect-identification-in-observational-studies"><i class="fa fa-check"></i><b>3.3</b> Effect Identification in Observational Studies</a></li>
-</ul></li>
-<li class="chapter" data-level="4" data-path="randomized-controlled-trials-rcts-and-quasi-experiments.html"><a href="randomized-controlled-trials-rcts-and-quasi-experiments.html"><i class="fa fa-check"></i><b>4</b> Randomized Controlled Trials (RCTs) and Quasi-Experiments</a>
-<ul>
-<li class="chapter" data-level="4.1" data-path="randomized-controlled-trials-rcts-and-quasi-experiments.html"><a href="randomized-controlled-trials-rcts-and-quasi-experiments.html#effect-modification-and-adjustment-methods"><i class="fa fa-check"></i><b>4.1</b> Effect Modification and Adjustment Methods</a></li>
-<li class="chapter" data-level="4.2" data-path="randomized-controlled-trials-rcts-and-quasi-experiments.html"><a href="randomized-controlled-trials-rcts-and-quasi-experiments.html#identifying-interaction"><i class="fa fa-check"></i><b>4.2</b> Identifying Interaction</a></li>
-<li class="chapter" data-level="4.3" data-path="randomized-controlled-trials-rcts-and-quasi-experiments.html"><a href="randomized-controlled-trials-rcts-and-quasi-experiments.html#effect-modification-vs-interaction"><i class="fa fa-check"></i><b>4.3</b> Effect Modification vs Interaction</a></li>
-</ul></li>
-<li class="chapter" data-level="5" data-path="observational-studies-and-bias-adjustment.html"><a href="observational-studies-and-bias-adjustment.html"><i class="fa fa-check"></i><b>5</b> Observational Studies and Bias Adjustment</a></li>
-<li class="chapter" data-level="6" data-path="effect-modification-and-interaction.html"><a href="effect-modification-and-interaction.html"><i class="fa fa-check"></i><b>6</b> Effect Modification and Interaction</a></li>
-<li class="chapter" data-level="7" data-path="measurement-missing-data-and-selection-bias.html"><a href="measurement-missing-data-and-selection-bias.html"><i class="fa fa-check"></i><b>7</b> Measurement, Missing Data, and Selection Bias</a></li>
-<li class="chapter" data-level="8" data-path="sensitivity-analysis.html"><a href="sensitivity-analysis.html"><i class="fa fa-check"></i><b>8</b> Sensitivity Analysis</a></li>
-<li class="chapter" data-level="9" data-path="systems-thinking-and-policy-translation.html"><a href="systems-thinking-and-policy-translation.html"><i class="fa fa-check"></i><b>9</b> Systems Thinking and Policy Translation</a></li>
-<li class="chapter" data-level="10" data-path="final-project-presentations.html"><a href="final-project-presentations.html"><i class="fa fa-check"></i><b>10</b> Final Project Presentations</a></li>
-<li class="divider"></li>
-<li><a href="https://www.falcobargaglistoffi.com/" target="blank">Instructor: Falco J. Bargagli-Stoffi</a></li>
-</ul>
-
-      </nav>
-    </div>
-
-    <div class="book-body">
-      <div class="body-inner">
-        <div class="book-header" role="navigation">
-          <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./"></a>
-          </h1>
+      <!-- Sliders -->
+      <div class="card">
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-title">Observed Effect (W → Y)</span>
+            <span class="slider-value c-obs" id="val-obs"></span>
+          </div>
+          <div class="slider-sub">What your study found (before worrying about confounding)</div>
+          <input type="range" id="sl-obs" min="-1" max="1" step="0.01" value="-0.30">
+          <div class="slider-range"><span>-1.00</span><span>1.00</span></div>
         </div>
 
-        <div class="page-wrapper" tabindex="-1" role="main">
-          <div class="page-inner">
-
-            <section class="normal" id="section-">
-<div id="sensitivity-analysis" class="section level1 hasAnchor" number="8">
-<h1><span class="header-section-number">8</span> Sensitivity Analysis<a href="sensitivity-analysis.html#sensitivity-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<blockquote>
-<h2 id="class-materials-7" class="hasAnchor">Class materials<a href="sensitivity-analysis.html#class-materials-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Slides: <a href="https://your-slide-link.com"><strong>Module 8</strong></a></p>
-<p>Recording: <a href="https://your-recording-link.com"><strong>Module 8, Part 1</strong></a></p>
-<p>Recording: <a href="https://your-recording-link.com"><strong>Module 8, Part 2</strong></a></p>
-</blockquote>
-<blockquote>
-<h2 id="textbook-reading-7" class="hasAnchor">Textbook reading<a href="sensitivity-analysis.html#textbook-reading-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><a href="https://static1.squarespace.com/static/675db8b0dd37046447128f5f/t/677676888e31cc50c2c33877/1735816881944/hernanrobins_WhatIf_2jan25.pdf"><strong>Hernán &amp; Robins, Causal Inference: What If – Chapter 14</strong></a></p>
-</blockquote>
-<blockquote>
-<h2 id="supplementary-reading-7" class="hasAnchor">Supplementary reading<a href="sensitivity-analysis.html#supplementary-reading-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><a href="https://www.acpjournals.org/doi/10.7326/M16-2607"><strong>VanderWeele, T. J., &amp; Ding, P. (2017). Sensitivity analysis in observational research: introducing the E-value. Annals of Internal Medicine, 167(4), 268–274.</strong></a><br />
-Case studies on unmeasured confounding and robustness of findings</p>
-</blockquote>
-<blockquote>
-<h2 id="topics-covered-7" class="hasAnchor">Topics covered<a href="sensitivity-analysis.html#topics-covered-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<ul>
-<li>Introduction to sensitivity analysis</li>
-<li>Quantifying the potential impact of unmeasured confounding</li>
-<li>The E-value: interpretation and calculation</li>
-<li>Designing more robust studies</li>
-<li>Communicating uncertainty in causal claims</li>
-</ul>
-</blockquote>
-
-</div>
-            </section>
-
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-title">γ : Confounder → Treatment (X → W)</span>
+            <span class="slider-value c-bias" id="val-gxw"></span>
           </div>
+          <div class="slider-sub">How strongly X predicts who gets treated</div>
+          <input type="range" id="sl-gxw" min="-1" max="1" step="0.01" value="0">
+          <div class="slider-range"><span>-1.00</span><span>1.00</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-title">δ : Confounder → Outcome (X → Y)</span>
+            <span class="slider-value c-bias" id="val-dxy"></span>
+          </div>
+          <div class="slider-sub">How strongly X affects the outcome directly</div>
+          <input type="range" id="sl-dxy" min="-1" max="1" step="0.01" value="0">
+          <div class="slider-range"><span>-1.00</span><span>1.00</span></div>
         </div>
       </div>
-<a href="measurement-missing-data-and-selection-bias.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="systems-thinking-and-policy-translation.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <!-- Formula -->
+      <div class="card">
+        <div class="card-label">Omitted Variable Bias Formula</div>
+        <div class="formula-box">
+          <div><span class="c-obs">Observed</span> = <span class="c-true">True Effect</span> + <span class="c-bias">Bias</span></div>
+          <div><span class="c-bias">Bias</span> = γ × δ = <span class="c-bias mono" id="formula-bias"></span></div>
+          <div><span class="c-true">True Effect</span> = <span class="mono"><span class="c-obs" id="f-obs"></span> − <span class="c-bias" id="f-bias"></span> = <span class="c-true" id="f-true"></span></span></div>
+        </div>
+      </div>
+
+      <!-- Bar chart -->
+      <div class="card">
+        <div class="card-label">Effect Decomposition</div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-label">Observed Effect</span><span class="bar-value c-obs" id="bv-obs"></span></div>
+          <div class="bar-track"><div class="bar-center"></div><div id="bar-obs" class="bar-fill"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-label">Bias (γ × δ)</span><span class="bar-value c-bias" id="bv-bias"></span></div>
+          <div class="bar-track"><div class="bar-center"></div><div id="bar-bias" class="bar-fill"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-label">True Causal Effect</span><span class="bar-value c-true" id="bv-true"></span></div>
+          <div class="bar-track"><div class="bar-center"></div><div id="bar-true" class="bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Interpretation -->
+      <div class="card interp-card" id="interp-card" style="background:#1e293b;">
+        <div class="card-label">Interpretation</div>
+        <p class="interp-text" id="interp-text"></p>
+        <div class="null-warning" id="null-warning" style="display:none;background:#ef444415;color:#ef4444;">
+          The confounder crosses the null — the observed effect could be entirely spurious.
+        </div>
+        <div class="interp-note">
+          Key insight: We can never prove the absence of unmeasured confounders.
+          Sensitivity analysis asks: "How extreme would confounding need to be to change our conclusion?"
+        </div>
+      </div>
+
+      <!-- Try this -->
+      <div class="card">
+        <div class="card-label">Try This</div>
+        <div class="try-this">
+          1. Set observed effect to <strong>−0.30</strong> (exercise reduces heart disease risk)<br>
+          2. Slowly increase γ and δ — how strong must the confounder be to erase the effect?<br>
+          3. Notice: bias = γ × δ, so a <em>moderate</em> confounder on both dimensions creates more bias than a <em>strong</em> confounder on only one
+        </div>
+      </div>
     </div>
   </div>
-<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
-<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
-<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+
+  <div class="footer"><a href="observational-studies.html" style="color:#93c5fd">Return to Module 3</a> · BIOSTAT M235 · Prof. Falco J. Bargagli-Stoffi · UCLA Fielding School of Public Health</div>
+</div>
+
 <script>
-gitbook.require(["gitbook"], function(gitbook) {
-gitbook.start({
-  "sharing": {
-    "github": false,
-    "facebook": true,
-    "twitter": true,
-    "linkedin": false,
-    "weibo": false,
-    "instapaper": false,
-    "vk": false,
-    "whatsapp": false,
-    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-  },
-  "fontsettings": {
-    "theme": "white",
-    "family": "sans",
-    "size": 2
-  },
-  "edit": {
-    "link": "https://github.com/fbargaglistoffi/causal_inference_graduate/edit/main/08_missing_data.Rmd",
-    "text": "Edit"
-  },
-  "history": {
-    "link": null,
-    "text": null
-  },
-  "view": {
-    "link": "https://github.com/fbargaglistoffi/causal_inference_graduate/blob/main/08_missing_data.Rmd",
-    "text": null
-  },
-  "download": null,
-  "search": {
-    "engine": "fuse",
-    "options": null
-  },
-  "toc": {
-    "collapse": "subsection"
+const slObs = document.getElementById('sl-obs');
+const slGxw = document.getElementById('sl-gxw');
+const slDxy = document.getElementById('sl-dxy');
+
+function fmt(v) { return (v >= 0 ? '+' : '') + v.toFixed(2); }
+function fmt3(v) { return (v >= 0 ? '+' : '') + v.toFixed(3); }
+
+function setBar(id, value, maxVal, color) {
+  const el = document.getElementById(id);
+  const pct = Math.min(Math.abs(value) / maxVal * 100, 100);
+  const isNeg = value < 0;
+  el.style.background = `linear-gradient(90deg, ${color}88, ${color})`;
+  el.style.width = (pct / 2) + '%';
+  el.style.left = isNeg ? (50 - pct / 2) + '%' : '50%';
+}
+
+function update() {
+  const obs = parseFloat(slObs.value);
+  const gxw = parseFloat(slGxw.value);
+  const dxy = parseFloat(slDxy.value);
+  const bias = gxw * dxy;
+  const trueEff = obs - bias;
+
+  // Slider values
+  document.getElementById('val-obs').textContent = fmt(obs);
+  document.getElementById('val-gxw').textContent = fmt(gxw);
+  document.getElementById('val-dxy').textContent = fmt(dxy);
+
+  // Formula
+  document.getElementById('formula-bias').textContent = fmt(gxw) + ' × ' + fmt(dxy) + ' = ' + fmt3(bias);
+  document.getElementById('f-obs').textContent = fmt(obs);
+  document.getElementById('f-bias').textContent = fmt3(bias);
+  document.getElementById('f-true').textContent = fmt3(trueEff);
+
+  // Bar values
+  document.getElementById('bv-obs').textContent = fmt(obs);
+  document.getElementById('bv-bias').textContent = fmt3(bias);
+  document.getElementById('bv-true').textContent = fmt3(trueEff);
+
+  const maxBar = Math.max(Math.abs(obs), Math.abs(trueEff), Math.abs(bias), 0.5);
+  setBar('bar-obs', obs, maxBar, '#60a5fa');
+  setBar('bar-bias', bias, maxBar, '#ef4444');
+  setBar('bar-true', trueEff, maxBar, '#22c55e');
+
+  // DAG labels & thickness
+  document.getElementById('label-wy').textContent = fmt(trueEff);
+  document.getElementById('label-xw').textContent = fmt(gxw);
+  document.getElementById('label-xy').textContent = fmt(dxy);
+  document.getElementById('arrow-xw').setAttribute('stroke-width', Math.max(1, Math.abs(gxw) * 4));
+  document.getElementById('arrow-xy').setAttribute('stroke-width', Math.max(1, Math.abs(dxy) * 4));
+
+  // Interpretation
+  const biasPct = obs !== 0 ? Math.abs(bias / obs) * 100 : 0;
+  const crossesNull = (obs < 0 && trueEff >= 0) || (obs > 0 && trueEff <= 0);
+  const interpEl = document.getElementById('interp-text');
+  const interpCard = document.getElementById('interp-card');
+  const nullWarn = document.getElementById('null-warning');
+
+  let color, text;
+  if (Math.abs(gxw) < 0.05 || Math.abs(dxy) < 0.05) {
+    color = '#22c55e'; text = 'Confounder is too weak to meaningfully bias the result.';
+  } else if (biasPct < 30) {
+    color = '#22c55e'; text = 'Bias accounts for ~' + biasPct.toFixed(0) + '% of the observed effect. Result is fairly robust.';
+  } else if (biasPct < 70 && !crossesNull) {
+    color = '#f59e0b'; text = 'Bias accounts for ~' + biasPct.toFixed(0) + '% of the observed effect. Result is sensitive to this confounder.';
+  } else if (crossesNull) {
+    color = '#ef4444'; text = 'Bias MORE than explains the observed effect — the true effect may be in the opposite direction!';
+  } else {
+    color = '#ef4444'; text = 'Bias accounts for ~' + Math.min(biasPct, 100).toFixed(0) + '%+ of the observed effect. The finding is very fragile.';
   }
-});
-});
+
+  interpEl.style.color = color;
+  interpEl.textContent = text;
+  interpCard.style.borderColor = color + '44';
+  interpCard.style.borderLeftColor = color;
+  nullWarn.style.display = crossesNull ? 'block' : 'none';
+}
+
+slObs.addEventListener('input', update);
+slGxw.addEventListener('input', update);
+slDxy.addEventListener('input', update);
+update();
 </script>
-
 </body>
-
 </html>
