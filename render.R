@@ -37,3 +37,13 @@ for (old in names(aliases)) {
     '</head><body><a href="%s">Continue to the current M235 course page</a></body></html>'),
     target, target, target), file.path("docs", paste0(old, ".html")))
 }
+
+# Refresh the stylesheet for returning students when the course design changes.
+version <- substr(unname(tools::md5sum("docs/style.css")), 1, 12)
+for (file in c(vapply(pages, function(x) x[[1]], character(1)), "404.html")) {
+  path <- file.path("docs", file)
+  html <- readLines(path, warn = FALSE, encoding = "UTF-8")
+  stylesheet <- sprintf('href="style.css?v=%s"', version)
+  html <- sub('href="style.css"', stylesheet, html, fixed = TRUE)
+  writeLines(enc2utf8(html), path, useBytes = TRUE)
+}
