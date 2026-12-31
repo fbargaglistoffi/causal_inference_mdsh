@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=df093fa624d2" type="text/css" />
+<link rel="stylesheet" href="style.css?v=ddb7371bc9d6" type="text/css" />
 </head>
 
 <body>
@@ -216,9 +216,13 @@ Tools and assignments
 </div>
 <details class="r-lab">
 <summary>
-Optional R programming
+<span>Optional R programming</span><span class="r-count">2 examples</span>
 </summary>
-<p><strong>Average and subgroup effects</strong></p>
+<div class="r-tools"><a href="setup.html#r-setup">R setup</a><a class="r-download" download href="r/m235-module-06.R"><i class="fa fa-download" aria-hidden="true"></i> Download .R file</a></div>
+<details class="r-example">
+<summary>
+Average and subgroup effects
+</summary>
 <p>In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. How can an overall estimate near zero hide both effects?</p>
 <div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="effect-modification-and-mediation.html#cb22-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb22-2"><a href="effect-modification-and-mediation.html#cb22-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
@@ -236,11 +240,28 @@ Optional R programming
 <span id="cb22-14"><a href="effect-modification-and-mediation.html#cb22-14" tabindex="-1"></a><span class="fu">round</span>(effects, <span class="dv">2</span>)</span>
 <span id="cb22-15"><a href="effect-modification-and-mediation.html#cb22-15" tabindex="-1"></a><span class="fu">barplot</span>(effects, <span class="at">ylab =</span> <span class="st">&quot;Estimated effect (points)&quot;</span>)</span>
 <span id="cb22-16"><a href="effect-modification-and-mediation.html#cb22-16" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>)</span></code></pre></div>
-<p><strong>Changing the population mix</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Changing the population mix
+</summary>
 <p>Keep the subgroup estimates fixed. How does the population average change as the share of younger adults rises?</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="effect-modification-and-mediation.html#cb23-1" tabindex="-1"></a>share_young <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>)</span>
-<span id="cb23-2"><a href="effect-modification-and-mediation.html#cb23-2" tabindex="-1"></a>average <span class="ot">&lt;-</span> share_young <span class="sc">*</span> young <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> share_young) <span class="sc">*</span> old</span>
-<span id="cb23-3"><a href="effect-modification-and-mediation.html#cb23-3" tabindex="-1"></a><span class="fu">data.frame</span>(share_young, average)</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="effect-modification-and-mediation.html#cb23-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb23-2"><a href="effect-modification-and-mediation.html#cb23-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb23-3"><a href="effect-modification-and-mediation.html#cb23-3" tabindex="-1"></a>younger <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb23-4"><a href="effect-modification-and-mediation.html#cb23-4" tabindex="-1"></a>treated <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb23-5"><a href="effect-modification-and-mediation.html#cb23-5" tabindex="-1"></a>score <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> treated <span class="sc">*</span> <span class="fu">ifelse</span>(younger, <span class="dv">5</span>, <span class="sc">-</span><span class="dv">5</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">5</span>)</span>
+<span id="cb23-6"><a href="effect-modification-and-mediation.html#cb23-6" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="effect-modification-and-mediation.html#cb23-7" tabindex="-1"></a>effect <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
+<span id="cb23-8"><a href="effect-modification-and-mediation.html#cb23-8" tabindex="-1"></a>  <span class="fu">mean</span>(score[group <span class="sc">&amp;</span> treated]) <span class="sc">-</span> <span class="fu">mean</span>(score[group <span class="sc">&amp;</span> <span class="sc">!</span>treated])</span>
+<span id="cb23-9"><a href="effect-modification-and-mediation.html#cb23-9" tabindex="-1"></a>}</span>
+<span id="cb23-10"><a href="effect-modification-and-mediation.html#cb23-10" tabindex="-1"></a>young <span class="ot">&lt;-</span> <span class="fu">effect</span>(younger)</span>
+<span id="cb23-11"><a href="effect-modification-and-mediation.html#cb23-11" tabindex="-1"></a>old <span class="ot">&lt;-</span> <span class="fu">effect</span>(<span class="sc">!</span>younger)</span>
+<span id="cb23-12"><a href="effect-modification-and-mediation.html#cb23-12" tabindex="-1"></a></span>
+<span id="cb23-13"><a href="effect-modification-and-mediation.html#cb23-13" tabindex="-1"></a>share_young <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>)</span>
+<span id="cb23-14"><a href="effect-modification-and-mediation.html#cb23-14" tabindex="-1"></a>average <span class="ot">&lt;-</span> share_young <span class="sc">*</span> young <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> share_young) <span class="sc">*</span> old</span>
+<span id="cb23-15"><a href="effect-modification-and-mediation.html#cb23-15" tabindex="-1"></a><span class="fu">data.frame</span>(share_young, average)</span></code></pre></div>
+</details>
 </details>
 </div>
             </section>
@@ -259,7 +280,7 @@ Optional R programming
 <script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
 <script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="r-labs.js?v=0e4fb3c88b9a"></script>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({

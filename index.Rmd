@@ -34,7 +34,7 @@ This course introduces the principles and methods of causal inference, with appl
 ## Teaching team {- #office-hours}
 
 **[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor · [Email](mailto:falco@ucla.edu) · [GitHub](https://github.com/fbargaglistoffi)  
-**[Timothy Shen](https://github.com/timothyzshen)** · Teaching assistant · Projects, grading and attendance
+**[Timothy Shen](https://github.com/timothyzshen)** · Teaching assistant · [Email](mailto:tzshen@g.ucla.edu) · Projects, grading and attendance
 
 See the MDSH calendar for meeting details and office hours.
 

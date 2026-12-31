@@ -24,7 +24,7 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Age and blood pressure**
+<details class="r-example"><summary>Stratification by age</summary>
 
 Older patients have higher blood pressure and receive treatment more often. Which estimate comes closer to the true effect of −5 mmHg?
 
@@ -41,7 +41,9 @@ c(crude = mean(Y[W == 1]) - mean(Y[W == 0]),
   adjusted = weighted.mean(by_age, table(age)))
 ```
 
-**Standardization**
+</details>
+
+<details class="r-example"><summary>Standardization</summary>
 
 The treatment effect varies with $X$ and averages 2. Compare a constant-effect regression with predictions under both treatment strategies.
 
@@ -59,7 +61,9 @@ c(regression = coef(lm(Y ~ W + X))[[2]],
   standardized = mean(treated - control))
 ```
 
-**Matching and balance**
+</details>
+
+<details class="r-example"><summary>Matching and balance</summary>
 
 Match each treated patient to one control. Which covariate still has an absolute standardized mean difference above 0.1? Compare the crude and matched differences with the true effect of 3.
 
@@ -80,7 +84,9 @@ c(crude = mean(Y[W == 1]) - mean(Y[W == 0]),
   matched_ATT = with(pairs, mean(Y[W == 1]) - mean(Y[W == 0])))
 ```
 
-**Inverse probability weighting**
+</details>
+
+<details class="r-example"><summary>Inverse probability weighting</summary>
 
 Compare propensity scores across groups. Who gets the largest weights? Compare the three estimates with the true average effect of 2.
 
@@ -101,5 +107,7 @@ c(crude = mean(Y[W == 1]) - mean(Y[W == 0]),
   weighted = weighted.mean(Y[W == 1], weight[W == 1]) -
              weighted.mean(Y[W == 0], weight[W == 0]))
 ```
+
+</details>
 
 </details>

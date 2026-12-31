@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=df093fa624d2" type="text/css" />
+<link rel="stylesheet" href="style.css?v=ddb7371bc9d6" type="text/css" />
 </head>
 
 <body>
@@ -218,10 +218,13 @@ Project resources
 </div>
 <details class="r-lab">
 <summary>
-Optional R programming
+<span>Optional R programming</span><span class="r-count">5 examples</span>
 </summary>
-<p>Run the examples in order using base R.</p>
-<p><strong>Assignment and balance</strong></p>
+<div class="r-tools"><a href="setup.html#r-setup">R setup</a><a class="r-download" download href="r/m235-module-02.R"><i class="fa fa-download" aria-hidden="true"></i> Download .R file</a></div>
+<details class="r-example">
+<summary>
+Assignment and baseline balance
+</summary>
 <p>The simulated drug lowers blood pressure by 10 mmHg for every patient. Compare baseline pressure and the observed effect when patients with higher readings are more likely to receive treatment and when a coin flip decides.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="randomized-controlled-trials.html#cb7-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb7-2"><a href="randomized-controlled-trials.html#cb7-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
@@ -239,35 +242,72 @@ Optional R programming
 <span id="cb7-14"><a href="randomized-controlled-trials.html#cb7-14" tabindex="-1"></a>    <span class="at">estimated_effect =</span> <span class="fu">difference</span>(observed, treated))</span>
 <span id="cb7-15"><a href="randomized-controlled-trials.html#cb7-15" tabindex="-1"></a>}</span>
 <span id="cb7-16"><a href="randomized-controlled-trials.html#cb7-16" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">selected =</span> <span class="fu">compare</span>(selected), <span class="at">randomized =</span> <span class="fu">compare</span>(random))</span></code></pre></div>
-<p><strong>Estimation and uncertainty</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Confidence intervals
+</summary>
 <p>Does the 95% confidence interval cover −10 mmHg? Compare the large-sample approximation with the Welch interval, keeping the drug group first.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="randomized-controlled-trials.html#cb8-1" tabindex="-1"></a>drug <span class="ot">&lt;-</span> y1[random]</span>
-<span id="cb8-2"><a href="randomized-controlled-trials.html#cb8-2" tabindex="-1"></a>placebo <span class="ot">&lt;-</span> y0[<span class="sc">!</span>random]</span>
-<span id="cb8-3"><a href="randomized-controlled-trials.html#cb8-3" tabindex="-1"></a>estimate <span class="ot">&lt;-</span> <span class="fu">mean</span>(drug) <span class="sc">-</span> <span class="fu">mean</span>(placebo)</span>
-<span id="cb8-4"><a href="randomized-controlled-trials.html#cb8-4" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">var</span>(drug) <span class="sc">/</span> <span class="fu">length</span>(drug) <span class="sc">+</span> <span class="fu">var</span>(placebo) <span class="sc">/</span> <span class="fu">length</span>(placebo))</span>
-<span id="cb8-5"><a href="randomized-controlled-trials.html#cb8-5" tabindex="-1"></a>estimate <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fl">1.96</span> <span class="sc">*</span> se</span>
-<span id="cb8-6"><a href="randomized-controlled-trials.html#cb8-6" tabindex="-1"></a><span class="fu">t.test</span>(drug, placebo)<span class="sc">$</span>conf.int</span>
-<span id="cb8-7"><a href="randomized-controlled-trials.html#cb8-7" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="at">Drug =</span> drug, <span class="at">Placebo =</span> placebo), <span class="at">ylab =</span> <span class="st">&quot;Blood pressure (mmHg)&quot;</span>)</span></code></pre></div>
-<p><strong>Repeated assignment</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="randomized-controlled-trials.html#cb8-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb8-2"><a href="randomized-controlled-trials.html#cb8-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb8-3"><a href="randomized-controlled-trials.html#cb8-3" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">130</span>, <span class="dv">15</span>)</span>
+<span id="cb8-4"><a href="randomized-controlled-trials.html#cb8-4" tabindex="-1"></a>y0 <span class="ot">&lt;-</span> baseline <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">5</span>)</span>
+<span id="cb8-5"><a href="randomized-controlled-trials.html#cb8-5" tabindex="-1"></a>y1 <span class="ot">&lt;-</span> y0 <span class="sc">-</span> <span class="dv">10</span></span>
+<span id="cb8-6"><a href="randomized-controlled-trials.html#cb8-6" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">runif</span>(n))  <span class="co"># Skip the nonrandom assignment draw to reproduce the same trial.</span></span>
+<span id="cb8-7"><a href="randomized-controlled-trials.html#cb8-7" tabindex="-1"></a>random <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb8-8"><a href="randomized-controlled-trials.html#cb8-8" tabindex="-1"></a>drug <span class="ot">&lt;-</span> y1[random]</span>
+<span id="cb8-9"><a href="randomized-controlled-trials.html#cb8-9" tabindex="-1"></a>placebo <span class="ot">&lt;-</span> y0[<span class="sc">!</span>random]</span>
+<span id="cb8-10"><a href="randomized-controlled-trials.html#cb8-10" tabindex="-1"></a>estimate <span class="ot">&lt;-</span> <span class="fu">mean</span>(drug) <span class="sc">-</span> <span class="fu">mean</span>(placebo)</span>
+<span id="cb8-11"><a href="randomized-controlled-trials.html#cb8-11" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">var</span>(drug) <span class="sc">/</span> <span class="fu">length</span>(drug) <span class="sc">+</span> <span class="fu">var</span>(placebo) <span class="sc">/</span> <span class="fu">length</span>(placebo))</span>
+<span id="cb8-12"><a href="randomized-controlled-trials.html#cb8-12" tabindex="-1"></a>estimate <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fl">1.96</span> <span class="sc">*</span> se</span>
+<span id="cb8-13"><a href="randomized-controlled-trials.html#cb8-13" tabindex="-1"></a><span class="fu">t.test</span>(drug, placebo)<span class="sc">$</span>conf.int</span>
+<span id="cb8-14"><a href="randomized-controlled-trials.html#cb8-14" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="at">Drug =</span> drug, <span class="at">Placebo =</span> placebo), <span class="at">ylab =</span> <span class="st">&quot;Blood pressure (mmHg)&quot;</span>)</span></code></pre></div>
+</details>
+<details class="r-example">
+<summary>
+Repeated randomization
+</summary>
 <p>Hold the patients fixed and randomize 1,000 times. How close is the spread of the estimates to the standard error from one trial?</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="randomized-controlled-trials.html#cb9-1" tabindex="-1"></a>estimates <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, {</span>
-<span id="cb9-2"><a href="randomized-controlled-trials.html#cb9-2" tabindex="-1"></a>  treated <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
-<span id="cb9-3"><a href="randomized-controlled-trials.html#cb9-3" tabindex="-1"></a>  <span class="fu">difference</span>(<span class="fu">ifelse</span>(treated, y1, y0), treated)</span>
-<span id="cb9-4"><a href="randomized-controlled-trials.html#cb9-4" tabindex="-1"></a>})</span>
-<span id="cb9-5"><a href="randomized-controlled-trials.html#cb9-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">average =</span> <span class="fu">mean</span>(estimates), <span class="at">spread =</span> <span class="fu">sd</span>(estimates), <span class="at">single_trial_se =</span> se)</span>
-<span id="cb9-6"><a href="randomized-controlled-trials.html#cb9-6" tabindex="-1"></a><span class="fu">hist</span>(estimates, <span class="at">main =</span> <span class="st">&quot;Repeated trials&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Estimated effect (mmHg)&quot;</span>)</span>
-<span id="cb9-7"><a href="randomized-controlled-trials.html#cb9-7" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="sc">-</span><span class="dv">10</span>, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
-<p><strong>Sample size and clinical importance</strong></p>
-<p>Compare the intervals and p-values across trials. Which change in blood pressure would matter to patients? Vary the sample size while holding the effect fixed.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="randomized-controlled-trials.html#cb10-1" tabindex="-1"></a>trial <span class="ot">&lt;-</span> <span class="cf">function</span>(per_group, effect) {</span>
-<span id="cb10-2"><a href="randomized-controlled-trials.html#cb10-2" tabindex="-1"></a>  drug <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(per_group, <span class="dv">130</span> <span class="sc">+</span> effect, <span class="dv">15</span>)</span>
-<span id="cb10-3"><a href="randomized-controlled-trials.html#cb10-3" tabindex="-1"></a>  placebo <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(per_group, <span class="dv">130</span>, <span class="dv">15</span>)</span>
-<span id="cb10-4"><a href="randomized-controlled-trials.html#cb10-4" tabindex="-1"></a>  test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(drug, placebo)</span>
-<span id="cb10-5"><a href="randomized-controlled-trials.html#cb10-5" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">estimate =</span> <span class="fu">mean</span>(drug) <span class="sc">-</span> <span class="fu">mean</span>(placebo), <span class="at">lower =</span> test<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
-<span id="cb10-6"><a href="randomized-controlled-trials.html#cb10-6" tabindex="-1"></a>    <span class="at">upper =</span> test<span class="sc">$</span>conf.int[<span class="dv">2</span>], <span class="at">p =</span> test<span class="sc">$</span>p.value)</span>
-<span id="cb10-7"><a href="randomized-controlled-trials.html#cb10-7" tabindex="-1"></a>}</span>
-<span id="cb10-8"><a href="randomized-controlled-trials.html#cb10-8" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">large =</span> <span class="fu">trial</span>(<span class="dv">5000</span>, <span class="sc">-</span><span class="fl">0.5</span>), <span class="at">small =</span> <span class="fu">trial</span>(<span class="dv">20</span>, <span class="sc">-</span><span class="dv">15</span>))</span></code></pre></div>
-<p><strong>A simulated coverage lottery</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="randomized-controlled-trials.html#cb9-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb9-2"><a href="randomized-controlled-trials.html#cb9-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb9-3"><a href="randomized-controlled-trials.html#cb9-3" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">130</span>, <span class="dv">15</span>)</span>
+<span id="cb9-4"><a href="randomized-controlled-trials.html#cb9-4" tabindex="-1"></a>y0 <span class="ot">&lt;-</span> baseline <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">5</span>)</span>
+<span id="cb9-5"><a href="randomized-controlled-trials.html#cb9-5" tabindex="-1"></a>y1 <span class="ot">&lt;-</span> y0 <span class="sc">-</span> <span class="dv">10</span></span>
+<span id="cb9-6"><a href="randomized-controlled-trials.html#cb9-6" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">runif</span>(n))  <span class="co"># Skip the nonrandom assignment draw to reproduce the same trial.</span></span>
+<span id="cb9-7"><a href="randomized-controlled-trials.html#cb9-7" tabindex="-1"></a>random <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb9-8"><a href="randomized-controlled-trials.html#cb9-8" tabindex="-1"></a>drug <span class="ot">&lt;-</span> y1[random]</span>
+<span id="cb9-9"><a href="randomized-controlled-trials.html#cb9-9" tabindex="-1"></a>placebo <span class="ot">&lt;-</span> y0[<span class="sc">!</span>random]</span>
+<span id="cb9-10"><a href="randomized-controlled-trials.html#cb9-10" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">var</span>(drug) <span class="sc">/</span> <span class="fu">length</span>(drug) <span class="sc">+</span> <span class="fu">var</span>(placebo) <span class="sc">/</span> <span class="fu">length</span>(placebo))</span>
+<span id="cb9-11"><a href="randomized-controlled-trials.html#cb9-11" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="randomized-controlled-trials.html#cb9-12" tabindex="-1"></a>estimates <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, {</span>
+<span id="cb9-13"><a href="randomized-controlled-trials.html#cb9-13" tabindex="-1"></a>  treated <span class="ot">&lt;-</span> <span class="fu">runif</span>(n) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb9-14"><a href="randomized-controlled-trials.html#cb9-14" tabindex="-1"></a>  <span class="fu">mean</span>(y1[treated]) <span class="sc">-</span> <span class="fu">mean</span>(y0[<span class="sc">!</span>treated])</span>
+<span id="cb9-15"><a href="randomized-controlled-trials.html#cb9-15" tabindex="-1"></a>})</span>
+<span id="cb9-16"><a href="randomized-controlled-trials.html#cb9-16" tabindex="-1"></a><span class="fu">c</span>(<span class="at">average =</span> <span class="fu">mean</span>(estimates), <span class="at">spread =</span> <span class="fu">sd</span>(estimates), <span class="at">single_trial_se =</span> se)</span>
+<span id="cb9-17"><a href="randomized-controlled-trials.html#cb9-17" tabindex="-1"></a><span class="fu">hist</span>(estimates, <span class="at">main =</span> <span class="st">&quot;Repeated trials&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Estimated effect (mmHg)&quot;</span>)</span>
+<span id="cb9-18"><a href="randomized-controlled-trials.html#cb9-18" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="sc">-</span><span class="dv">10</span>, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+</details>
+<details class="r-example">
+<summary>
+Sample size and clinical importance
+</summary>
+<p>Compare the first two trials at the same effect size. How does sample size affect precision? Which change in blood pressure would matter to patients?</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="randomized-controlled-trials.html#cb10-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb10-2"><a href="randomized-controlled-trials.html#cb10-2" tabindex="-1"></a>trial <span class="ot">&lt;-</span> <span class="cf">function</span>(per_group, effect) {</span>
+<span id="cb10-3"><a href="randomized-controlled-trials.html#cb10-3" tabindex="-1"></a>  drug <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(per_group, <span class="dv">130</span> <span class="sc">+</span> effect, <span class="dv">15</span>)</span>
+<span id="cb10-4"><a href="randomized-controlled-trials.html#cb10-4" tabindex="-1"></a>  placebo <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(per_group, <span class="dv">130</span>, <span class="dv">15</span>)</span>
+<span id="cb10-5"><a href="randomized-controlled-trials.html#cb10-5" tabindex="-1"></a>  test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(drug, placebo)</span>
+<span id="cb10-6"><a href="randomized-controlled-trials.html#cb10-6" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">estimate =</span> <span class="fu">mean</span>(drug) <span class="sc">-</span> <span class="fu">mean</span>(placebo), <span class="at">lower =</span> test<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
+<span id="cb10-7"><a href="randomized-controlled-trials.html#cb10-7" tabindex="-1"></a>    <span class="at">upper =</span> test<span class="sc">$</span>conf.int[<span class="dv">2</span>], <span class="at">p =</span> test<span class="sc">$</span>p.value)</span>
+<span id="cb10-8"><a href="randomized-controlled-trials.html#cb10-8" tabindex="-1"></a>}</span>
+<span id="cb10-9"><a href="randomized-controlled-trials.html#cb10-9" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">large_trial =</span> <span class="fu">trial</span>(<span class="dv">5000</span>, <span class="sc">-</span><span class="fl">0.5</span>),</span>
+<span id="cb10-10"><a href="randomized-controlled-trials.html#cb10-10" tabindex="-1"></a>      <span class="at">small_trial =</span> <span class="fu">trial</span>(<span class="dv">20</span>, <span class="sc">-</span><span class="fl">0.5</span>),</span>
+<span id="cb10-11"><a href="randomized-controlled-trials.html#cb10-11" tabindex="-1"></a>      <span class="at">larger_effect =</span> <span class="fu">trial</span>(<span class="dv">20</span>, <span class="sc">-</span><span class="dv">15</span>))</span></code></pre></div>
+</details>
+<details class="r-example">
+<summary>
+Health insurance lottery
+</summary>
 <p>These 10,000 independent entries are fictional. Compare people by lottery assignment, including those who decline coverage. Interpret the intention-to-treat estimates and approximate 95% intervals in percentage points. What would change if you grouped people by enrollment?</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="randomized-controlled-trials.html#cb11-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2008</span>)</span>
 <span id="cb11-2"><a href="randomized-controlled-trials.html#cb11-2" tabindex="-1"></a>offered <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">10000</span>) <span class="sc">&lt;</span> <span class="fl">0.5</span></span>
@@ -277,10 +317,11 @@ Optional R programming
 <span id="cb11-6"><a href="randomized-controlled-trials.html#cb11-6" tabindex="-1"></a></span>
 <span id="cb11-7"><a href="randomized-controlled-trials.html#cb11-7" tabindex="-1"></a>itt <span class="ot">&lt;-</span> <span class="cf">function</span>(outcome) {</span>
 <span id="cb11-8"><a href="randomized-controlled-trials.html#cb11-8" tabindex="-1"></a>  test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(outcome[offered], outcome[<span class="sc">!</span>offered])</span>
-<span id="cb11-9"><a href="randomized-controlled-trials.html#cb11-9" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">estimate =</span> <span class="fu">difference</span>(outcome, offered),</span>
+<span id="cb11-9"><a href="randomized-controlled-trials.html#cb11-9" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">estimate =</span> <span class="fu">mean</span>(outcome[offered]) <span class="sc">-</span> <span class="fu">mean</span>(outcome[<span class="sc">!</span>offered]),</span>
 <span id="cb11-10"><a href="randomized-controlled-trials.html#cb11-10" tabindex="-1"></a>          <span class="at">lower =</span> test<span class="sc">$</span>conf.int[<span class="dv">1</span>], <span class="at">upper =</span> test<span class="sc">$</span>conf.int[<span class="dv">2</span>])</span>
 <span id="cb11-11"><a href="randomized-controlled-trials.html#cb11-11" tabindex="-1"></a>}</span>
 <span id="cb11-12"><a href="randomized-controlled-trials.html#cb11-12" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">doctor_visit =</span> <span class="fu">itt</span>(visit), <span class="at">medical_debt =</span> <span class="fu">itt</span>(debt))</span></code></pre></div>
+</details>
 </details>
 </div>
             </section>
@@ -299,7 +340,7 @@ Optional R programming
 <script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
 <script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="r-labs.js?v=0e4fb3c88b9a"></script>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({

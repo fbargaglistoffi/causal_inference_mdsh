@@ -23,7 +23,7 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Average and subgroup effects**
+<details class="r-example"><summary>Average and subgroup effects</summary>
 
 In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. How can an overall estimate near zero hide both effects?
 
@@ -46,14 +46,30 @@ barplot(effects, ylab = "Estimated effect (points)")
 abline(h = 0)
 ```
 
-**Changing the population mix**
+</details>
+
+<details class="r-example"><summary>Changing the population mix</summary>
 
 Keep the subgroup estimates fixed. How does the population average change as the share of younger adults rises?
 
 ```r
+set.seed(42)
+n <- 2000
+younger <- runif(n) < 0.5
+treated <- runif(n) < 0.5
+score <- 50 + treated * ifelse(younger, 5, -5) + rnorm(n, sd = 5)
+
+effect <- function(group) {
+  mean(score[group & treated]) - mean(score[group & !treated])
+}
+young <- effect(younger)
+old <- effect(!younger)
+
 share_young <- c(0.25, 0.50, 0.75)
 average <- share_young * young + (1 - share_young) * old
 data.frame(share_young, average)
 ```
+
+</details>
 
 </details>

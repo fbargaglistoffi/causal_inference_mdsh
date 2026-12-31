@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=df093fa624d2" type="text/css" />
+<link rel="stylesheet" href="style.css?v=ddb7371bc9d6" type="text/css" />
 </head>
 
 <body>
@@ -218,9 +218,13 @@ Project resources
 </div>
 <details class="r-lab">
 <summary>
-Optional R programming
+<span>Optional R programming</span><span class="r-count">8 examples</span>
 </summary>
-<p><strong>Exposure measurement error</strong></p>
+<div class="r-tools"><a href="setup.html#r-setup">R setup</a><a class="r-download" download href="r/m235-module-07.R"><i class="fa fa-download" aria-hidden="true"></i> Download .R file</a></div>
+<details class="r-example">
+<summary>
+Exposure measurement error
+</summary>
 <p>Each extra hour of activity increases the simulated outcome by 2 units. How does independent reporting noise change the slope?</p>
 <div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb24-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb24-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb24-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
@@ -231,7 +235,11 @@ Optional R programming
 <span id="cb24-7"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb24-7" tabindex="-1"></a>actual <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> activity))[[<span class="dv">2</span>]]</span>
 <span id="cb24-8"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb24-8" tabindex="-1"></a>noisy <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> reported))[[<span class="dv">2</span>]]</span>
 <span id="cb24-9"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb24-9" tabindex="-1"></a><span class="fu">c</span>(<span class="at">actual =</span> actual, <span class="at">reported =</span> noisy, <span class="at">attenuation =</span> noisy <span class="sc">/</span> actual)</span></code></pre></div>
-<p><strong>Systematic underreporting</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Systematic underreporting
+</summary>
 <p>People underreport smoking by one unit on average. Set the reporting error’s standard deviation to zero. Does a constant shift alone change the slope?</p>
 <div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb25-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb25-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb25-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
@@ -242,12 +250,20 @@ Optional R programming
 <span id="cb25-7"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb25-7" tabindex="-1"></a></span>
 <span id="cb25-8"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb25-8" tabindex="-1"></a><span class="fu">c</span>(<span class="at">actual =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> smoking <span class="sc">+</span> age))[[<span class="dv">2</span>]],</span>
 <span id="cb25-9"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb25-9" tabindex="-1"></a>  <span class="at">reported =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> reported <span class="sc">+</span> age))[[<span class="dv">2</span>]])</span></code></pre></div>
-<p><strong>Measurement diagram</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Measurement diagram
+</summary>
 <p>True exposure <span class="math inline">\(W\)</span> affects the outcome <span class="math inline">\(Y\)</span>. Both <span class="math inline">\(W\)</span> and a reporting factor <span class="math inline">\(U\)</span> influence the recorded exposure <span class="math inline">\(W^*\)</span>.</p>
 <div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb26-1" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
 <span id="cb26-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb26-2" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu">graph_from_literal</span>(W <span class="sc">-+</span> Y, W <span class="sc">-+</span> <span class="st">`</span><span class="at">W*</span><span class="st">`</span>, U <span class="sc">-+</span> <span class="st">`</span><span class="at">W*</span><span class="st">`</span>)</span>
 <span id="cb26-3"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb26-3" tabindex="-1"></a><span class="fu">plot</span>(dag, <span class="at">vertex.size =</span> <span class="dv">28</span>)</span></code></pre></div>
-<p><strong>Residual confounding</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Residual confounding
+</summary>
 <p>A baseline factor <span class="math inline">\(X\)</span> affects treatment and outcome. How much bias remains when we adjust for a noisy proxy? The true effect is 3.</p>
 <div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb27-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb27-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb27-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
@@ -259,7 +275,11 @@ Optional R programming
 <span id="cb27-8"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb27-8" tabindex="-1"></a><span class="fu">c</span>(<span class="at">crude =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> W))[[<span class="dv">2</span>]],</span>
 <span id="cb27-9"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb27-9" tabindex="-1"></a>  <span class="at">adjusted =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">+</span> X))[[<span class="dv">2</span>]],</span>
 <span id="cb27-10"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb27-10" tabindex="-1"></a>  <span class="at">proxy =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> W <span class="sc">+</span> proxy))[[<span class="dv">2</span>]])</span></code></pre></div>
-<p><strong>Selection bias</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Selection bias
+</summary>
 <p>Treatment and outcome are independent, but both affect selection. Compare the treatment groups before and after restricting the sample.</p>
 <div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb28-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb28-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb28-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
@@ -272,13 +292,21 @@ Optional R programming
 <span id="cb28-9"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb28-9" tabindex="-1"></a><span class="fu">boxplot</span>(Y[W <span class="sc">==</span> <span class="dv">0</span>], Y[W <span class="sc">==</span> <span class="dv">1</span>], Y[selected <span class="sc">&amp;</span> W <span class="sc">==</span> <span class="dv">0</span>], Y[selected <span class="sc">&amp;</span> W <span class="sc">==</span> <span class="dv">1</span>],</span>
 <span id="cb28-10"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb28-10" tabindex="-1"></a>        <span class="at">names =</span> <span class="fu">c</span>(<span class="st">&quot;All 0&quot;</span>, <span class="st">&quot;All 1&quot;</span>, <span class="st">&quot;Selected 0&quot;</span>, <span class="st">&quot;Selected 1&quot;</span>),</span>
 <span id="cb28-11"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb28-11" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Outcome&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Sample and treatment status&quot;</span>)</span></code></pre></div>
-<p><strong>Assignment and receipt</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Assignment and receipt
+</summary>
 <p>A trial randomizes an offer <span class="math inline">\(Z\)</span>. Health <span class="math inline">\(U\)</span> influences receipt <span class="math inline">\(W\)</span> and outcome <span class="math inline">\(Y\)</span>. Trace the confounding path for <span class="math inline">\(W\)</span>. What would a direct effect of <span class="math inline">\(Z\)</span> on <span class="math inline">\(Y\)</span> mean?</p>
 <div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb29-1" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
 <span id="cb29-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb29-2" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu">graph_from_literal</span>(Z <span class="sc">-+</span> W, Z <span class="sc">-+</span> Y, U <span class="sc">-+</span> W, U <span class="sc">-+</span> Y, W <span class="sc">-+</span> Y)</span>
 <span id="cb29-3"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb29-3" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">Z =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">W =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">U =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>))</span>
 <span id="cb29-4"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb29-4" tabindex="-1"></a><span class="fu">plot</span>(dag, <span class="at">layout =</span> positions[<span class="fu">V</span>(dag)<span class="sc">$</span>name, ], <span class="at">vertex.size =</span> <span class="dv">28</span>)</span></code></pre></div>
-<p><strong>Immortal time bias</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Immortal time bias
+</summary>
 <p>Patients must survive to start treatment. Compare survival by eventual treatment, then count time before treatment as untreated. Here treatment timing is independent of survival, hazards are constant and treatment has no effect.</p>
 <div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb30-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb30-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb30-2" tabindex="-1"></a>death <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">2000</span>, <span class="at">rate =</span> <span class="fl">0.1</span>)</span>
@@ -291,7 +319,11 @@ Optional R programming
 <span id="cb30-9"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb30-9" tabindex="-1"></a>treated_time <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">pmax</span>(death <span class="sc">-</span> start, <span class="dv">0</span>))</span>
 <span id="cb30-10"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb30-10" tabindex="-1"></a><span class="fu">c</span>(<span class="at">untreated =</span> <span class="fu">sum</span>(<span class="sc">!</span>ever_treated) <span class="sc">/</span> untreated_time,</span>
 <span id="cb30-11"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb30-11" tabindex="-1"></a>  <span class="at">treated =</span> <span class="fu">sum</span>(ever_treated) <span class="sc">/</span> treated_time)</span></code></pre></div>
-<p><strong>Ecological fallacy</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Ecological fallacy
+</summary>
 <p>Country wealth drives both chocolate consumption and achievement. Compare the country-level association with the individual association adjusted for wealth.</p>
 <div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb31-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb31-2"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb31-2" tabindex="-1"></a>country <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">each =</span> <span class="dv">200</span>)</span>
@@ -306,6 +338,7 @@ Optional R programming
 <span id="cb31-11"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb31-11" tabindex="-1"></a><span class="fu">abline</span>(fit)</span>
 <span id="cb31-12"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb31-12" tabindex="-1"></a><span class="fu">c</span>(<span class="at">country =</span> <span class="fu">coef</span>(fit)[[<span class="dv">2</span>]],</span>
 <span id="cb31-13"><a href="other-common-pitfalls-and-how-to-identify-them.html#cb31-13" tabindex="-1"></a>  <span class="at">individual =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(achievement <span class="sc">~</span> chocolate <span class="sc">+</span> wealth))[[<span class="dv">2</span>]])</span></code></pre></div>
+</details>
 </details>
 </div>
             </section>
@@ -324,7 +357,7 @@ Optional R programming
 <script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
 <script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="r-labs.js?v=0e4fb3c88b9a"></script>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({

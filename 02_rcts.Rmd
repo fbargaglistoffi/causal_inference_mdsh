@@ -25,9 +25,7 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-Run the examples in order using base R.
-
-**Assignment and balance**
+<details class="r-example"><summary>Assignment and baseline balance</summary>
 
 The simulated drug lowers blood pressure by 10 mmHg for every patient. Compare baseline pressure and the observed effect when patients with higher readings are more likely to receive treatment and when a coin flip decides.
 
@@ -50,11 +48,20 @@ compare <- function(treated) {
 rbind(selected = compare(selected), randomized = compare(random))
 ```
 
-**Estimation and uncertainty**
+</details>
+
+<details class="r-example"><summary>Confidence intervals</summary>
 
 Does the 95% confidence interval cover −10 mmHg? Compare the large-sample approximation with the Welch interval, keeping the drug group first.
 
 ```r
+set.seed(42)
+n <- 2000
+baseline <- rnorm(n, 130, 15)
+y0 <- baseline + rnorm(n, sd = 5)
+y1 <- y0 - 10
+invisible(runif(n))  # Skip the nonrandom assignment draw to reproduce the same trial.
+random <- runif(n) < 0.5
 drug <- y1[random]
 placebo <- y0[!random]
 estimate <- mean(drug) - mean(placebo)
@@ -64,25 +71,41 @@ t.test(drug, placebo)$conf.int
 boxplot(list(Drug = drug, Placebo = placebo), ylab = "Blood pressure (mmHg)")
 ```
 
-**Repeated assignment**
+</details>
+
+<details class="r-example"><summary>Repeated randomization</summary>
 
 Hold the patients fixed and randomize 1,000 times. How close is the spread of the estimates to the standard error from one trial?
 
 ```r
+set.seed(42)
+n <- 2000
+baseline <- rnorm(n, 130, 15)
+y0 <- baseline + rnorm(n, sd = 5)
+y1 <- y0 - 10
+invisible(runif(n))  # Skip the nonrandom assignment draw to reproduce the same trial.
+random <- runif(n) < 0.5
+drug <- y1[random]
+placebo <- y0[!random]
+se <- sqrt(var(drug) / length(drug) + var(placebo) / length(placebo))
+
 estimates <- replicate(1000, {
   treated <- runif(n) < 0.5
-  difference(ifelse(treated, y1, y0), treated)
+  mean(y1[treated]) - mean(y0[!treated])
 })
 c(average = mean(estimates), spread = sd(estimates), single_trial_se = se)
 hist(estimates, main = "Repeated trials", xlab = "Estimated effect (mmHg)")
 abline(v = -10, col = "blue", lwd = 2)
 ```
 
-**Sample size and clinical importance**
+</details>
 
-Compare the intervals and p-values across trials. Which change in blood pressure would matter to patients? Vary the sample size while holding the effect fixed.
+<details class="r-example"><summary>Sample size and clinical importance</summary>
+
+Compare the first two trials at the same effect size. How does sample size affect precision? Which change in blood pressure would matter to patients?
 
 ```r
+set.seed(42)
 trial <- function(per_group, effect) {
   drug <- rnorm(per_group, 130 + effect, 15)
   placebo <- rnorm(per_group, 130, 15)
@@ -90,10 +113,14 @@ trial <- function(per_group, effect) {
   c(estimate = mean(drug) - mean(placebo), lower = test$conf.int[1],
     upper = test$conf.int[2], p = test$p.value)
 }
-rbind(large = trial(5000, -0.5), small = trial(20, -15))
+rbind(large_trial = trial(5000, -0.5),
+      small_trial = trial(20, -0.5),
+      larger_effect = trial(20, -15))
 ```
 
-**A simulated coverage lottery**
+</details>
+
+<details class="r-example"><summary>Health insurance lottery</summary>
 
 These 10,000 independent entries are fictional. Compare people by lottery assignment, including those who decline coverage. Interpret the intention-to-treat estimates and approximate 95% intervals in percentage points. What would change if you grouped people by enrollment?
 
@@ -106,10 +133,12 @@ debt <- rbinom(10000, 1, 0.30 - 0.05 * enrolled)
 
 itt <- function(outcome) {
   test <- t.test(outcome[offered], outcome[!offered])
-  100 * c(estimate = difference(outcome, offered),
+  100 * c(estimate = mean(outcome[offered]) - mean(outcome[!offered]),
           lower = test$conf.int[1], upper = test$conf.int[2])
 }
 rbind(doctor_visit = itt(visit), medical_debt = itt(debt))
 ```
+
+</details>
 
 </details>

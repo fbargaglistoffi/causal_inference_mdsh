@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=df093fa624d2" type="text/css" />
+<link rel="stylesheet" href="style.css?v=ddb7371bc9d6" type="text/css" />
 </head>
 
 <body>
@@ -216,9 +216,13 @@ Tools and assignments
 </div>
 <details class="r-lab">
 <summary>
-Optional R programming
+<span>Optional R programming</span><span class="r-count">5 examples</span>
 </summary>
-<p><strong>Chains, forks and colliders</strong></p>
+<div class="r-tools"><a href="setup.html#r-setup">R setup</a><a class="r-download" download href="r/m235-module-04.R"><i class="fa fa-download" aria-hidden="true"></i> Download .R file</a></div>
+<details class="r-example">
+<summary>
+Chains, forks and colliders
+</summary>
 <p>Use the igraph package to draw each path. What happens when you condition on its middle variable?</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="introduction-to-causal-diagrams-dags.html#cb13-1" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
 <span id="cb13-2"><a href="introduction-to-causal-diagrams-dags.html#cb13-2" tabindex="-1"></a>paths <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
@@ -230,14 +234,22 @@ Optional R programming
 <span id="cb13-8"><a href="introduction-to-causal-diagrams-dags.html#cb13-8" tabindex="-1"></a>  <span class="fu">plot</span>(paths[[name]], <span class="at">main =</span> name, <span class="at">layout =</span> layout_in_circle,</span>
 <span id="cb13-9"><a href="introduction-to-causal-diagrams-dags.html#cb13-9" tabindex="-1"></a>       <span class="at">vertex.label.color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">edge.arrow.size =</span> <span class="fl">0.5</span>)</span>
 <span id="cb13-10"><a href="introduction-to-causal-diagrams-dags.html#cb13-10" tabindex="-1"></a>}</span></code></pre></div>
-<p><strong>Smoking and lung cancer</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Smoking and lung cancer
+</summary>
 <p>Socioeconomic status (SES) affects both smoking and lung cancer risk. Which path should stay open to estimate the total effect of smoking?</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="introduction-to-causal-diagrams-dags.html#cb14-1" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
 <span id="cb14-2"><a href="introduction-to-causal-diagrams-dags.html#cb14-2" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">graph_from_literal</span>(Smoking <span class="sc">-+</span> Tar <span class="sc">-+</span> Lung_cancer,</span>
 <span id="cb14-3"><a href="introduction-to-causal-diagrams-dags.html#cb14-3" tabindex="-1"></a>                        Smoking <span class="sc">+-</span> SES <span class="sc">-+</span> Lung_cancer)</span>
 <span id="cb14-4"><a href="introduction-to-causal-diagrams-dags.html#cb14-4" tabindex="-1"></a><span class="fu">plot</span>(g, <span class="at">layout =</span> layout_in_circle, <span class="at">vertex.label.color =</span> <span class="st">&quot;black&quot;</span>,</span>
 <span id="cb14-5"><a href="introduction-to-causal-diagrams-dags.html#cb14-5" tabindex="-1"></a>     <span class="at">edge.arrow.size =</span> <span class="fl">0.5</span>)</span></code></pre></div>
-<p><strong>Selection on a collider</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Selection on a collider
+</summary>
 <p>Two independent traits influence a simulated fame score. Compare their correlation in the full sample and in the top fifth of the score, shown in blue.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="introduction-to-causal-diagrams-dags.html#cb15-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">235</span>)</span>
 <span id="cb15-2"><a href="introduction-to-causal-diagrams-dags.html#cb15-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
@@ -250,7 +262,11 @@ Optional R programming
 <span id="cb15-9"><a href="introduction-to-causal-diagrams-dags.html#cb15-9" tabindex="-1"></a><span class="fu">cor</span>(talent[top], beauty[top])</span>
 <span id="cb15-10"><a href="introduction-to-causal-diagrams-dags.html#cb15-10" tabindex="-1"></a><span class="fu">plot</span>(talent, beauty, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">col =</span> <span class="st">&quot;grey80&quot;</span>)</span>
 <span id="cb15-11"><a href="introduction-to-causal-diagrams-dags.html#cb15-11" tabindex="-1"></a><span class="fu">points</span>(talent[top], beauty[top], <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">col =</span> <span class="st">&quot;steelblue&quot;</span>)</span></code></pre></div>
-<p><strong>Which adjustment set recovers the total effect?</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Choosing an adjustment set
+</summary>
 <p><span class="math inline">\(Z\)</span> affects both treatment <span class="math inline">\(W\)</span> and outcome <span class="math inline">\(Y\)</span>. The entire effect of <span class="math inline">\(W\)</span> passes through <span class="math inline">\(M\)</span>. Compare the slopes with the known total effect, <span class="math inline">\(0.8 \times 0.6 = 0.48\)</span>.</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="introduction-to-causal-diagrams-dags.html#cb16-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">235</span>)</span>
 <span id="cb16-2"><a href="introduction-to-causal-diagrams-dags.html#cb16-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
@@ -273,7 +289,11 @@ Optional R programming
 <span id="cb16-19"><a href="introduction-to-causal-diagrams-dags.html#cb16-19" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">resid</span>(<span class="fu">lm</span>(W <span class="sc">~</span> Z)), <span class="fu">resid</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> Z)))</span>
 <span id="cb16-20"><a href="introduction-to-causal-diagrams-dags.html#cb16-20" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">resid</span>(<span class="fu">lm</span>(W <span class="sc">~</span> Z <span class="sc">+</span> M)), <span class="fu">resid</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> Z <span class="sc">+</span> M)))</span></code></pre></div>
 <p>Adjusting for <span class="math inline">\(Z\)</span> blocks the backdoor path. Adding <span class="math inline">\(M\)</span> blocks the causal path too. In this linear simulation, the last residual correlation should be near zero.</p>
-<p><strong>Air pollution and childhood asthma</strong></p>
+</details>
+<details class="r-example">
+<summary>
+Air pollution and childhood asthma
+</summary>
 <p>Which variables would you adjust for to estimate the total effect of pollution? Trace the paths through lung inflammation and hospital visits.</p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="introduction-to-causal-diagrams-dags.html#cb17-1" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
 <span id="cb17-2"><a href="introduction-to-causal-diagrams-dags.html#cb17-2" tabindex="-1"></a>asthma <span class="ot">&lt;-</span> <span class="fu">graph_from_literal</span>(</span>
@@ -288,6 +308,7 @@ Optional R programming
 <span id="cb17-11"><a href="introduction-to-causal-diagrams-dags.html#cb17-11" tabindex="-1"></a>                <span class="at">Inflammation =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">Hospital_visit =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>))</span>
 <span id="cb17-12"><a href="introduction-to-causal-diagrams-dags.html#cb17-12" tabindex="-1"></a><span class="fu">plot</span>(asthma, <span class="at">layout =</span> coords[<span class="fu">V</span>(asthma)<span class="sc">$</span>name, ],</span>
 <span id="cb17-13"><a href="introduction-to-causal-diagrams-dags.html#cb17-13" tabindex="-1"></a>     <span class="at">vertex.label.color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">edge.arrow.size =</span> <span class="fl">0.5</span>)</span></code></pre></div>
+</details>
 </details>
 </div>
             </section>
@@ -306,7 +327,7 @@ Optional R programming
 <script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
 <script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="r-labs.js?v=0e4fb3c88b9a"></script>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({

@@ -25,7 +25,7 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Exposure measurement error**
+<details class="r-example"><summary>Exposure measurement error</summary>
 
 Each extra hour of activity increases the simulated outcome by 2 units. How does independent reporting noise change the slope?
 
@@ -41,7 +41,9 @@ noisy <- coef(lm(Y ~ reported))[[2]]
 c(actual = actual, reported = noisy, attenuation = noisy / actual)
 ```
 
-**Systematic underreporting**
+</details>
+
+<details class="r-example"><summary>Systematic underreporting</summary>
 
 People underreport smoking by one unit on average. Set the reporting error's standard deviation to zero. Does a constant shift alone change the slope?
 
@@ -57,7 +59,9 @@ c(actual = coef(lm(Y ~ smoking + age))[[2]],
   reported = coef(lm(Y ~ reported + age))[[2]])
 ```
 
-**Measurement diagram**
+</details>
+
+<details class="r-example"><summary>Measurement diagram</summary>
 
 True exposure $W$ affects the outcome $Y$. Both $W$ and a reporting factor $U$ influence the recorded exposure $W^*$.
 
@@ -67,7 +71,9 @@ dag <- graph_from_literal(W -+ Y, W -+ `W*`, U -+ `W*`)
 plot(dag, vertex.size = 28)
 ```
 
-**Residual confounding**
+</details>
+
+<details class="r-example"><summary>Residual confounding</summary>
 
 A baseline factor $X$ affects treatment and outcome. How much bias remains when we adjust for a noisy proxy? The true effect is 3.
 
@@ -84,7 +90,9 @@ c(crude = coef(lm(Y ~ W))[[2]],
   proxy = coef(lm(Y ~ W + proxy))[[2]])
 ```
 
-**Selection bias**
+</details>
+
+<details class="r-example"><summary>Selection bias</summary>
 
 Treatment and outcome are independent, but both affect selection. Compare the treatment groups before and after restricting the sample.
 
@@ -102,7 +110,9 @@ boxplot(Y[W == 0], Y[W == 1], Y[selected & W == 0], Y[selected & W == 1],
         ylab = "Outcome", xlab = "Sample and treatment status")
 ```
 
-**Assignment and receipt**
+</details>
+
+<details class="r-example"><summary>Assignment and receipt</summary>
 
 A trial randomizes an offer $Z$. Health $U$ influences receipt $W$ and outcome $Y$. Trace the confounding path for $W$. What would a direct effect of $Z$ on $Y$ mean?
 
@@ -113,7 +123,9 @@ positions <- rbind(Z = c(-1, 1), W = c(0, 0), Y = c(1, 0), U = c(-1, -1))
 plot(dag, layout = positions[V(dag)$name, ], vertex.size = 28)
 ```
 
-**Immortal time bias**
+</details>
+
+<details class="r-example"><summary>Immortal time bias</summary>
 
 Patients must survive to start treatment. Compare survival by eventual treatment, then count time before treatment as untreated. Here treatment timing is independent of survival, hazards are constant and treatment has no effect.
 
@@ -131,7 +143,9 @@ c(untreated = sum(!ever_treated) / untreated_time,
   treated = sum(ever_treated) / treated_time)
 ```
 
-**Ecological fallacy**
+</details>
+
+<details class="r-example"><summary>Ecological fallacy</summary>
 
 Country wealth drives both chocolate consumption and achievement. Compare the country-level association with the individual association adjusted for wealth.
 
@@ -150,5 +164,7 @@ abline(fit)
 c(country = coef(fit)[[2]],
   individual = coef(lm(achievement ~ chocolate + wealth))[[2]])
 ```
+
+</details>
 
 </details>

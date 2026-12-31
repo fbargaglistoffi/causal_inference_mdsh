@@ -213,28 +213,168 @@
   font-size: .9em;
 }
 .book #section-.normal .module-links .readings li { margin: .85em 0; }
+/* Each module ends with a native disclosure. Only the chosen code is shown. */
 .book #section-.normal .r-lab {
+  counter-reset: lab;
+  margin: 1.7em 0;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  margin: 1.5em 0;
-  background: var(--quiet);
-  padding: 0 1em;
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 0;
 }
 .book #section-.normal .r-lab summary {
-  display: list-item;
-  list-style: disclosure-closed inside;
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  list-style: none;
   cursor: pointer;
-  font-size: .95em;
   font-weight: 600;
-  color: var(--teal);
-  padding: .9em 0;
+  color: var(--heading);
+  line-height: 1.4;
+  padding: .9em 1.1em;
 }
-.book #section-.normal .r-lab[open] summary { list-style-type: disclosure-open; }
-.book #section-.normal .r-lab summary:hover { text-decoration: underline; }
-.book #section-.normal .r-lab pre { background: #fdfdfd; color: #202f42; overflow-x: auto; }
-.book #section-.normal .r-lab pre code { white-space: pre; word-break: normal; background: transparent; color: inherit; }
-.book #section-.normal .r-lab div.sourceCode { background: transparent; }
+.book #section-.normal .r-lab summary::-webkit-details-marker { display: none; }
+.book #section-.normal .r-lab summary:focus-visible { outline-offset: -3px; }
+.book #section-.normal .r-lab > summary {
+  background: var(--tint);
+  border-radius: 8px;
+  min-height: 3.8em;
+}
+.book #section-.normal .r-lab > summary::before {
+  content: "\f121";
+  font: 1.18em FontAwesome;
+  color: var(--teal);
+}
+.book #section-.normal .r-lab > summary::after {
+  content: "";
+  height: .56em;
+  width: .56em;
+  margin: -.25em .3em 0 .2em;
+  color: var(--teal);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+.book #section-.normal .r-lab[open] > summary { border-radius: 8px 8px 0 0; }
+.book #section-.normal .r-lab[open] > summary::after { transform: rotate(225deg); margin-top: .25em; }
+.book #section-.normal .r-lab#r-setup > summary::after { margin-left: auto; }
+.book #section-.normal .r-count {
+  margin-left: auto;
+  font-size: .85em;
+  font-weight: 500;
+  color: var(--teal);
+  white-space: nowrap;
+}
+.book #section-.normal .r-lab summary:hover { color: var(--teal); }
+.book #section-.normal .r-tools,
+.book #section-.normal .r-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5em 1em;
+  font-size: .88em;
+}
+.book #section-.normal .r-tools {
+  padding: .7em 1.25em;
+  font-weight: 500;
+}
+.book #section-.normal .r-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.15em;
+  gap: .5em;
+  text-decoration: none;
+}
+.book #section-.normal .r-tools a:hover { text-decoration: underline; }
+.book #section-.normal .r-tools a.r-download { color: var(--teal); font-weight: 600; }
+.book #section-.normal .r-example {
+  counter-increment: lab;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.book #section-.normal .r-example summary { font-size: .98em; padding: .94em 1.13em; }
+.book #section-.normal .r-example summary::before {
+  content: counter(lab, decimal-leading-zero);
+  color: var(--teal);
+  font-size: .87em;
+  font-variant-numeric: tabular-nums;
+}
+.book #section-.normal .r-example summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--teal);
+  font: 400 1.25em/1 Arial, sans-serif;
+}
+.book #section-.normal .r-example[open] summary { color: var(--teal); }
+.book #section-.normal .r-example[open] summary::after { content: "−"; }
+.book #section-.normal .r-example:not([open]) summary:hover { background: var(--quiet); }
+.book #section-.normal .r-lab p {
+  font-size: .97em;
+  line-height: 1.52;
+  margin: 0 1.15em 1em;
+}
+.book #section-.normal #r-setup > p:first-of-type { margin-top: 1.15em; }
+.book #section-.normal .r-lab div.sourceCode {
+  background: var(--quiet);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin: 0 1.1em 1.1em;
+  overflow: hidden;
+}
+.book #section-.normal .r-toolbar {
+  padding: .28em .65em .28em 1.12em;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.book #section-.normal .r-copy {
+  color: var(--link);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 2.6em;
+  padding: .4em .5em;
+}
+.book #section-.normal .r-copy::before { content: "\f0c5"; font: .95em FontAwesome; margin-right: .5em; }
+.book #section-.normal .r-copy.is-copied::before { content: "\f00c"; }
+.book #section-.normal .r-copy:hover, .book #section-.normal .r-copy.is-copied { color: var(--teal); background: var(--tint); }
+.book #section-.normal .r-copy:focus-visible { outline: 2px solid var(--link); }
+.book #section-.normal .r-lab pre {
+  padding: 1.05em;
+  margin: 0;
+  background: transparent;
+  color: var(--ink);
+  font: .88em/1.55 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  overflow-x: auto;
+}
+.book #section-.normal .r-lab pre code,
+.book #section-.normal .r-lab pre code > span {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
 .book #section-.normal .r-lab pre code a { text-decoration: none !important; }
+.book #section-.normal .r-lab code :is(.fu,.at,.st,.ch) { color: var(--link); }
+.book #section-.normal .r-lab code :is(.dv,.fl,.ot,.cf,.kw,.sc,.cn) { color: var(--teal); }
+.book #section-.normal .r-lab code :is(.co,.op) { color: var(--muted); }
+@media (max-width: 520px) {
+  .book #section-.normal .r-lab summary { gap: .6em; padding: .9em .8em; }
+  .book #section-.normal .r-lab > summary::before { display: none; }
+  .book #section-.normal .r-lab > summary { font-size: .93em; }
+  .book #section-.normal .r-lab p,
+  .book #section-.normal .r-lab div.sourceCode { margin-inline: .7em; }
+  .book #section-.normal .r-tools { padding: .55em .85em; }
+  .book #section-.normal .r-lab pre { padding: .75em; font-size: .83em; }
+}
 .book #section-.normal .math.display { display: block; max-width: 100%; overflow-x: auto; }
 @media (max-width: 760px) {
   .book .book-body .page-wrapper .page-inner { padding: 12px 20px 64px; }
@@ -243,7 +383,6 @@
   .book #section-.normal h2 { font-size: 1.3em; }
   .book #section-.normal table { display: block; overflow-x: auto; font-size: .9em; }
   .book #section-.normal table tr :is(td,th) { padding: .65em .4em; }
-  .book #section-.normal .r-lab { padding: 0 .8em; }
   .course-actions { gap: .8em; }
   .book #section-.normal #schedule table :is(tbody,tr) { display: block; }
   .book #section-.normal #schedule table thead {

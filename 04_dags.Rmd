@@ -23,7 +23,7 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**Chains, forks and colliders**
+<details class="r-example"><summary>Chains, forks and colliders</summary>
 
 Use the igraph package to draw each path. What happens when you condition on its middle variable?
 
@@ -40,7 +40,9 @@ for (name in names(paths)) {
 }
 ```
 
-**Smoking and lung cancer**
+</details>
+
+<details class="r-example"><summary>Smoking and lung cancer</summary>
 
 Socioeconomic status (SES) affects both smoking and lung cancer risk. Which path should stay open to estimate the total effect of smoking?
 
@@ -52,7 +54,9 @@ plot(g, layout = layout_in_circle, vertex.label.color = "black",
      edge.arrow.size = 0.5)
 ```
 
-**Selection on a collider**
+</details>
+
+<details class="r-example"><summary>Selection on a collider</summary>
 
 Two independent traits influence a simulated fame score. Compare their correlation in the full sample and in the top fifth of the score, shown in blue.
 
@@ -70,7 +74,9 @@ plot(talent, beauty, pch = 16, cex = 0.5, col = "grey80")
 points(talent[top], beauty[top], pch = 16, cex = 0.5, col = "steelblue")
 ```
 
-**Which adjustment set recovers the total effect?**
+</details>
+
+<details class="r-example"><summary>Choosing an adjustment set</summary>
 
 $Z$ affects both treatment $W$ and outcome $Y$. The entire effect of $W$ passes through $M$. Compare the slopes with the known total effect, $0.8 \times 0.6 = 0.48$.
 
@@ -99,7 +105,9 @@ cor(resid(lm(W ~ Z + M)), resid(lm(Y ~ Z + M)))
 
 Adjusting for $Z$ blocks the backdoor path. Adding $M$ blocks the causal path too. In this linear simulation, the last residual correlation should be near zero.
 
-**Air pollution and childhood asthma**
+</details>
+
+<details class="r-example"><summary>Air pollution and childhood asthma</summary>
 
 Which variables would you adjust for to estimate the total effect of pollution? Trace the paths through lung inflammation and hospital visits.
 
@@ -118,5 +126,7 @@ coords <- rbind(Pollution = c(-2, 0), Asthma = c(2, 0),
 plot(asthma, layout = coords[V(asthma)$name, ],
      vertex.label.color = "black", edge.arrow.size = 0.5)
 ```
+
+</details>
 
 </details>

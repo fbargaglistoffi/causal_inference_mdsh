@@ -6,6 +6,9 @@ stopifnot(file.copy("sensitivity-analysis.Rhtml", "docs/sensitivity-analysis.htm
 search_file <- "docs/search_index.json"
 pages <- jsonlite::read_json(search_file, simplifyVector = FALSE)
 pages <- Filter(function(row) row[[1]] != "404.html", pages)
+# Use the rendered code as the single source for the .R download and copy buttons.
+dir.create("docs/r", showWarnings = FALSE)
+lab_headers <- list()
 for (i in seq_along(pages)) {
   page <- xml2::read_html(file.path("docs", pages[[i]][[1]]), encoding = "UTF-8")
   content <- xml2::xml_find_first(page, "//section[@id='section-']")
@@ -19,6 +22,29 @@ for (i in seq_along(pages)) {
               !length(xml2::xml_find_all(labs, "following::*[ancestor::section[@id='section-']]")))
   }
   stopifnot(!length(xml2::xml_find_all(labs, "self::*[@open]")))
+  if (numbered) {
+    number <- as.integer(xml2::xml_text(xml2::xml_find_first(content, ".//h1/span[@class='header-section-number']")))
+    title <- trimws(xml2::xml_text(xml2::xml_find_first(content, ".//h1")))
+    blocks <- xml2::xml_find_all(labs, ".//pre/code")
+    examples <- xml2::xml_find_all(labs, "./details[@class='r-example']")
+    labels <- if (length(examples)) xml2::xml_find_all(examples, "./summary") else xml2::xml_find_all(labs, "./p/strong")
+    n <- length(blocks)
+    stopifnot(n > 0, length(labels) == n, !length(xml2::xml_find_all(examples, "self::*[@open]")))
+    if (n > 1L) stopifnot(length(examples) == n, all(vapply(examples, function(e) length(xml2::xml_find_all(e, ".//pre")), integer(1)) == 1L))
+    headings <- trimws(xml2::xml_text(labels))
+    code <- xml2::xml_text(blocks)
+    path <- sprintf("r/m235-module-%02d.R", number)
+    sections <- sprintf("# %02d. %s ----\n%s", seq_len(n), headings, code)
+    script <- c(paste("# UCLA BIOSTAT M235 |", title), "# Each example runs independently.",
+                "", paste(sections, collapse = "\n\n"))
+    writeLines(enc2utf8(script), file.path("docs", path), useBytes = TRUE)
+    lab_headers[[pages[[i]][[1]]]] <- list(
+      count = if (n == 1L) "1 example" else paste(n, "examples"),
+      links = paste0('<div class="r-tools"><a href="setup.html#r-setup">R setup</a>',
+        '<a class="r-download" download href="', path, '">',
+        '<i class="fa fa-download" aria-hidden="true"></i> Download .R file</a></div>')
+    )
+  }
   xml2::xml_remove(labs)
   stopifnot(!length(xml2::xml_find_all(content, ".//pre")))
   pages[[i]][[3]] <- trimws(gsub("[[:space:]]+", " ", xml2::xml_text(content)))
@@ -47,10 +73,21 @@ for (old in names(aliases)) {
 
 # Refresh the stylesheet for returning students when the course design changes.
 version <- substr(unname(tools::md5sum("docs/style.css")), 1, 12)
+stopifnot(file.copy("r-labs.js", "docs/r-labs.js", overwrite = TRUE))
+lab_js <- sprintf('<script src="r-labs.js?v=%s"></script>', substr(unname(tools::md5sum("r-labs.js")), 1, 12))
 for (file in c(vapply(pages, function(x) x[[1]], character(1)), "404.html")) {
   path <- file.path("docs", file)
   html <- readLines(path, warn = FALSE, encoding = "UTF-8")
   stylesheet <- sprintf('href="style.css?v=%s"', version)
   html <- sub('href="style.css"', stylesheet, html, fixed = TRUE)
+  # Replace the hover-only GitBook button on all pages, including initial navigation.
+  html[grepl("/plugin-clipboard.js", html, fixed = TRUE)] <- lab_js
+  header <- lab_headers[[file]]
+  if (!is.null(header)) {
+    pos <- which(trimws(html) == "Optional R programming")
+    stopifnot(length(pos) == 1L, trimws(html[pos + 1L]) == "</summary>")
+    html[pos] <- sprintf('<span>Optional R programming</span><span class="r-count">%s</span>', header$count)
+    html <- append(html, header$links, after = pos + 1L)
+  }
   writeLines(enc2utf8(html), path, useBytes = TRUE)
 }

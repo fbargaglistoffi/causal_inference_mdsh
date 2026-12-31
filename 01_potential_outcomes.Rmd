@@ -23,9 +23,7 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-Run these examples independently in base R.
-
-**Perfect prediction and treatment choice**
+<details class="r-example"><summary>Prediction and treatment choice</summary>
 
 Lower symptom scores are better. Two scenarios reproduce the same four observed scores. Compare prediction error and the average treatment effect (ATE).
 
@@ -49,7 +47,11 @@ rbind(benefit = compare(-2), harm = compare(2))
 
 Prediction error is zero in both scenarios, yet treatment lowers scores in one and raises them in the other.
 
-**Simpson’s paradox.** Compare treatments A and B within each severity group and overall.
+</details>
+
+<details class="r-example"><summary>Simpson’s paradox</summary>
+
+Compare treatments A and B within each severity group and overall.
 
 ```r
 patients <- cbind(A = c(1400, 100), B = c(50, 500))
@@ -59,7 +61,11 @@ rownames(rates) <- c("Mild", "Severe", "Overall")
 round(100 * rates, 1)
 ```
 
-**Aspirin.** The headache score after aspirin is 25. Try two possible scores without aspirin.
+</details>
+
+<details class="r-example"><summary>Aspirin and pain scores</summary>
+
+The headache score after aspirin is 25. Try two possible scores without aspirin.
 
 ```r
 with_aspirin <- 25
@@ -67,7 +73,11 @@ without_aspirin <- c(75, 25)
 with_aspirin - without_aspirin
 ```
 
-**Follow-up reminders.** A completed visit within 30 days counts as 1. Compare the risk difference and risk ratio.
+</details>
+
+<details class="r-example"><summary>Follow-up reminders</summary>
+
+A completed visit within 30 days counts as 1. Compare the risk difference and risk ratio.
 
 ```r
 usual <- c(0, 0, 1, 1)
@@ -77,7 +87,11 @@ mean(offer - usual)
 mean(offer) / mean(usual)
 ```
 
-**Hormone replacement therapy.** Only the first three women receive treatment. Compare the observed difference with the ATE in this hypothetical study.
+</details>
+
+<details class="r-example"><summary>Hormone replacement therapy</summary>
+
+Only the first three women receive treatment. Compare the observed difference with the average treatment effect in this hypothetical study.
 
 ```r
 y0 <- c(5, 8, 6, 15, 12, 18)
@@ -87,5 +101,7 @@ observed <- ifelse(w == 1, y1, y0)
 mean(observed[w == 1]) - mean(observed[w == 0])
 mean(y1 - y0)
 ```
+
+</details>
 
 </details>

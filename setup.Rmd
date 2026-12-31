@@ -17,7 +17,7 @@ By the end of Week 2, complete these steps.
 <details class="r-lab" id="r-setup">
 <summary>Optional R programming</summary>
 
-Install [R](https://cran.r-project.org/) and, if useful, [RStudio](https://posit.co/download/rstudio-desktop/). Run examples in order within each module.
+Install [R](https://cran.r-project.org/) and, if useful, [RStudio](https://posit.co/download/rstudio-desktop/). Copy any example into the R console or open the module’s .R file in RStudio.
 
 Only the graph and matching examples need extra packages. Install them once.
 

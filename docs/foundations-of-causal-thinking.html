@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=df093fa624d2" type="text/css" />
+<link rel="stylesheet" href="style.css?v=ddb7371bc9d6" type="text/css" />
 </head>
 
 <body>
@@ -216,10 +216,13 @@ Project resources
 </div>
 <details class="r-lab">
 <summary>
-Optional R programming
+<span>Optional R programming</span><span class="r-count">5 examples</span>
 </summary>
-<p>Run these examples independently in base R.</p>
-<p><strong>Perfect prediction and treatment choice</strong></p>
+<div class="r-tools"><a href="setup.html#r-setup">R setup</a><a class="r-download" download href="r/m235-module-01.R"><i class="fa fa-download" aria-hidden="true"></i> Download .R file</a></div>
+<details class="r-example">
+<summary>
+Prediction and treatment choice
+</summary>
 <p>Lower symptom scores are better. Two scenarios reproduce the same four observed scores. Compare prediction error and the average treatment effect (ATE).</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="foundations-of-causal-thinking.html#cb2-1" tabindex="-1"></a>treated <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
 <span id="cb2-2"><a href="foundations-of-causal-thinking.html#cb2-2" tabindex="-1"></a>observed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
@@ -237,29 +240,50 @@ Optional R programming
 <span id="cb2-14"><a href="foundations-of-causal-thinking.html#cb2-14" tabindex="-1"></a></span>
 <span id="cb2-15"><a href="foundations-of-causal-thinking.html#cb2-15" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">benefit =</span> <span class="fu">compare</span>(<span class="sc">-</span><span class="dv">2</span>), <span class="at">harm =</span> <span class="fu">compare</span>(<span class="dv">2</span>))</span></code></pre></div>
 <p>Prediction error is zero in both scenarios, yet treatment lowers scores in one and raises them in the other.</p>
-<p><strong>Simpson’s paradox.</strong> Compare treatments A and B within each severity group and overall.</p>
+</details>
+<details class="r-example">
+<summary>
+Simpson’s paradox
+</summary>
+<p>Compare treatments A and B within each severity group and overall.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="foundations-of-causal-thinking.html#cb3-1" tabindex="-1"></a>patients <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">A =</span> <span class="fu">c</span>(<span class="dv">1400</span>, <span class="dv">100</span>), <span class="at">B =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">500</span>))</span>
 <span id="cb3-2"><a href="foundations-of-causal-thinking.html#cb3-2" tabindex="-1"></a>deaths <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">A =</span> <span class="fu">c</span>(<span class="dv">191</span>, <span class="dv">38</span>), <span class="at">B =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">102</span>))</span>
 <span id="cb3-3"><a href="foundations-of-causal-thinking.html#cb3-3" tabindex="-1"></a>rates <span class="ot">&lt;-</span> <span class="fu">rbind</span>(deaths <span class="sc">/</span> patients, <span class="fu">colSums</span>(deaths) <span class="sc">/</span> <span class="fu">colSums</span>(patients))</span>
 <span id="cb3-4"><a href="foundations-of-causal-thinking.html#cb3-4" tabindex="-1"></a><span class="fu">rownames</span>(rates) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Mild&quot;</span>, <span class="st">&quot;Severe&quot;</span>, <span class="st">&quot;Overall&quot;</span>)</span>
 <span id="cb3-5"><a href="foundations-of-causal-thinking.html#cb3-5" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> rates, <span class="dv">1</span>)</span></code></pre></div>
-<p><strong>Aspirin.</strong> The headache score after aspirin is 25. Try two possible scores without aspirin.</p>
+</details>
+<details class="r-example">
+<summary>
+Aspirin and pain scores
+</summary>
+<p>The headache score after aspirin is 25. Try two possible scores without aspirin.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="foundations-of-causal-thinking.html#cb4-1" tabindex="-1"></a>with_aspirin <span class="ot">&lt;-</span> <span class="dv">25</span></span>
 <span id="cb4-2"><a href="foundations-of-causal-thinking.html#cb4-2" tabindex="-1"></a>without_aspirin <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">75</span>, <span class="dv">25</span>)</span>
 <span id="cb4-3"><a href="foundations-of-causal-thinking.html#cb4-3" tabindex="-1"></a>with_aspirin <span class="sc">-</span> without_aspirin</span></code></pre></div>
-<p><strong>Follow-up reminders.</strong> A completed visit within 30 days counts as 1. Compare the risk difference and risk ratio.</p>
+</details>
+<details class="r-example">
+<summary>
+Follow-up reminders
+</summary>
+<p>A completed visit within 30 days counts as 1. Compare the risk difference and risk ratio.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="foundations-of-causal-thinking.html#cb5-1" tabindex="-1"></a>usual <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
 <span id="cb5-2"><a href="foundations-of-causal-thinking.html#cb5-2" tabindex="-1"></a>offer <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
 <span id="cb5-3"><a href="foundations-of-causal-thinking.html#cb5-3" tabindex="-1"></a>offer <span class="sc">-</span> usual</span>
 <span id="cb5-4"><a href="foundations-of-causal-thinking.html#cb5-4" tabindex="-1"></a><span class="fu">mean</span>(offer <span class="sc">-</span> usual)</span>
 <span id="cb5-5"><a href="foundations-of-causal-thinking.html#cb5-5" tabindex="-1"></a><span class="fu">mean</span>(offer) <span class="sc">/</span> <span class="fu">mean</span>(usual)</span></code></pre></div>
-<p><strong>Hormone replacement therapy.</strong> Only the first three women receive treatment. Compare the observed difference with the ATE in this hypothetical study.</p>
+</details>
+<details class="r-example">
+<summary>
+Hormone replacement therapy
+</summary>
+<p>Only the first three women receive treatment. Compare the observed difference with the average treatment effect in this hypothetical study.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="foundations-of-causal-thinking.html#cb6-1" tabindex="-1"></a>y0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">15</span>, <span class="dv">12</span>, <span class="dv">18</span>)</span>
 <span id="cb6-2"><a href="foundations-of-causal-thinking.html#cb6-2" tabindex="-1"></a>y1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">18</span>, <span class="dv">14</span>, <span class="dv">21</span>)</span>
 <span id="cb6-3"><a href="foundations-of-causal-thinking.html#cb6-3" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
 <span id="cb6-4"><a href="foundations-of-causal-thinking.html#cb6-4" tabindex="-1"></a>observed <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(w <span class="sc">==</span> <span class="dv">1</span>, y1, y0)</span>
 <span id="cb6-5"><a href="foundations-of-causal-thinking.html#cb6-5" tabindex="-1"></a><span class="fu">mean</span>(observed[w <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(observed[w <span class="sc">==</span> <span class="dv">0</span>])</span>
 <span id="cb6-6"><a href="foundations-of-causal-thinking.html#cb6-6" tabindex="-1"></a><span class="fu">mean</span>(y1 <span class="sc">-</span> y0)</span></code></pre></div>
+</details>
 </details>
 </div>
             </section>
@@ -278,7 +302,7 @@ Optional R programming
 <script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
 <script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
-<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="r-labs.js?v=0e4fb3c88b9a"></script>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({

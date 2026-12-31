@@ -24,7 +24,7 @@
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-**How much does age confound the comparison?**
+**Adjusting for age**
 
 In this simulation, older people exercise less and have higher risk scores. The dashed line marks the true effect of exercise, −0.8 points per unit.
 
