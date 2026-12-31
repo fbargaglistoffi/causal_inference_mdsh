@@ -1,6 +1,6 @@
 # Getting started {.unnumbered #setup}
 
-In the first two weeks, choose a research question and create a private place for your team to work. You can do everything here in a browser.
+In the first two weeks, choose a research question and create a private place for your team to work.
 
 ## Set up your team repository {- #github}
 
@@ -17,7 +17,7 @@ In your README, record your question, the data source and version, and who is re
 
 **From Week 5.** Follow the classroom demonstration in the [Causal Inference app](https://causalapp.streamlit.app/). Download your track’s `no_code.csv` using **Download raw file** on GitHub. Check the sample, treatment coding, outcome units and baseline covariates before running an analysis. Save the file version, settings and output so another teammate can reproduce the result.
 
-<details class="r-lab">
+<details class="r-lab" id="r-setup">
 <summary>Optional R programming</summary>
 
 Install [R](https://cran.r-project.org/) and, if you like, [RStudio Desktop](https://posit.co/download/rstudio-desktop/). Each module ends with an **Optional R programming** menu. Open it to find the examples in lesson order. Run the blocks in order within each example.

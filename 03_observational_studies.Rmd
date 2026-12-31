@@ -1,117 +1,32 @@
 # Observational Studies
 
-How can we make a fair comparison when we cannot randomly assign an exposure?
-
 <!--
 > Slides: [**Module 3**](https://drive.google.com/file/d/1D-fRdsWGCj7oWROQPgaLbWZdJcNBT114/view?usp=sharing)
 -->
 
-**Textbook reading.** Hernán and Robins, [*Causal Inference: What If*, Chapter 3](https://miguelhernan.org/whatifbook).
+:::: {.module-links}
 
-**Further reading**
+<h2>Readings</h2>
 
-- Rosenbaum (2002), [*Observational Studies*, 2nd edition](https://link.springer.com/book/10.1007/978-1-4757-3692-2).
-- VanderWeele and Ding (2017), [Sensitivity Analysis in Observational Research: Introducing the E-Value](https://doi.org/10.7326/M16-2607).
-
-## Why observational studies?
-
-In a randomized trial, the assignment rule makes the groups comparable in expectation. We cannot assign people to smoke for 30 years to study lung cancer. With observational data, we must ask what led people to smoke and whether those same factors could affect their risk of cancer.
-
-**Smoking and lung cancer.** In 1950, Doll and Hill compared the smoking histories of lung cancer patients and controls. Smoking was more common among cases. R. A. Fisher proposed a competing explanation. What if an inherited trait increased both the likelihood of smoking and the risk of lung cancer?
-
-Several kinds of evidence helped researchers evaluate that explanation. Smoking generally preceded diagnosis, risk rose with the amount smoked, and risk fell over time after cessation. Researchers also found similar patterns in different populations and studied how tobacco smoke could cause disease.
-
-**Bradford Hill’s considerations.** Hill proposed nine ways to examine causal evidence in 1965. They include strength, consistency across studies, specificity, temporality, biological gradient, plausibility, coherence, experiment and analogy. A cause must precede its effect. The other considerations help us weigh evidence across studies. Counting how many hold cannot settle a causal question.
-
-| Design | How the comparison begins | Example |
-|:---|:---|:---|
-| Cohort | Follow people with different baseline exposures and compare later outcomes. | Framingham Heart Study |
-| Case-control | Select cases and controls and compare their prior exposures. | Doll and Hill’s smoking study |
-| Cross-sectional | Measure exposure and outcome at one time. The order of events may be unclear. | A single NHANES survey cycle |
-| Quasi-experimental | Use an external rule or event that may create comparable groups. | The Vietnam draft lottery |
-
-## The challenge of confounding
-
-**Does regular exercise reduce heart disease risk?** Suppose people who exercise are younger, smoke less and eat differently from people who do not. Their risk of heart disease might have been lower even if neither group exercised.
-
-Let $W$ indicate exercise, $Y$ the outcome and $X$ a baseline factor such as age. A common cause creates a path $W \leftarrow X \rightarrow Y$. This path can contribute to the observed difference even when exercise itself has no effect.
-
-$$
-E[Y(0) \mid W=1] \ne E[Y(0) \mid W=0]
-$$
-
-The inequality describes the problem. Under the same no-exercise strategy, the two groups would have different average outcomes. A crude comparison combines the effect of exercise among those who exercise with that preexisting difference.
-
-**Healthy user bias.** People who choose a preventive treatment may also have better access to care or follow other health advice more closely. The lecture compares observational studies and trials of hormone therapy, vitamin E and beta-carotene. Differences in who chose treatment could make an intervention look more protective in observational data. Study populations, treatments and follow-up may differ as well.
-
-## Exchangeability, positivity and consistency
-
-**Conditional exchangeability.** In a simple randomized trial, assignment is independent of the potential outcomes. In an observational study, we ask whether this independence is plausible within groups defined by baseline characteristics $X$.
-
-$$
-(Y(0),Y(1)) \perp W \mid X
-$$
-
-Among people of the same age, income and smoking history, could an unmeasured factor $U$, such as an existing illness, still affect exercise and future heart disease? Balance on recorded variables alone cannot establish exchangeability.
-
-**Sensitivity analysis.** An E-value summarizes how strongly unmeasured confounding would need to relate to exposure and outcome on the risk ratio scale to explain away an association. Rosenbaum bounds examine how conclusions in a matched study might change if units with the same measured characteristics had different treatment odds. In either setting, compare the proposed amount of hidden bias with what you know about factors such as age and smoking.
-
-**Positivity.** Both treatment options must be possible for each baseline profile in the target population.
-
-$$
-0 < \Pr(W = 1 \mid X = x) < 1
-$$
-
-If every 80-year-old smoker receives treatment, there is no untreated comparison for that group. Restricting the study to people eligible for both strategies changes whose effect we estimate.
-
-**Consistency.** If person $i$ receives strategy $w$, their observed outcome is $Y_i^{obs}=Y_i(w)$. What counts as exercise? Walking, swimming and running at different frequencies could lead to different outcomes. Specify the activity, intensity and schedule so we know what each potential outcome means.
-
-**Interference.** Writing $Y_i(w)$ also assumes that other people’s assignments do not affect person $i$’s outcome. For example, a job training subsidy could change the employment prospects of other applicants competing for the same positions. In that setting we may need to specify who else received the subsidy.
-
-## Effect identification in observational studies
-
-Under the assumptions above, **standardization** expresses the average treatment effect (ATE) in terms of observed outcomes. For binary treatment and discrete $X$, first compare outcomes within each group. Then weight the differences by the share of each group in the target population.
-
-$$
-\begin{aligned}
-\text{ATE} &= E[Y(1)-Y(0)] \\
-&= \sum_x \{E[Y\mid W=1,X=x]-E[Y\mid W=0,X=x]\}\Pr(X=x).
-\end{aligned}
-$$
-
-**Worked example.** The lecture uses two age groups. Each row compares the mean outcome under treatment and control within an age group.
-
-| Age group | Population share | Treated | Control | Difference |
-|:---|---:|---:|---:|---:|
-| Younger | 60% | 120 | 130 | −10 |
-| Older | 40% | 135 | 145 | −10 |
-
-The standardized difference is $0.6(-10)+0.4(-10)=-10$ outcome units. Both strategies use the same age distribution. What would happen to the crude difference if older people made up a larger share of the treated group?
-
-Stratification, regression, matching and weighting can all help adjust a comparison. Leaving out an important common cause can leave residual confounding. Adjusting for a consequence of treatment can remove part of the effect or introduce new bias. In Module 4 we will draw these paths before choosing what to adjust for.
-
-## Checklist item 4. Could confounding explain the result?
-
-List plausible common causes. Which did the investigators measure and adjust for? Which remain unmeasured? Explain whether each omission could exaggerate or diminish the apparent benefit. Look for a sensitivity analysis that addresses the most plausible alternative explanation.
-
-**Try the [Sensitivity Analysis Explorer](sensitivity-analysis.html).** Set the observed estimate to $-0.30$. In its simplified model, try $\gamma=0.50$ and $\delta=-0.60$. Their product is $-0.30$, enough to move the adjusted estimate to zero. Reverse one sign. How does the direction of bias change?
-
-**The Framingham Heart Study.** Apply the first four checklist questions to this prospective cohort.
-
-1. **Question.** How does later cardiovascular disease risk compare between adults with high and normal baseline blood pressure? To study a particular intervention, we would also need to specify how blood pressure would change.
-2. **Assignment.** Investigators measured blood pressure at baseline. Participants received no random assignment to a blood pressure level.
-3. **Fair comparison.** The groups could differ in diet, physical activity, stress, income or other factors before follow-up began.
-4. **Confounding.** Which of those differences could also affect later disease? Long follow-up helps establish timing, but cannot remove unmeasured confounding. Evidence from other cohorts and trials of blood pressure treatments helps interpret the association.
-
-::: {.project-task}
-**Team project.** Refine your question and identify one plausible alternative explanation for an observed difference. Record whether your dataset measures that factor before treatment. Explain which group might benefit from the imbalance and why, or why the direction is uncertain.
+::: {.readings}
+- [Causal Inference: What If · Chapter 3](https://miguelhernan.org/whatifbook) <span class="citation-info">Hernán and Robins</span>
+- [Observational Studies · Second edition](https://link.springer.com/book/10.1007/978-1-4757-3692-2) <span class="citation-info">Rosenbaum · 2002</span>
+- [Sensitivity Analysis in Observational Research: Introducing the E-Value](https://dash.harvard.edu/entities/publication/73120378-fbd5-6bd4-e053-0100007fdf3b) <span class="citation-info">VanderWeele and Ding · 2017</span>
 :::
+
+<h2>Tools and data</h2>
+
+- [Sensitivity Analysis Explorer](sensitivity-analysis.html)
+- [Study design guide](research-incubator.html#study-design)
+- [County covariates and data sources](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/#county-covariates)
+
+::::
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
 **Comparing crude and adjusted estimates**
 
-In this example baseline age affects both exercise and a heart disease risk score. The simulated effect of one additional unit of exercise is −0.8 score units. Fit the two models and compare each estimate with the dashed line.
+In this simulation, older people exercise less and have higher heart disease risk scores. Run both blocks in order. Compare the crude and age-adjusted estimates with the simulated effect of −0.8 points per unit of exercise.
 
 ```r
 set.seed(235)
@@ -145,6 +60,6 @@ ggplot(estimates, aes(x = Model, y = Estimate, fill = Model)) +
   theme(legend.position = "none")
 ```
 
-The crude slope picks up the effect of the common cause. The adjusted model includes that cause and uses the same linear form that generated the outcome. Try changing the coefficient of age in the exercise equation from −0.6 to zero. What happens to the gap between the slopes?
+Change the age coefficient in the exercise equation from −0.6 to zero and rerun both blocks. What happens to the gap between the slopes?
 
 </details>

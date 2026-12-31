@@ -10,11 +10,9 @@ description: "BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoni
 
 <div class="course-term">BIOSTAT M235 &nbsp; / &nbsp; MDSH &nbsp; / &nbsp; Winter 2027</div>
 
-If we had unlimited data and a perfectly accurate AI prediction model, would we know which treatment to give a patient?
+In this course, you’ll learn to design a fair comparison, analyze health data and explain what the evidence means for a decision. Your team will follow one research question from the first class to the Week 10 symposium.
 
-In this course, you’ll learn to design a fair comparison, analyze health data and explain what the evidence means for a decision. Your team will follow one research question from the first class to the Week 10 symposium. **You can complete the entire course without programming.**
-
-<div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Explore the eight research tracks</a></div>
+<div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Explore the eight research tracks</a><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></div>
 
 ## Weekly schedule {- #schedule}
 
@@ -37,7 +35,7 @@ Only the two assignments, final project, and attendance and participation count 
 
 ## Teaching team and office hours {- #office-hours}
 
-**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor  
+**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor · [GitHub](https://github.com/fbargaglistoffi)  
 Department of Biostatistics, UCLA Fielding School of Public Health  
 [falco@ucla.edu](mailto:falco@ucla.edu) · Course concepts, research design and project guidance
 
@@ -52,8 +50,7 @@ Check the MDSH course calendar for meeting details and office hours.
 - **In class.** Use the [course Linktree](https://linktr.ee/causal_inference_mdsh) to find resources. Bring a phone or laptop for live polls.
 - **Research.** Find the [project data](research-incubator.html), draw diagrams in [DAGitty](https://dagitty.net/) and analyze a course file in the [Causal Inference app](https://causalapp.streamlit.app/). Use the [eight checklist questions](the-complete-causal-credibility-checklist.html) to assess your conclusions.
 - **Further reading.** Paul Rosenbaum, *Causal Inference*, and Judea Pearl and Dana Mackenzie, *The Book of Why*.
-
-To try the worked examples in R, open **Optional R programming** at the end of each module. The [getting started guide](setup.html) includes installation help.
+- **R examples.** [Installation and packages](setup.html#r-setup) · Open **Optional R programming** at the end of a module.
 
 ## Student resources {- #student-resources}
 

@@ -1,107 +1,31 @@
 # Effect Modification and Mediation
 
-Who benefits most from a treatment, and how might the treatment work? The first question concerns differences between groups. The second concerns a pathway from treatment to outcome.
-
 <!--
 > Slides: [**Module 6**](https://drive.google.com/file/d/15MxRl61QeXoBGc-NqNelfvQGGyog6hrO/view?usp=sharing)
 -->
 
-**Textbook reading.** Hernán and Robins, [*Causal Inference: What If*, Chapter 4](https://miguelhernan.org/whatifbook).
+:::: {.module-links}
 
-## From the average effect to subgroup effects
+<h2>Readings</h2>
 
-Suppose a care program changes a health score by an average of zero points. Would it be reasonable to conclude that the program makes no difference to anyone?
-
-In this hypothetical example, each age group makes up half the target population. Higher scores indicate better health. The table shows the average score each group would have under each strategy.
-
-| Age group at baseline | Usual care | New program | Difference in points |
-|:---|---:|---:|---:|
-| Younger adults | 50 | 55 | +5 |
-| Older adults | 50 | 45 | −5 |
-| Overall | 50 | 50 | 0 |
-
-The two effects cancel. **Effect modification** occurs when the causal effect of treatment $W$ on outcome $Y$ differs across values of a characteristic $X$ on the chosen scale.
-
-### The conditional average treatment effect
-
-For a subgroup defined by the baseline characteristic $X=x$, the **conditional average treatment effect** is
-
-$$\mathrm{CATE}(x)=E[Y(1)-Y(0)\mid X=x].$$
-
-The overall effect weights each subgroup's effect by the share of the population in that subgroup. For a discrete $X$,
-
-$$\mathrm{ATE}=\sum_x \mathrm{CATE}(x)\Pr(X=x).$$
-
-If younger adults made up three quarters of the population, the ATE would be $0.75(5)+0.25(-5)=2.5$ points. Neither subgroup effect changed. The population mix did.
-
-### Effect modification and confounding
-
-A **confounder** can make two groups differ in their expected outcomes before treatment. For example, baseline severity may affect both the decision to enroll in a program and the patient's subsequent health. The path $W\leftarrow X\rightarrow Y$ captures this problem.
-
-An **effect modifier** helps us describe how the program's effect varies. The same baseline variable can play both roles. Even in a randomized trial, where severity does not determine assignment, the program may help people with severe symptoms more than those with mild symptoms. A causal diagram alone cannot tell us how large that difference is.
-
-### Aspirin and heart attacks
-
-Use the following **hypothetical risks** to practice interpreting subgroup effects. They are classroom values, with equal numbers of men and women in the target population.
-
-| Group | Risk with aspirin | Risk without aspirin | Risk difference | Risk ratio |
-|:---|---:|---:|---:|---:|
-| Men | 5% | 8% | −3 percentage points | 0.63 |
-| Women | 7% | 7% | 0 percentage points | 1.00 |
-| Overall | 6% | 7.5% | −1.5 percentage points | 0.80 |
-
-The overall risk ratio is $0.06/0.075=0.80$. Applying this ratio to both groups would conceal the different risk changes in the table. What information would you need about sample size and uncertainty to assess a similar pattern in an actual study?
-
-**Choose the effect measure before comparing groups.** Suppose instead that an intervention lowers risk from 20% to 10% in one group and from 4% to 2% in another. Both risks halve. The absolute decreases are 10 and 2 percentage points. Which measure helps a health department estimate the number of events it could prevent per 1,000 people?
-
-## Evaluating subgroup claims
-
-### Which groups did the investigators choose?
-
-Check the protocol. A subgroup chosen before the investigators saw outcomes has a clearer interpretation than one selected because its estimate stood out. Exploring many groups creates more chances to find an apparent difference by accident. Look for results from all planned comparisons and treat new patterns as hypotheses for another study.
-
-### Did the investigators compare the effects?
-
-Suppose the estimated effect has a $p$-value of 0.03 in one subgroup and 0.12 in another. Each test asks whether that subgroup's effect differs from zero. The two groups could have similar estimated effects and very different sample sizes.
-
-To assess effect modification, compare the subgroup effects **with each other**. Ask for the size of the difference and its uncertainty. In the health score example, the difference between subgroup effects is $5-(-5)=10$ points.
-
-### The Table 2 fallacy
-
-A paper may list the treatment coefficient alongside coefficients for age, baseline severity and other adjustment variables. The investigators chose those variables to estimate the treatment effect. Interpreting every coefficient as a causal effect is the **Table 2 fallacy**.
-
-For example, a program might help people with more severe symptoms. That finding could guide whom to offer the program. It does not establish what would happen if we intervened on severity itself. That would require its own causal question and study design.
-
-## Mediation
-
-Now ask how the program could improve health. Suppose it sends appointment reminders that help participants attend follow-up visits. Advice in the messages might also affect health through other routes.
-
-| Question | What to examine |
-|:---|:---|
-| For whom might the effect differ? | Compare program effects across age groups defined before assignment. |
-| Through which pathway might the program work? | Consider whether the program changes attendance and whether attendance changes later health. |
-
-Attendance is a candidate **mediator** $M$ along the pathway $W\rightarrow M\rightarrow Y$. Baseline age precedes assignment, so the program cannot change it.
-
-- The **total effect** compares the program with usual care while allowing attendance to respond to each strategy.
-- A **controlled direct effect** compares the strategies if everyone’s attendance were set to the same specified level.
-- An **indirect effect** asks how outcomes would change through the program’s effect on attendance. We must specify the attendance patterns we want to compare and which program condition we hold fixed.
-
-Randomizing the program leaves attendance up to participants. For example, people who are already recovering may be more likely to attend. Simply adjusting for attendance can block part of the effect and introduce bias. A credible estimate of a mediated effect would require additional assumptions about the causes of attendance and health.
-
-## Checklist item 7
-
-**Could the effect vary across groups, and through which pathways might it operate?** Choose a baseline characteristic and a possible mediator. Check their timing, the evidence for each proposed relationship and the limits of your data.
-
-::: {.project-task}
-**Team project.** Describe a baseline subgroup relevant to your decision and draw one plausible pathway from treatment to outcome. Explain what your data can tell you about each. Assignment 2 asks for conceptual reasoning. You do not need to estimate a mediated effect or fit a subgroup model.
+::: {.readings}
+- [Causal Inference: What If · Chapter 4](https://miguelhernan.org/whatifbook) <span class="citation-info">Hernán and Robins</span>
+- [The Table 2 Fallacy: Presenting and Interpreting Confounder and Modifier Coefficients](https://pmc.ncbi.nlm.nih.gov/articles/PMC3626058/) <span class="citation-info">Westreich and Greenland · 2013</span>
+- [Mediation Analysis: A Practitioner’s Guide](https://doi.org/10.1146/annurev-publhealth-032315-021402) <span class="citation-info">VanderWeele · 2016</span>
 :::
+
+<h2>Tools and assignments</h2>
+
+- [DAGitty diagram editor](https://www.dagitty.net/dags.html)
+- [Assignment 2 · Analysis and interpretation](assignments.html#assignment-2)
+
+::::
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
 **Compare the overall and subgroup effects**
 
-Simulate the health score example with two age groups. Sampling variation makes the estimates differ slightly from the population values. Change the age distribution and check which effects move.
+In this simulated trial, treatment raises the health score by 5 points for younger adults and lowers it by 5 for older adults. Compare the overall average treatment effect (ATE) with the conditional average treatment effects (CATEs) by age group.
 
 ```r
 set.seed(42)

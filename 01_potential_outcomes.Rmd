@@ -1,184 +1,55 @@
 # Foundations of Causal Thinking
 
-If we had unlimited data and a perfectly accurate AI prediction model, would we know which treatment to give a patient?
-
 <!--
 > Slides: [**Module 1**](https://drive.google.com/file/d/1ztcI7--lyO7T5UyXDqWkM7QaJ8okA-c3/view?usp=sharing)
 -->
 
-**Textbook reading.** Hernán and Robins, [*Causal Inference: What If*, Chapter 1](https://miguelhernan.org/whatifbook).
+:::: {.module-links}
 
-**Further reading**
+<h2>Readings</h2>
 
-- [Pearl, J. and Mackenzie, D. (2018) *The Book of Why: The New Science of Cause and Effect*. Basic Books.](https://bayes.cs.ucla.edu/WHY/why-ch1.pdf)
-
-## Course Logistics and Research Incubator
-
-Choose one health decision to study with a team of three or four. Start with the [eight research tracks](research-incubator.html#tracks) and decide who would use your findings. By Week 10, you’ll present a scientific manuscript or a professional decision report.
-
-Use the [weekly schedule](index.html#schedule) to plan your work. The [two assignments](assignments.html) build toward the final project. In Week 5 you’ll submit a study protocol and an individual appraisal. In Week 8 you’ll submit an analysis memo and your own interpretation. Follow the [setup guide](setup.html) to save your work and use the classroom app.
-
-## Why Causal Inference Matters
-
-George Washington died in 1799 after his physicians treated him with bloodletting. Did the treatment harm him? We know what happened after treatment. We have no record of what would have happened to the same patient, with the same illness, without bloodletting.
-
-Two historical comparisons show how physicians tried to address that problem.
-
-- **Scurvy at sea.** In 1747, James Lind divided 12 sailors with scurvy into six pairs. Each pair received a different treatment under similar conditions. The pair given citrus fruit improved markedly. What does this comparison add to a report about a single sailor?
-- **Childbed fever.** In Vienna, maternal mortality was higher in the doctors’ clinic than in the midwives’ clinic. In 1847, Ignaz Semmelweis introduced chlorine handwashing in the doctors’ clinic. By 1848, the two clinics had similar mortality rates. What else might have changed over time?
-
-A causal argument needs a reason to believe the comparison tells us what would have happened under the alternative.
-
-## Association vs. Causation
-
-A hospital is considering a standardized reminder program for patients eligible for follow-up at discharge. The same records can prompt three different questions.
-
-| Question | What would we learn? |
-|:---|:---|
-| Descriptive | What proportion of eligible patients completed a visit within 30 days? |
-| Predictive | Which patients are most likely to miss the visit? |
-| Causal | How would completion change if the hospital offered reminders to everyone eligible instead of providing usual care? |
-
-The third question helps the hospital decide whether to offer the program. A strong predictor of missed visits may tell us very little about who would respond to a reminder.
-
-An **association** describes how outcomes differ between observed groups. Several mechanisms can produce an association even when the exposure has no causal effect.
-
-- **Confounding.** Heat increases both ice cream sales and swimming, which creates more opportunities for drowning. In a study of coffee and lung cancer, smoking could influence both coffee consumption and cancer risk.
-- **Reverse causation.** People with respiratory illness may exercise less. In this case illness changes activity.
-- **Chance.** Even unrelated variables can appear associated in a particular sample.
-
-### Simpson’s paradox
-
-Compare the overall mortality rates in this simulated pneumonia study. Which treatment would you choose? Now compare patients with the same severity at admission.
-
-| Severity at admission | Mortality with A | Mortality with B |
-|:---|---:|---:|
-| Mild | 13.6% | 12.0% |
-| Severe | 38.0% | 20.4% |
-| **Overall** | **15.3%** | **19.6%** |
-
-Treatment B has lower observed mortality in both severity groups. Yet its overall mortality is higher. About 7% of patients receiving A had severe pneumonia, compared with about 91% receiving B. The overall rates give different weights to severe cases. What would we need to assume to interpret the differences within severity groups as causal effects?
-
-## Counterfactuals and Potential Outcomes
-
-Suppose your headache intensity falls from 75 to 25 on a 100-point scale after you take aspirin. How much of that improvement did aspirin cause?
-
-| Intensity at the same later time without aspirin | Intensity with aspirin | Effect of aspirin |
-|---:|---:|---:|
-| 75 | 25 | −50 points |
-| 25 | 25 | 0 points |
-
-Both scenarios fit what you observed. The missing value is the intensity **at the later time** had you skipped aspirin. Your earlier reading of 75 cannot tell you that value.
-
-Write $W=1$ for taking aspirin and $W=0$ for skipping it. The **potential outcomes** $Y(1)$ and $Y(0)$ are the two later intensities. The individual causal effect is $Y(1)-Y(0)$. Under consistency, we observe
-
-$$Y = W Y(1) + (1-W)Y(0).$$
-
-When $W=1$, we see $Y(1)$ and the counterfactual $Y(0)$ is missing. When $W=0$, the reverse holds. We only observe one potential outcome per person for this decision. This is the fundamental problem of causal inference.
-
-## Causal Estimands
-
-An **estimand** is the quantity we want to learn. An **estimator** is the rule we apply to the data. An **estimate** is the number the rule produces. Start with the estimand so that the analysis answers the right question.
-
-The average treatment effect (ATE) compares the same population under two strategies.
-
-$$\mathrm{ATE} = E[Y(1)-Y(0)] = E[Y(1)]-E[Y(0)].$$
-
-### Four patients and a reminder program
-
-Let $W=1$ mean the hospital offers the reminder program and $W=0$ mean usual care. A completed visit within 30 days counts as $Y=1$. For this exercise we supply both potential outcomes. Take two minutes to calculate each patient’s effect and then the average.
-
-| Patient | Usual care $Y(0)$ | Reminder offer $Y(1)$ |
-|:---|---:|---:|
-| 1 | 0 | 1 |
-| 2 | 0 | 1 |
-| 3 | 1 | 1 |
-| 4 | 1 | 0 |
-
-The effects are $+1,+1,0,-1$. Three of four patients would complete follow-up under the offer, compared with two of four under usual care.
-
-- The **risk difference** is $0.75-0.50=0.25$, an increase of **25 percentage points**.
-- The **risk ratio** is $0.75/0.50=1.5$, a **50% relative increase**.
-
-A positive average can coexist with a negative individual effect. If the decision concerns only patients who received the offer, the target is the **average treatment effect on the treated** (ATT), $E[Y(1)-Y(0)\mid W=1]$. For a subgroup defined by baseline characteristics, such as patients over 65, the target is a **conditional average treatment effect** (CATE), $E[Y(1)-Y(0)\mid X=x]$.
-
-### When the observed difference has the wrong sign
-
-Consider six women in a hypothetical study of hormone replacement therapy (HRT). The numbers are invented risk scores on a 0–100 scale. Only the first three women receive HRT.
-
-| Woman | Without HRT $Y(0)$ | With HRT $Y(1)$ | Observed score |
-|:---|---:|---:|---:|
-| 1 | 5 | 8 | 8 |
-| 2 | 8 | 10 | 10 |
-| 3 | 6 | 9 | 9 |
-| 4 | 15 | 18 | 15 |
-| 5 | 12 | 14 | 12 |
-| 6 | 18 | 21 | 18 |
-
-Looking only at the observed column, women receiving HRT average 9 points and the others average 15. The crude difference is **−6 points**. But HRT raises the score for every woman in this example. Comparing both strategies for all six gives an ATE of $(80-64)/6$, about **+2.7 points**.
-
-The women who chose HRT would have had lower scores even without treatment. The crude comparison mixes that baseline difference with the treatment effect.
-
-## From Data to Causal Conclusions
-
-We can calculate $E[Y\mid W=1]-E[Y\mid W=0]$ from observed groups. To interpret it as $E[Y(1)]-E[Y(0)]$, we need to explain why those groups provide a fair comparison. A larger sample can give us a more precise answer to the wrong question.
-
-Return to the hospital. In a randomized trial, the hospital assigns the reminder offer by chance. In routine care, staff may target patients they expect to miss visits. A lower completion rate among patients who received the offer could then reflect the very reason staff selected them.
-
-For an observational comparison, consider four assumptions.
-
-| Assumption | What it means for the reminder program |
-|:---|:---|
-| Unconfoundedness | Among patients with the same relevant baseline characteristics, who gets the offer is unrelated to their potential outcomes. What did staff know that the records omit? |
-| Positivity | Each relevant patient profile has a chance of receiving either strategy. Does one clinic always offer reminders? |
-| Consistency | We define the offer clearly enough that the observed outcome corresponds to the assigned strategy. Are clinics delivering the same program? |
-| No interference | One patient’s offer does not affect another patient’s outcome. Could reminders fill the available appointments? |
-
-**Identification** asks whether the design and assumptions let us express the causal effect using observable quantities. **Estimation** uses sample data to calculate that quantity and assess uncertainty. We can then ask how sensitive the conclusion is to departures from our assumptions.
-
-## From the Causal Checklist to Your Project
-
-> **Checklist item 1. Is the causal question well-defined?**
-
-For the hospital, ask how the proportion completing follow-up within 30 days would change if all eligible patients received a standardized reminder offer at discharge compared with usual care. This specifies who enters the study, when follow-up starts, the two strategies, the outcome and the effect measure.
-
-### A county-level question about wildfire smoke
-
-A health department sees more asthma admissions in counties with more wildfire smoke. Where might additional respiratory care be needed? Open the [wildfire smoke study brief](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) and identify what a single row tells you.
-
-- **Population and unit.** The classroom file contains 3,104 US counties. Each row describes one county.
-- **Exposure.** The 2018 annual mean concentration of wildfire-attributable PM₂.₅ was at least 0.5 µg/m³ in 1,325 counties and below 0.5 µg/m³ in 1,779.
-- **Outcome.** The 2019 asthma inpatient discharge rate per 1,000 eligible fee-for-service Medicare beneficiaries.
-- **Target.** How would the average county discharge rate change under two specified smoke exposure scenarios? Could the effect vary with baseline county poverty?
-
-The two categories summarize the data. A causal question also needs to describe what changes the smoke exposure within each scenario. A county-year comparison cannot isolate the effect of a single smoke day on one person.
-
-The [air pollution and maternal health examples](research-incubator.html#pm25) use **total PM₂.₅** above 9 versus at or below 9 µg/m³. The wildfire measure includes only the fraction attributed to smoke.
-
-### Workshop
-
-::: {.project-task}
-**Team project.** Draft a question and a tentative ATE. Name the decision and who will use the answer.
-
-1. **10 minutes.** Choose a track. Read its study brief and data dictionary, then identify the unit of analysis.
-2. **15 minutes.** Write down the population, exposure, comparison, outcome, timing and effect measure.
-3. **10 minutes.** Exchange drafts with another team. Ask them to restate your comparison. Revise anything they found unclear.
-4. **5 minutes.** Two or three teams share their question and one alternative explanation for the association.
-
-Save your question. The diagram and analysis come later. Bring one relevant study, its citation and its research question to the next class.
+::: {.readings}
+- [Causal Inference: What If · Chapter 1](https://miguelhernan.org/whatifbook) <span class="citation-info">Hernán and Robins</span>
+- [The Book of Why · Chapter 1](https://bayes.cs.ucla.edu/WHY/why-ch1.pdf) <span class="citation-info">Pearl and Mackenzie · 2018</span>
 :::
 
-## Summary
+<h2>Project resources</h2>
 
-Would perfect prediction tell us which treatment to give? Even if we knew exactly who would miss a visit under usual care, we would still need to know how the reminder changes that outcome. The study design determines whether the data can answer that second question.
+- [Research tracks and datasets](research-incubator.html#tracks)
+- [Wildfire smoke and respiratory health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke)
+- [Causal credibility checklist](the-complete-causal-credibility-checklist.html)
 
-Next, [randomized controlled trials](randomized-controlled-trials.html) introduce two questions. How was treatment assigned? Is the comparison fair?
+::::
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
-These examples reproduce the calculations above using base R. Run each block on its own.
+Run these examples independently in base R.
 
-**Simpson’s paradox.** Compare death rates within rows and then combine the counts. Which patients contribute most to each column?
+**Perfect prediction and treatment choice**
+
+A model predicts all four observed symptom scores exactly. Lower scores are better. The function fills in the missing scores under two different assumptions about treatment. Compare prediction error and the average treatment effect (ATE) in the two scenarios.
+
+```r
+treated <- c(0, 0, 1, 1)
+observed <- c(4, 7, 5, 3)
+predicted <- c(4, 7, 5, 3)
+
+compare <- function(effect) {
+  # Hold observed scores fixed and vary the unobserved alternatives.
+  y0 <- observed - treated * effect
+  y1 <- y0 + effect
+  seen <- ifelse(treated == 1, y1, y0)
+  stopifnot(all(seen == observed))
+  c(prediction_error = mean(abs(predicted - seen)),
+    ATE = mean(y1 - y0))
+}
+
+rbind(benefit = compare(-2), harm = compare(2))
+```
+
+Both rows give zero prediction error. In the first, treatment lowers symptoms by 2 points. In the second, it raises them by 2. The observed scores alone cannot distinguish the two scenarios.
+
+**Simpson’s paradox.** Rows represent mild and severe pneumonia. Columns represent treatments A and B. Compare the mortality rates within each row and then overall.
 
 ```r
 patients <- cbind(A = c(1400, 100), B = c(50, 500))
@@ -188,7 +59,7 @@ rownames(rates) <- c("Mild", "Severe", "Overall")
 round(100 * rates, 1)
 ```
 
-**Aspirin.** Keep the observed later score fixed and change only the counterfactual.
+**Aspirin.** A patient’s headache intensity after aspirin is 25 out of 100. Calculate the effect under two hypothetical scores at the same time without aspirin.
 
 ```r
 with_aspirin <- 25
@@ -196,7 +67,7 @@ without_aspirin <- c(75, 25)
 with_aspirin - without_aspirin
 ```
 
-**Follow-up reminders.** Compute the four individual effects, the risk difference and the risk ratio.
+**Follow-up reminders.** For four hypothetical patients, 1 indicates a completed visit within 30 days. Compare usual care with a reminder offer using the risk difference and risk ratio.
 
 ```r
 usual <- c(0, 0, 1, 1)
@@ -206,7 +77,7 @@ mean(offer - usual)
 mean(offer) / mean(usual)
 ```
 
-**HRT.** Compare the observed groups, then use the complete hypothetical table to calculate the ATE.
+**Hormone replacement therapy.** In this hypothetical study, the first three women receive treatment. Compare their observed risk scores with those of the remaining women. Then calculate the ATE using both potential outcomes for all six.
 
 ```r
 y0 <- c(5, 8, 6, 15, 12, 18)

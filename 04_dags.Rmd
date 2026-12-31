@@ -1,118 +1,31 @@
 # Introduction to Causal Diagrams (DAGs)
 
-Which variables should you adjust for, and when could adjustment make a comparison worse?
-
 <!--
 > Slides: [**Module 4**](https://drive.google.com/file/d/1WfyQKvDmspv8tzkBSCFV4KoPxP-cSSb5/view?usp=sharing)
 -->
 
-**Textbook reading.** Hernán and Robins, [*Causal Inference: What If*, Chapters 6–7](https://miguelhernan.org/whatifbook).
+:::: {.module-links}
 
-**Further reading**
+<h2>Readings</h2>
 
-- Greenland, Pearl, and Robins (1999), [Causal Diagrams for Epidemiologic Research](https://journals.lww.com/epidem/abstract/1999/01000/causal_diagrams_for_epidemiologic_research.8.aspx).
-- Elwert (2013), [Graphical Causal Models](https://link.springer.com/chapter/10.1007/978-94-007-6094-3_13).
-
-## What is a DAG?
-
-Module 3 asked whether a common cause could explain an association. How do we decide which variables to adjust for? A **directed acyclic graph** (DAG) makes the assumptions behind that decision visible.
-
-Each node represents a variable. An arrow represents a possible direct causal effect relative to the other variables in the graph. A missing arrow rules out that direct effect under the proposed model. The graph is acyclic because following arrows forward can never bring you back to your starting point. It leaves the sign, magnitude and functional form of each effect unspecified.
-
-A **parent** points directly to a **child**. Following arrows forward takes you from an **ancestor** to a **descendant**. A **path** connects nodes regardless of arrow direction. A **directed path** follows every arrow forward.
-
-**Draw the smoking and lung cancer example.** Suppose socioeconomic status (SES) influences smoking and lung cancer risk. Suppose smoking affects lung cancer through exposure to tar. Trace both paths from smoking to cancer.
-
-- **Smoking → Tar → Lung cancer** is a causal path. To estimate the total effect, keep this path open.
-- **Smoking ← SES → Lung cancer** is a backdoor path. Comparing people within levels of SES blocks this path.
-
-These are the assumptions of a simplified graph. What additional common causes would you consider before using this adjustment set in a study?
-
-## Three types of paths
-
-We **condition** on a variable when we restrict a sample to one of its levels, stratify on it or otherwise account for it in an analysis. The position of a variable on a path determines what conditioning does.
-
-| Structure | Path | What happens if we condition on $B$? |
-|:---|:---|:---|
-| Chain | $A \to B \to C$ | We block the path through the mediator. |
-| Fork | $A \leftarrow B \to C$ | We block the path through the common cause. |
-| Collider | $A \to B \leftarrow C$ | We open a path through the common effect. |
-
-**Chain.** In the smoking example, adjusting for tar would block the part of the effect that operates through tar.
-
-**Fork.** In the path **Exercise ← Age → Heart disease**, comparing people of the same age removes the association due to this particular common cause. Other paths could remain open.
-
-**Collider.** Imagine that either talent or beauty increases the chance of fame. Among people selected for fame, knowing that someone has less of one trait can make a high value of the other more likely. Selection can create an association even if the two traits were independent in the full population.
-
-**Berkson’s bias.** Suppose flu and hip fracture are independent in the population and either can lead to hospital admission. The path is **Flu → Hospitalization ← Hip fracture**. Among admitted patients, people without flu may be more likely to have a hip fracture because something else brought them to the hospital. An apparent protective association in this sample can arise entirely from the admission rule.
-
-## D-separation
-
-A set of variables $S$ **blocks** a path if either condition holds.
-
-1. A noncollider on the path is in $S$.
-2. A collider on the path is outside $S$ and none of its descendants is in $S$.
-
-Two nodes are **d-separated** given $S$ when every path between them is blocked. Under the graph’s assumptions, this implies conditional independence. If a path remains open, an association is possible.
-
-**Worked example.** Let $W$ denote treatment and $Y$ the outcome. Trace the three paths below. The baseline variable $Z$ is a common cause, $M$ is a mediator and $C$ is a common effect.
-
-| Path | No adjustment | Adjust for $Z$ | Adjust for $Z$ and $M$ |
-|:---|:---|:---|:---|
-| $W \to M \to Y$ | Open | Open | Blocked |
-| $W \leftarrow Z \to Y$ | Open | Blocked | Blocked |
-| $W \to C \leftarrow Y$ | Blocked | Blocked | Blocked |
-
-Conditioning on $Z$ leaves $W$ and $Y$ connected through $M$. That is the path we want to keep open for the total effect. Adding $M$ would block it too.
-
-**Practice.** Start with $W \to M \to Y$. Add arrows from $X_1$ to both $W$ and $M$, and from $X_2$ to both $M$ and $Y$. Compare no adjustment, $X_1$ alone, $X_2$ alone and both together. Which choices block $W \leftarrow X_1 \to M \to Y$? What keeps $W \leftarrow X_1 \to M \leftarrow X_2 \to Y$ closed when you leave $M$ and its descendants unconditioned?
-
-## The backdoor criterion
-
-A **backdoor path** starts with an arrow pointing into treatment. A sufficient rule for identifying the total effect by adjustment is to choose a set $S$ that satisfies two conditions.
-
-1. No member of $S$ is a descendant of $W$.
-2. Conditioning on $S$ blocks every backdoor path from $W$ to $Y$.
-
-Under the assumed graph, consistency and positivity, we can use the adjustment formula from Module 3. For binary treatment and discrete $S$,
-
-$$
-\text{ATE} = \sum_s \{ E[Y \mid W = 1, S = s] - E[Y \mid W = 0, S = s] \} \Pr(S = s).
-$$
-
-**Three common adjustment mistakes**
-
-- Leaving out $Z$ in $W \leftarrow Z \to Y$ leaves a backdoor path open.
-- Adding $M$ in $W \to M \to Y$ blocks the effect through the mediator.
-- Adding $C$ in $W \to C \leftarrow Y$ opens a path that was closed.
-
-**Can more than one set work?** Replace the fork in the worked example with $W \leftarrow Z_1 \to Z_2 \to Y$. Keep the paths through $M$ and $C$ unchanged. Adjusting for $Z_1$ alone or $Z_2$ alone blocks the only backdoor path. Adjusting for both also works. Each single-variable set is minimal.
-
-## Checklist item 5. Are the right variables being adjusted for?
-
-**Physical activity and depression.** A study adjusts for age, sex, income, body mass index (BMI) and chronic disease. Ask when the investigators measured each variable. Age, sex and income could influence both activity and depression. BMI before the activity period might also be a common cause. BMI measured afterward could lie on the pathway from activity to depression. Make the same argument for chronic disease. The timing changes which arrows are plausible.
-
-**Draw the childhood asthma example.** In [DAGitty](https://www.dagitty.net/dags.html), mark air pollution exposure as $W$ and childhood asthma diagnosis as $Y$. Add the following arrows to represent one possible causal model.
-
-| Proposed path | Consequence for estimating the total effect |
-|:---|:---|
-| Pollution ← SES → Asthma | Adjust for baseline socioeconomic status. |
-| Pollution ← Location → Asthma | Adjust for baseline location as well. |
-| Pollution → Lung inflammation → Asthma | Leave the pathway through inflammation open. |
-| Pollution → Hospital visit ← Asthma | Avoid restricting the study to children with a hospital visit. |
-| Genetics → Asthma | This arrow alone creates no backdoor path from pollution. |
-
-Compare your proposed adjustment set with DAGitty’s suggestions. If a teammate disagrees about an arrow, redraw the graph and check whether the adjustment set changes. The diagram describes a proposed study and makes no claim about the size of the effect.
-
-::: {.project-task}
-**Team project.** Draft your DAG and protocol for Assignment 1. Mark the exposure, outcome, and unmeasured causes. Explain which paths your proposed adjustment set blocks, which it leaves open, and how the data support each choice. Save the diagram with the protocol.
+::: {.readings}
+- [Causal Inference: What If · Chapters 6–7](https://miguelhernan.org/whatifbook) <span class="citation-info">Hernán and Robins</span>
+- [Causal Diagrams for Epidemiologic Research](https://pubmed.ncbi.nlm.nih.gov/9888278/) <span class="citation-info">Greenland, Pearl and Robins · 1999</span>
+- [Graphical Causal Models](https://link.springer.com/chapter/10.1007/978-94-007-6094-3_13) <span class="citation-info">Elwert · 2013</span>
 :::
+
+<h2>Tools and assignments</h2>
+
+- [DAGitty diagram editor](https://www.dagitty.net/dags.html)
+- [Assignment 1 · Study protocol and appraisal](assignments.html#assignment-1)
+
+::::
 
 <details class="r-lab"><summary>Optional R programming</summary>
 
 **Drawing the smoking and lung cancer graph**
 
-Draw the same two paths as in the opening example.
+Suppose socioeconomic status (SES) affects both smoking and lung cancer risk, while smoking affects risk through tar exposure. Which path should stay open when estimating the total effect of smoking?
 
 ```r
 library(igraph)
@@ -126,7 +39,7 @@ plot(g, layout = layout_in_circle(g), vertex.size = 32,
 
 **Drawing the three paths**
 
-For each graph, identify the middle node and predict what conditioning on it does.
+Compare a chain, a fork and a collider. In each graph, would conditioning on the middle node open or block the path between the other two variables?
 
 ```r
 library(igraph)
@@ -176,7 +89,7 @@ Restricting the sample to high scores can induce a negative association. A high 
 
 **Checking the open paths**
 
-Compare the correlations before and after adjusting for $Z$, then for both $Z$ and $M$.
+Treatment $W$ and outcome $Y$ share a common cause $Z$. The effect of $W$ passes through mediator $M$. Compare the correlations before adjustment, after adjusting for $Z$, and after adjusting for both $Z$ and $M$.
 
 ```r
 set.seed(235)
@@ -208,7 +121,7 @@ The last residual correlation should be close to zero in this linear Gaussian ex
 
 **Comparing three adjustment sets**
 
-The total effect of a one-unit increase in $W$ is $0.8 \times 0.6 = 0.48$ in this example. Compare the three slopes with that value.
+Treatment $W$ affects outcome $Y$ through mediator $M$, and $Z$ confounds the comparison. The total effect of a one-unit increase in $W$ is $0.8 \times 0.6 = 0.48$ in this example. Compare the three slopes with that value.
 
 ```r
 library(ggplot2)
@@ -260,7 +173,7 @@ The crude model leaves the path through $Z$ open. Adding $Z$ addresses that path
 
 **Drawing the air pollution and asthma graph**
 
-Compare these arrows with your DAGitty model.
+Suppose socioeconomic status (SES) and location each affect pollution exposure and childhood asthma risk. Which variables would you adjust for to estimate the total effect of pollution? Trace the paths through lung inflammation and hospital visits before deciding.
 
 ```r
 library(igraph)
