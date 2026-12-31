@@ -8,14 +8,29 @@ Each track links to the study brief, readings, variable definitions and research
 
 | Track | Starting question | Data |
 |:---|:---|:---|
-| [Air pollution and healthcare use](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution) | How does hospital use vary with long-term fine particle exposure? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv){aria-label="Open the Air pollution and healthcare use CSV on GitHub"} |
-| [Wildfire smoke and respiratory health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) | Do counties with more wildfire smoke have more respiratory hospitalizations the following year? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv){aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub"} |
+| [Air pollution and healthcare use](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution) | How do 2019 emergency department visit rates differ between counties above and at or below 9 µg/m³ of total PM₂.₅ in 2018? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv){aria-label="Open the Air pollution and healthcare use CSV on GitHub"} |
+| [Wildfire smoke and respiratory health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) | How do 2019 asthma inpatient discharge rates differ with 2018 wildfire smoke exposure? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv){aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub"} |
 | [Extreme heat and health disparities](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/03-extreme-heat) | How does the burden of extreme heat relate to hospital use across counties? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/03-extreme-heat/no_code.csv){aria-label="Open the Extreme heat and health disparities CSV on GitHub"} |
-| [Environmental exposures and maternal health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health) | How does the percentage of preterm births vary across county pollution levels? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv){aria-label="Open the Environmental exposures and maternal health CSV on GitHub"} |
+| [Environmental exposures and maternal health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health) | How does the percentage of preterm births in 2019 vary with county PM₂.₅ exposure in 2018? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv){aria-label="Open the Environmental exposures and maternal health CSV on GitHub"} |
 | [Healthcare access and preventable hospital stays](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access) | Do counties with fewer primary care providers have more preventable hospital stays? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv){aria-label="Open the Healthcare access and preventable hospital stays CSV on GitHub"} |
 | [Camden care coordination](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/06-camden-hotspotting) | Did offering intensive care coordination reduce readmissions within 180 days? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/06-camden-hotspotting/no_code.csv){aria-label="Open the Camden care coordination CSV on GitHub"} |
 | [Smoking cessation incentives](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/07-smoking-cessation) | Did offering a commitment savings account increase verified smoking cessation after a year? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv){aria-label="Open the Smoking cessation incentives CSV on GitHub"} |
 | [Personalized medicine (SUPPORT)](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/08-personalized-medicine) | How did 30-day mortality differ among critically ill older adults who did and did not undergo right-heart catheterization? | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv){aria-label="Open the Personalized medicine (SUPPORT) CSV on GitHub"} |
+
+## Comparing counties by PM₂.₅ exposure {- #pm25}
+
+For Tracks 1 and 4, use the modeled **2018 annual mean total PM₂.₅** for each county. The variable `pm25_mean_gt9` equals 1 above 9 µg/m³ and 0 at or below 9 µg/m³. A value of exactly 9 belongs in the comparison group.
+
+| Classroom file | Above 9 µg/m³ | At or below 9 µg/m³ | 2019 outcome |
+|:---|---:|---:|:---|
+| 1. Air pollution and healthcare use | 51 | 3,051 | Emergency department visits per 1,000 Original Medicare beneficiaries |
+| 4. Maternal health | 27 | 547 | Percentage of births before 37 completed weeks among births with known gestational status |
+
+**Check overlap before estimating an effect.** Only a few counties are above 9. If you group counties by baseline poverty, do you still have counties on both sides of the cutoff in each group?
+
+The [EPA primary annual PM₂.₅ standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) is 9.0 µg/m³, averaged over three years. We use that level for a single year of modeled county data. This comparison cannot establish regulatory attainment or a safe exposure level.
+
+**Track 2 measures wildfire smoke separately.** Its exposure includes only PM₂.₅ attributed to wildfires. The classroom file compares counties at or above 0.5 µg/m³ of wildfire PM₂.₅ with those below 0.5 µg/m³.
 
 ## From a question to a study {- #study-design}
 

@@ -100,9 +100,9 @@ def pm(source):
     assert d.pm25_lag1_exposure_year.eq(2018).all() and d[['ses_reference_year','baseline_year','baseline_weather_year']].eq(2016).all().all()
     d.loc[~d.ed_check.eq(True),outcomes[0]]=np.nan
     d.loc[~d.inpatient_check.eq(True),outcomes[1]]=np.nan
-    d['pm25_mean_gt7']=binary(d.pm25_lag1_ug_m3,lambda v:v>7)
-    publish(source,'01-air-pollution',d,'pm25_mean_gt7',outcomes[0],CANDIDATES,[NATIONAL],
-      '2018 GL03 PM2.5 and 2019 Medicare utilization; baseline cutoff 2016; >7 ug/m3 is illustrative, not a regulatory standard.')
+    d['pm25_mean_gt9']=binary(d.pm25_lag1_ug_m3,lambda v:v>9)
+    publish(source,'01-air-pollution',d,'pm25_mean_gt9',outcomes[0],CANDIDATES,[NATIONAL],
+      '2019 Medicare utilization; baseline cutoff 2016. 2018 modeled annual county mean total PM2.5 >9 vs <=9 ug/m3. The cutoff references the current EPA primary annual level. A single modeled year cannot determine attainment.')
 
 def maternal(source):
     timing=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year','maternal_reference_year']
@@ -117,10 +117,10 @@ def maternal(source):
     h=read(source,CLIMATE,['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days'],2018,'exposure_year')
     d=d.merge(h,on='county_fips',validate='one_to_one',how='left')
     assert d.heat_tmax_rel95_days.notna().all()
-    d['pm25_mean_gt7']=binary(d.pm25_lag1_ug_m3,lambda v:v>7)
+    d['pm25_mean_gt9']=binary(d.pm25_lag1_ug_m3,lambda v:v>9)
     d['heat_rel95_ge15']=binary(d.heat_tmax_rel95_days,lambda v:v>=15)
-    publish(source,'04-maternal-health',d,'pm25_mean_gt7','preterm_birth_pct',covars,[BIRTHS,CLIMATE],
-        '2018 annual exposures and 2019 births in the 574 named counties in source; baseline cutoff 2016; no individual gestational exposure.')
+    publish(source,'04-maternal-health',d,'pm25_mean_gt9','preterm_birth_pct',covars,[BIRTHS,CLIMATE],
+        '2019 births in 574 named counties; baseline cutoff 2016; no individual gestational exposure. 2018 modeled annual county mean total PM2.5 >9 vs <=9 ug/m3. The cutoff references the current EPA primary annual level. A single modeled year cannot determine attainment.')
 
 def access(source):
     covars=SES+DEM+['uninsured_under65_pct','unemployment_pct']

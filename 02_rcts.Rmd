@@ -10,31 +10,131 @@ If a lottery gives people the opportunity to apply for health insurance, what ca
 
 **Further reading**
 
-- Medical Research Council. (1948) "Streptomycin Treatment of Pulmonary Tuberculosis." *BMJ*, 2(4582):769–782.
-- Finkelstein A, et al. (2012) "The Oregon Health Insurance Experiment: Evidence from the First Year." *QJE*, 127(3):1057–1106.
+- Medical Research Council. (1948) [Streptomycin Treatment of Pulmonary Tuberculosis](https://doi.org/10.1136/bmj.2.4582.769). *BMJ*, 2(4582):769–782.
+- Finkelstein A, et al. (2012) [The Oregon Health Insurance Experiment: Evidence from the First Year](https://www.nber.org/papers/w17190). *QJE*, 127(3):1057–1106.
 
-## Review: The Selection Bias Problem
+## When comparisons go wrong
 
-Patients with high blood pressure may be more likely to receive medication. They may also have higher blood pressure at follow-up even if the drug helps. A comparison based on who took the drug can mix the effect of treatment with differences in the patients’ starting risks.
+In the pneumonia example, patients with severe disease were more likely to receive treatment B. The death rate was higher in the group that received B, even though it was lower within each severity group. How could we design a study so that severity plays no role in deciding who receives B?
 
-> **Checklist item 2. How was treatment assigned?** Find the rule that determined who received each assignment. Was it a random draw, a clinician’s decision or a patient’s choice?
->
-> **Checklist item 3. Is the comparison fair?** Consider baseline differences, how the groups were followed and whose outcomes are missing.
+## Checklist item 2. How was treatment assigned?
 
-### Quick Demonstration: Confounded vs. Randomized Assignment
+Find the rule that placed each person in a group. A study can have a comparison group even when nobody randomized treatment.
 
-Consider the same 2,000 hypothetical patients under two different assignment rules. In this example the drug lowers every patient’s systolic blood pressure by 10 mmHg. Only the assignment rule changes.
+| Assignment rule | Example | What should you check? |
+|:---|:---|:---|
+| Researchers randomize | A trial assigns a drug or placebo by chance. | Could anyone foresee the next assignment when deciding whom to enroll? |
+| An external rule determines access | A lottery allocates places, or a score determines eligibility. | Was the lottery fair? For a cutoff, could people manipulate their score, or did another policy change at the same threshold? |
+| Patients or clinicians choose | A clinician reserves treatment B for patients with severe pneumonia. | Which factors influence both the choice and the outcome? |
 
-| Assignment rule | Observed difference in means, drug minus control |
-|:----------------|------------------------------------------------:|
-| Older patients and those with higher blood pressure are more likely to receive the drug | −3.62 mmHg |
-| Each patient has an independent 50% chance of receiving the drug | −9.93 mmHg |
+An external rule can create a **natural experiment**. A lottery can genuinely randomize an offer. A study comparing people just above and below a cutoff needs a separate argument that they would otherwise have had similar outcomes.
 
-The first comparison understates the effect because the people who received the drug started at higher risk. With a coin flip, either group can still have higher baseline blood pressure by chance. Repeating the random assignment would average out those differences.
+### The 1948 streptomycin trial
 
-<details class="r-lab"><summary>Optional R programming · Two assignment rules</summary>
+The [Medical Research Council](https://doi.org/10.1136/bmj.2.4582.769) compared streptomycin plus bed rest with bed rest alone in patients with pulmonary tuberculosis. A central office opened a numbered, sealed envelope only after the study accepted a patient. The random sequence determined the assignment. The envelope kept it hidden during enrollment.
 
-Compare the estimates, then change the seed to see how much they vary.
+| Assigned treatment | Deaths within six months | Risk |
+|:---|---:|---:|
+| Streptomycin plus bed rest | 4 of 55 | 7.3% |
+| Bed rest alone | 14 of 52 | 26.9% |
+
+The estimated difference was **−19.7 percentage points**, using the unrounded risks. Why would the comparison be harder to interpret if admitting physicians could see the next assignment?
+
+## Checklist item 3. Is the comparison fair?
+
+Imagine giving everyone bed rest alone. Would the two groups have had similar outcomes on average? Now imagine giving both groups streptomycin as well. **Exchangeability** means that assignment provides no information about the potential outcomes under either alternative. Under simple random assignment,
+
+$$\{Y(0),Y(1)\}\perp W.$$
+
+Randomization leaves one potential outcome unobserved for each patient. It lets us learn about the missing group averages from the outcomes of other patients.
+
+### From exchangeability to identification
+
+Let $W$ denote assignment and $Y^{obs}$ the observed outcome. If both assignments are possible and the observed outcome equals the potential outcome under the assigned strategy, then
+
+$$
+\begin{aligned}
+E[Y^{obs}\mid W=1]-E[Y^{obs}\mid W=0]
+&=E[Y(1)\mid W=1]-E[Y(0)\mid W=0]\\
+&=E[Y(1)]-E[Y(0)]\\
+&=\mathrm{ATE}.
+\end{aligned}
+$$
+
+The first equality uses consistency. The second uses exchangeability. In an observational comparison, the difference in observed means can instead include **selection bias**. Under consistency, it equals the average treatment effect among those treated (ATT) plus
+
+$$E[Y(0)\mid W=1]-E[Y(0)\mid W=0].$$
+
+That term measures how much the groups would have differed even if neither had received treatment. In the pneumonia study, baseline severity $X$ could create the path $W\leftarrow X\rightarrow Y$. A coin flip removes the arrow from severity to assignment.
+
+### Reading Table 1
+
+Randomization balances baseline characteristics **in expectation**. In any one trial, some differences arise by chance. In Table 1 of a paper, compare the strongest predictors of the outcome across groups. Then read how the investigators generated and concealed the assignments. Similar baseline means alone cannot establish that allocation was random.
+
+## Estimating causal effects in a trial
+
+### An eight-patient example
+
+In this classroom trial, four patients receive the drug and four receive placebo. Calculate each group's mean follow-up systolic blood pressure before looking at the difference.
+
+| Assignment | Blood pressure readings (mmHg) | Mean (mmHg) |
+|:---|:---|---:|
+| Drug ($W=1$) | 120, 118, 125, 115 | 119.50 |
+| Placebo ($W=0$) | 145, 140, 138, 142 | 141.25 |
+
+$$\widehat{\mathrm{ATE}}=\bar{Y}_1-\bar{Y}_0=119.50-141.25=-21.75\ \text{mmHg}.$$
+
+The drug group averaged 21.75 mmHg less than the placebo group. The estimate describes an average difference across groups. How much could it change if the same eight people drew new assignments?
+
+### Confidence intervals and clinical importance
+
+For a simple comparison of independent groups of sizes $N_1$ and $N_0$ with sample standard deviations $s_1$ and $s_0$, the estimated standard error is
+
+$$\widehat{\mathrm{SE}}=\sqrt{s_1^2/N_1+s_0^2/N_0}.$$
+
+In large samples, an approximate 95% confidence interval is $\widehat{\mathrm{ATE}}\pm1.96\,\widehat{\mathrm{SE}}$. With only four patients per arm, that approximation can be unreliable.
+
+Read the interval twice. First ask whether it includes zero. Then ask whether it includes changes large enough to matter to patients. A precise estimate can describe a very small benefit. A wide interval can include both no effect and a meaningful benefit.
+
+### Repeating the experiment
+
+In a simulated trial of 2,000 people, suppose the drug lowers everyone's three-month systolic blood pressure by 10 mmHg. Each person has a 50% chance of receiving it. Repeated assignments give estimates centered on −10 mmHg. This is what **unbiased** means. A single trial can still miss the target.
+
+## What can go wrong in a randomized trial?
+
+Some questions cannot be studied by assigning the exposure. For example, researchers could randomize an offer of help to quit smoking, but deliberately assigning people to start smoking would expose them to harm. Rare outcomes and long follow-up can also make a trial impractical.
+
+Even a well-conducted random draw protects only the initial assignment. Use a trial's **CONSORT flow diagram** to trace how many people entered, received their assigned treatment, completed follow-up and contributed to the analysis.
+
+- **Nonadherence and contamination.** Did some people decline treatment or obtain it in the control arm? Consider what the original assignment still tells us.
+- **Loss to follow-up.** Could the reasons for missing outcomes differ between arms and depend on participants’ health?
+- **Outcome assessment.** Could knowing the assignment affect how researchers or patients report outcomes?
+
+## The Oregon Health Insurance Experiment
+
+In 2008, about 90,000 people joined [Oregon's Medicaid waiting list](https://www.nber.org/programs-projects/projects-and-centers/oregon-health-insurance-experiment/oregon-health-insurance-experiment-background). Oregon drew names by lottery. Selection gave people the opportunity to apply. They still had to submit an application and meet eligibility requirements.
+
+Apply the first three checklist questions to the study.
+
+1. **Is the causal question well-defined?** Among people on the waiting list, how did the opportunity to apply affect healthcare use and financial strain over the following year?
+2. **How was treatment assigned?** The state selected names at random. Enrolling in Medicaid required further steps.
+3. **Is the comparison fair?** Comparing people by their original lottery assignment preserves the random draw. People who actually enrolled may have had different needs from those who did not enroll.
+
+An **intention-to-treat (ITT)** analysis includes everyone in their original assignment group, even those who declined the offer. The [first-year study](https://www.nber.org/papers/w17190) found that the selected group was about **25 percentage points more likely to have insurance**. That group used more healthcare and reported less medical debt.
+
+The [two-year study](https://doi.org/10.1056/NEJMsa1212321) used the lottery and additional assumptions to estimate the effect of Medicaid coverage itself. It found fewer positive depression screens and no statistically significant improvement in the physical health measures studied. What range of benefits was still compatible with the evidence? Consider both the interval estimates and the duration of follow-up.
+
+The distinction between an offer and receipt matters for your own project. A health department that can offer a service may care directly about the effect of that offer, even when some people decline.
+
+::: {.project-task}
+**Team project.** Sketch an ideal randomized trial for your question. Identify who would be eligible, what you would assign and how you would measure the outcome. Compare the design with the evidence in three or four relevant studies. By the end of Week 2, [create your team repository](setup.html#github) and individually [rank two papers for appraisal](assignments.html#assignment-1).
+:::
+
+<details class="r-lab"><summary>Optional R programming</summary>
+
+**Two assignment rules**
+
+In these two simulated studies, the drug lowers systolic blood pressure by 10 mmHg for every patient. Compare the estimates under the two assignment rules. Then change the seed and see how much they vary.
 
 ```r
 set.seed(42)
@@ -70,29 +170,9 @@ cat("  Estimated ATE (naive):", round(naive_rand, 2), "\n")
 cat("  Estimation error:", round(naive_rand - (-10), 2), "\n")
 ```
 
-</details>
+**Randomization and balance**
 
-## Simulating a Randomized Experiment
-
-### Setting Up the Population
-
-In a second hypothetical trial, 2,000 eligible patients enroll before the study team assigns anyone to treatment. Researchers record age, smoking status, diabetes and baseline systolic blood pressure. They will measure blood pressure again at the same follow-up time in both groups.
-
-### Randomization: Treatment Assignment
-
-An independent coin flip assigns each patient to the drug ($W=1$) or placebo ($W=0$). This makes assignment independent of the potential outcomes, a condition called **exchangeability**.
-
-$$\{Y(0),Y(1)\}\perp W$$
-
-In this example, 979 patients received the drug and 1,021 received placebo. Each had the same chance of assignment even though the final counts differ.
-
-### Checking Balance: Does Randomization Work?
-
-Look at the baseline characteristics in Table 1 of a trial report. Which variables predict the outcome? How different are their distributions across arms? A chance imbalance can occur in a well-run trial. Similar group averages alone cannot establish that allocation was random.
-
-Read the methods, too. Could anyone predict the next assignment while deciding whom to enroll? Were both groups followed in the same way? Randomization at enrollment cannot prevent selective loss to follow-up.
-
-<details class="r-lab"><summary>Optional R programming · Randomization and balance</summary>
+This larger simulation adds baseline characteristics to the simple classroom example. Run the next four sections in order.
 
 **Setting up the population**
 
@@ -167,26 +247,7 @@ ggplot(df, aes(x = age, fill = factor(W, labels = c("Control", "Treatment")))) +
   theme_minimal()
 ```
 
-</details>
-
-## Estimating the ATE
-
-### The Simple Estimator: Difference in Means
-
-Suppose everyone takes the assigned treatment, no patient's treatment affects anyone else and all outcomes are recorded. With simple randomization, we can estimate the average treatment effect (ATE) for trial participants by subtracting the mean in the placebo arm from the mean in the drug arm.
-
-$$\widehat{\mathrm{ATE}}=\bar{Y}_1-\bar{Y}_0
-=\frac{1}{N_1}\sum_{i:W_i=1}Y_i-\frac{1}{N_0}\sum_{i:W_i=0}Y_i$$
-
-The mean follow-up blood pressure was 103.89 mmHg in the drug arm and 113.67 mmHg in the placebo arm. The estimated difference is **−9.78 mmHg**. The negative sign means lower average blood pressure in the drug arm.
-
-### Confidence Intervals
-
-The estimated standard error is 0.54 mmHg. A large-sample 95% confidence interval, calculated using the unrounded values, runs from **−10.83 to −8.72 mmHg**. Under the assumptions of this analysis, about 95% of intervals constructed this way in repeated trials would contain the target effect.
-
-**Discuss.** Would this interval tell you how much a particular patient’s blood pressure would change? What would you need to know before applying the result to patients who were ineligible for the trial?
-
-<details class="r-lab"><summary>Optional R programming · Estimation and uncertainty</summary>
+**Estimation and uncertainty**
 
 Run the randomization and balance example first. Use its patient table for the following calculations.
 
@@ -266,15 +327,7 @@ ggplot(df, aes(x = factor(W, labels = c("Control", "Treatment")),
   guides(fill = "none")
 ```
 
-</details>
-
-## Repeated Experiments: The Sampling Distribution
-
-Imagine keeping all 2,000 patients and their potential outcomes fixed and drawing new assignments 1,000 times. Each draw gives a different estimate. The distribution of estimates over possible draws is the **sampling distribution**.
-
-For this design, the expected difference in means is the true effect of −10 mmHg. This is what **unbiased** means. The standard deviation of the estimates across repeated assignments describes how much a single estimate tends to vary.
-
-<details class="r-lab"><summary>Optional R programming · Repeated random assignment</summary>
+**Repeated random assignment**
 
 Use the potential outcomes from the estimation example. Compare the standard deviation of the estimates with the standard error from one trial.
 
@@ -305,15 +358,7 @@ cat("SD of estimates:", round(sd(estimates), 2), "\n")
 cat("True ATE:", true_ate, "\n")
 ```
 
-</details>
-
-## Statistical vs. Clinical Significance
-
-Suppose one trial with 10,000 participants estimates a reduction of about 0.5 mmHg. A second trial with 40 participants estimates a reduction of about 16 mmHg. Which result would matter more to a patient?
-
-Decide what size of change would matter for the decision. Then examine the confidence interval. An interval can exclude zero while containing only small effects. An interval that includes zero may also include effects that matter. Consider potential harms, costs and the population affected.
-
-<details class="r-lab"><summary>Optional R programming · Sample size and effect size</summary>
+**Sample size and effect size**
 
 Compare the effect estimates and p-values. Change the sample size while keeping the underlying effect fixed. What happens to the width of the confidence intervals? Print `t1$conf.int` and `t2$conf.int` to compare them.
 
@@ -349,42 +394,9 @@ cat("P-value:", format.pval(t2$p.value, digits = 3), "\n")
 cat("Statistically significant?", ifelse(t2$p.value < 0.05, "YES", "NO"), "\n")
 ```
 
-</details>
+**A simulated coverage lottery**
 
-## Exercise: The Oregon Health Insurance Experiment
-
-In 2008, Oregon used a lottery to select people from a waiting list for the opportunity to apply for Medicaid. The distinction between winning the lottery and actually enrolling is the key to interpreting the study.
-
-### Background
-
-- **Population.** People on the Oregon lottery waiting list.
-- **Assignment.** Selection for the opportunity to apply for Medicaid, compared with no selection.
-- **Outcomes.** Healthcare use, health outcomes and financial strain.
-
-### Step 1: Check Balance (Table 1)
-
-Choose two baseline characteristics that could predict healthcare use. Why would you expect similar distributions among those selected and those who were not? What would you check if one group had substantially more missing follow-up data?
-
-### Step 2: Estimate the Intent-to-Treat (ITT) Effect
-
-An **intent-to-treat** analysis compares people according to their original assignment, including winners who never enrolled. It estimates the effect of the opportunity to apply.
-
-Use the following **hypothetical classroom example**. These figures come from a simplified simulation and do not represent the published Oregon results.
-
-| Outcome | Selected | Not selected |
-|:--------|---------:|-------------:|
-| Doctor visit in the past year | 53.4% | 50.8% |
-| Any medical debt | 54.4% | 55.5% |
-
-Subtract the percentage in the second group from the first. For doctor visits, the estimated effect is **+2.6 percentage points**. What is the approximate effect on medical debt? How would you explain the sign to a policymaker?
-
-### Step 3: Visualize the Results
-
-Sketch a horizontal axis with zero at the center. Put each estimated difference on the axis. Add a 95% interval of +0.6 to +4.5 percentage points for doctor visits and −3.1 to +0.8 for debt. Which interval includes effects in both directions?
-
-<details class="r-lab"><summary>Optional R programming · A simulated coverage lottery</summary>
-
-These data represent 10,000 independent lottery entries in a simplified example. Use the unrounded proportions to calculate differences.
+The following simulation uses 10,000 independent lottery entries. It does not reproduce the Oregon study data or its estimates. Use the unrounded proportions to calculate differences.
 
 **Simulate the lottery**
 
@@ -502,21 +514,3 @@ ggplot(results, aes(x = Outcome, y = ITT)) +
 ```
 
 </details>
-
-### A Nuance: ITT vs. the Effect of Having Insurance
-
-Some lottery winners never enrolled. Among people offered coverage, those who enrolled could have differed from those who did not in their need for care. Comparing people by insurance status therefore loses the protection that the lottery gave the original comparison. Estimating the effect of coverage itself requires additional assumptions.
-
-## Summary
-
-Use the first three questions of the Causal Credibility Checklist to evaluate a study.
-
-1. **Is the causal question well-defined?** Specify the population, alternatives, outcome and follow-up.
-2. **How was treatment assigned?** Distinguish the assignment from the treatment people received.
-3. **Is the comparison fair?** Review the assignment process, baseline characteristics and follow-up.
-
-*Next module. When people choose their treatment, could confounding explain the result?*
-
-::: {.project-task}
-**Team project.** Sketch an ideal randomized trial for your question. Identify who would be eligible, what you would assign and how you would measure the outcome. Compare the design with the evidence in three or four relevant studies.
-:::

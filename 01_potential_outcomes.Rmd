@@ -1,6 +1,6 @@
 # Foundations of Causal Thinking
 
-If we could predict a patient’s outcome perfectly under usual care, would we know which treatment to recommend?
+If we had unlimited data and a perfectly accurate AI prediction model, would we know which treatment to give a patient?
 
 <!--
 > Slides: [**Module 1**](https://drive.google.com/file/d/1ztcI7--lyO7T5UyXDqWkM7QaJ8okA-c3/view?usp=sharing)
@@ -12,350 +12,209 @@ If we could predict a patient’s outcome perfectly under usual care, would we k
 
 - [Pearl, J. and Mackenzie, D. (2018) *The Book of Why: The New Science of Cause and Effect*. Basic Books.](https://bayes.cs.ucla.edu/WHY/why-ch1.pdf)
 
+## Course Logistics and Research Incubator
+
+Choose one health decision to study with a team of three or four. Start with the [eight research tracks](research-incubator.html#tracks) and decide who would use your findings. By Week 10, you’ll present a scientific manuscript or a professional decision report.
+
+Use the [weekly schedule](index.html#schedule) to plan your work. The [two assignments](assignments.html) build toward the final project. In Week 5 you’ll submit a study protocol and an individual appraisal. In Week 8 you’ll submit an analysis memo and your own interpretation. Follow the [setup guide](setup.html) to save your work and use the classroom app.
+
+## Why Causal Inference Matters
+
+George Washington died in 1799 after his physicians treated him with bloodletting. Did the treatment harm him? We know what happened after treatment. We have no record of what would have happened to the same patient, with the same illness, without bloodletting.
+
+Two historical comparisons show how physicians tried to address that problem.
+
+- **Scurvy at sea.** In 1747, James Lind divided 12 sailors with scurvy into six pairs. Each pair received a different treatment under similar conditions. The pair given citrus fruit improved markedly. What does this comparison add to a report about a single sailor?
+- **Childbed fever.** In Vienna, maternal mortality was higher in the doctors’ clinic than in the midwives’ clinic. In 1847, Ignaz Semmelweis introduced chlorine handwashing in the doctors’ clinic. By 1848, the two clinics had similar mortality rates. What else might have changed over time?
+
+A causal argument needs a reason to believe the comparison tells us what would have happened under the alternative.
+
 ## Association vs. Causation
 
-An **association** compares what happened to people who received different treatments. A **causal effect** compares what would happen to the same population under two alternatives. The distinction matters when the people most likely to receive a treatment are also the sickest.
-
-> **Checklist item 1. Is the causal question well-defined?** Among patients admitted with pneumonia, how would the risk of death during that hospital stay change if everyone started treatment B instead of treatment A at admission?
-
-### Simpson's Paradox
-
-In this illustrative study of 2,050 patients, the table gives deaths divided by the number of patients in each group. Compare the treatments in the last row first. Then compare them within each level of severity at admission.
-
-| Severity | Treatment A | Treatment B |
-|:---------|------------:|------------:|
-| Mild | 191/1,400 (13.6%) | 6/50 (12.0%) |
-| Severe | 38/100 (38.0%) | 102/500 (20.4%) |
-| **Overall** | **229/1,500 (15.3%)** | **108/550 (19.6%)** |
-
-Mortality was lower with B in both severity groups, yet higher with B overall. This reversal is **Simpson's paradox**. Severe cases made up 500 of the 550 patients given B, compared with only 100 of the 1,500 given A. The overall risks give very different weights to severe cases.
-
-**Discuss.** Would comparing patients with the same severity settle the question? Consider whether age or other conditions might also affect both the choice of treatment and the outcome.
-
-<details class="r-lab"><summary>Optional R programming · Simpson’s paradox</summary>
-
-**Simulating Simpson’s paradox**
-
-Recreate the example and compare the risks within each group. Try changing the treatment counts while keeping the same risks for each severity level.
-
-```r
-library(dplyr)
-library(ggplot2)
+A hospital is considering a standardized reminder program for patients eligible for follow-up at discharge. The same records can prompt three different questions.
 
-set.seed(123)
-n <- 2050
+| Question | What would we learn? |
+|:---|:---|
+| Descriptive | What proportion of eligible patients completed a visit within 30 days? |
+| Predictive | Which patients are most likely to miss the visit? |
+| Causal | How would completion change if the hospital offered reminders to everyone eligible instead of providing usual care? |
 
-severity <- rep(c("Mild", "Severe"), times = c(1450, 600))
+The third question helps the hospital decide whether to offer the program. A strong predictor of missed visits may tell us very little about who would respond to a reminder.
 
-treatment <- c(rep("Treatment A", 1400), rep("Treatment B", 50),
-               rep("Treatment A", 100), rep("Treatment B", 500))
+An **association** describes how outcomes differ between observed groups. Several mechanisms can produce an association even when the exposure has no causal effect.
 
-outcome <- c(rbinom(1400, 1, 0.15),  # Mild + A (15% death rate)
-             rbinom(50, 1, 0.10),    # Mild + B (10% death rate)
-             rbinom(100, 1, 0.30),   # Severe + A (30% death rate)
-             rbinom(500, 1, 0.20))   # Severe + B (20% death rate)
+- **Confounding.** Heat increases both ice cream sales and swimming, which creates more opportunities for drowning. In a study of coffee and lung cancer, smoking could influence both coffee consumption and cancer risk.
+- **Reverse causation.** People with respiratory illness may exercise less. In this case illness changes activity.
+- **Chance.** Even unrelated variables can appear associated in a particular sample.
 
-df <- data.frame(
-  Severity = severity,
-  Treatment = treatment,
-  Outcome = outcome
-)
+### Simpson’s paradox
 
-# Compute death rates by severity and treatment
-death_counts <- tapply(df$Outcome, list(df$Severity, df$Treatment), sum)
-table_counts <- table(df$Severity, df$Treatment)
-death_rates <- round(death_counts / table_counts, 3)
+Compare the overall mortality rates in this simulated pneumonia study. Which treatment would you choose? Now compare patients with the same severity at admission.
 
-overall_a <- sum(df$Outcome[df$Treatment == "Treatment A"]) / sum(df$Treatment == "Treatment A")
-overall_b <- sum(df$Outcome[df$Treatment == "Treatment B"]) / sum(df$Treatment == "Treatment B")
+| Severity at admission | Mortality with A | Mortality with B |
+|:---|---:|---:|
+| Mild | 13.6% | 12.0% |
+| Severe | 38.0% | 20.4% |
+| **Overall** | **15.3%** | **19.6%** |
 
-print("Death rates by severity and treatment:")
-print(death_rates)
-cat("Overall death rate (Treatment A):", round(overall_a, 3), "\n")
-cat("Overall death rate (Treatment B):", round(overall_b, 3), "\n")
-```
+Treatment B has lower observed mortality in both severity groups. Yet its overall mortality is higher. About 7% of patients receiving A had severe pneumonia, compared with about 91% receiving B. The overall rates give different weights to severe cases. What would we need to assume to interpret the differences within severity groups as causal effects?
 
-**Visualizing Simpson’s paradox**
+## Counterfactuals and Potential Outcomes
 
-```r
-# Compute stratified death rates
-group_rates <- df %>%
-  group_by(Severity, Treatment) %>%
-  summarize(Death_rate = mean(Outcome), .groups = "drop")
+Suppose your headache intensity falls from 75 to 25 on a 100-point scale after you take aspirin. How much of that improvement did aspirin cause?
 
-# Build the two panels as separate data frames
-overall_df <- data.frame(
-  Panel = "Overall",
-  Group = c("Treatment A", "Treatment B"),
-  Treatment = c("Treatment A", "Treatment B"),
-  Death_rate = c(overall_a, overall_b)
-)
+| Intensity at the same later time without aspirin | Intensity with aspirin | Effect of aspirin |
+|---:|---:|---:|
+| 75 | 25 | −50 points |
+| 25 | 25 | 0 points |
 
-stratified_df <- group_rates %>%
-  mutate(
-    Panel = "By baseline severity",
-    Group = paste(Severity, "-", Treatment)
-  )
+Both scenarios fit what you observed. The missing value is the intensity **at the later time** had you skipped aspirin. Your earlier reading of 75 cannot tell you that value.
 
-# Combine
-plot_df <- bind_rows(
-  overall_df %>% select(Panel, Group, Treatment, Death_rate),
-  stratified_df %>% select(Panel, Group, Treatment, Death_rate)
-)
+Write $W=1$ for taking aspirin and $W=0$ for skipping it. The **potential outcomes** $Y(1)$ and $Y(0)$ are the two later intensities. The individual causal effect is $Y(1)-Y(0)$. Under consistency, we observe
 
-# Set factor order so panels and bars appear in the right sequence
-plot_df$Panel <- factor(plot_df$Panel,
-                        levels = c("Overall",
-                                   "By baseline severity"))
-plot_df$Group <- factor(plot_df$Group,
-                        levels = c("Treatment A", "Treatment B",
-                                   "Mild - Treatment A", "Mild - Treatment B",
-                                   "Severe - Treatment A", "Severe - Treatment B"))
+$$Y = W Y(1) + (1-W)Y(0).$$
 
-ggplot(plot_df, aes(x = Group, y = Death_rate, fill = Treatment)) +
-  geom_col(width = 0.65, alpha = 0.85) +
-  geom_text(aes(label = paste0(round(Death_rate * 100, 1), "%")),
-            vjust = -0.5, size = 3.5) +
-  facet_wrap(~ Panel, scales = "free_x") +
-  scale_fill_manual(values = c("Treatment A" = "#1F77B4",
-                                "Treatment B" = "#D62728")) +
-  scale_y_continuous(labels = scales::percent_format(),
-                     limits = c(0, max(plot_df$Death_rate) * 1.15)) +
-  labs(title = "Simpson's Paradox: Aggregated vs. Stratified Results",
-       y = "Death Rate", x = "") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(size = 8, angle = 20, hjust = 1),
-        strip.text = element_text(face = "bold", size = 11))
-```
+When $W=1$, we see $Y(1)$ and the counterfactual $Y(0)$ is missing. When $W=0$, the reverse holds. We only observe one potential outcome per person for this decision. This is the fundamental problem of causal inference.
 
-</details>
+## Causal Estimands
 
-## Why We Use Simulations
+An **estimand** is the quantity we want to learn. An **estimator** is the rule we apply to the data. An **estimate** is the number the rule produces. Start with the estimand so that the analysis answers the right question.
 
-The pneumonia example uses simulated data. In a simulation we can specify how treatment is assigned, set both potential outcomes for each patient and compare the result of an analysis with a known effect. This helps us isolate what goes wrong when we compare groups with different starting risks.
+The average treatment effect (ATE) compares the same population under two strategies.
 
-## Introduction to Counterfactuals and Potential Outcomes
+$$\mathrm{ATE} = E[Y(1)-Y(0)] = E[Y(1)]-E[Y(0)].$$
 
-Imagine a person who takes aspirin for a headache. We can ask about the pain they would have felt at the same time had they taken no aspirin. That missing outcome is the **counterfactual**. We can observe only one of the two potential outcomes for a given person on a given occasion. This is the **fundamental problem of causal inference**.
+### Four patients and a reminder program
 
-### Notation
+Let $W=1$ mean the hospital offers the reminder program and $W=0$ mean usual care. A completed visit within 30 days counts as $Y=1$. For this exercise we supply both potential outcomes. Take two minutes to calculate each patient’s effect and then the average.
 
-Let $W = 1$ denote treatment and $W = 0$ denote the comparison condition. Write $Y(1)$ and $Y(0)$ for the corresponding potential outcomes. Under **consistency**, the observed outcome $Y$ equals the potential outcome under the treatment the person actually received.
+| Patient | Usual care $Y(0)$ | Reminder offer $Y(1)$ |
+|:---|---:|---:|
+| 1 | 0 | 1 |
+| 2 | 0 | 1 |
+| 3 | 1 | 1 |
+| 4 | 1 | 0 |
 
-$$Y = W \cdot Y(1) + (1-W) \cdot Y(0)$$
+The effects are $+1,+1,0,-1$. Three of four patients would complete follow-up under the offer, compared with two of four under usual care.
 
-### The Potential Outcomes Table
+- The **risk difference** is $0.75-0.50=0.25$, an increase of **25 percentage points**.
+- The **risk ratio** is $0.75/0.50=1.5$, a **50% relative increase**.
 
-Here are six hypothetical patients. Headache intensity ranges from 0 to 100, with lower scores indicating less pain. The two middle columns give each patient's score at the same follow-up time under each alternative.
+A positive average can coexist with a negative individual effect. If the decision concerns only patients who received the offer, the target is the **average treatment effect on the treated** (ATT), $E[Y(1)-Y(0)\mid W=1]$. For a subgroup defined by baseline characteristics, such as patients over 65, the target is a **conditional average treatment effect** (CATE), $E[Y(1)-Y(0)\mid X=x]$.
 
-| Patient | No aspirin $Y(0)$ | Aspirin $Y(1)$ | Difference $Y(1)-Y(0)$ |
-|:--------|------------------:|---------------:|-----------------------:|
-| 1 | 75 | 25 | −50 |
-| 2 | 60 | 40 | −20 |
-| 3 | 80 | 55 | −25 |
-| 4 | 50 | 30 | −20 |
-| 5 | 70 | 50 | −20 |
-| 6 | 85 | 60 | −25 |
+### When the observed difference has the wrong sign
 
-The **average treatment effect (ATE)** across these six patients is $-160/6$, or about **−26.7 points**.
+Consider six women in a hypothetical study of hormone replacement therapy (HRT). The numbers are invented risk scores on a 0–100 scale. Only the first three women receive HRT.
 
-### What Happens When Treatment Is Assigned?
+| Woman | Without HRT $Y(0)$ | With HRT $Y(1)$ | Observed score |
+|:---|---:|---:|---:|
+| 1 | 5 | 8 | 8 |
+| 2 | 8 | 10 | 10 |
+| 3 | 6 | 9 | 9 |
+| 4 | 15 | 18 | 15 |
+| 5 | 12 | 14 | 12 |
+| 6 | 18 | 21 | 18 |
 
-Suppose patients 1, 3 and 5 take aspirin. Cover their no-aspirin scores and cover the aspirin scores of the other patients. What can we still calculate?
+Looking only at the observed column, women receiving HRT average 9 points and the others average 15. The crude difference is **−6 points**. But HRT raises the score for every woman in this example. Comparing both strategies for all six gives an ATE of $(80-64)/6$, about **+2.7 points**.
 
-- The three patients who took aspirin averaged $(25+55+50)/3=43.3$ points.
-- The other three averaged $(60+50+85)/3=65$ points.
-- The observed difference is **−21.7 points**, five points closer to zero than the ATE.
+The women who chose HRT would have had lower scores even without treatment. The crude comparison mixes that baseline difference with the treatment effect.
 
-The patients who took aspirin would have averaged 75 points without it. The other patients averaged 65 without it. Even under the same treatment, the two groups would have differed. In an actual study we could not recover that missing average directly.
+## From Data to Causal Conclusions
 
-<details class="r-lab"><summary>Optional R programming · Potential outcomes</summary>
+We can calculate $E[Y\mid W=1]-E[Y\mid W=0]$ from observed groups. To interpret it as $E[Y(1)]-E[Y(0)]$, we need to explain why those groups provide a fair comparison. A larger sample can give us a more precise answer to the wrong question.
 
-**Compare the full and observed tables**
+Return to the hospital. In a randomized trial, the hospital assigns the reminder offer by chance. In routine care, staff may target patients they expect to miss visits. A lower completion rate among patients who received the offer could then reflect the very reason staff selected them.
 
-```r
-set.seed(42)
+For an observational comparison, consider four assumptions.
 
-# Six patients with known potential outcomes (headache intensity, 0-100)
-po_table <- data.frame(
-  Patient = 1:6,
-  Y0 = c(75, 60, 80, 50, 70, 85),   # outcome without aspirin
-  Y1 = c(25, 40, 55, 30, 50, 60)    # outcome with aspirin
-)
+| Assumption | What it means for the reminder program |
+|:---|:---|
+| Unconfoundedness | Among patients with the same relevant baseline characteristics, who gets the offer is unrelated to their potential outcomes. What did staff know that the records omit? |
+| Positivity | Each relevant patient profile has a chance of receiving either strategy. Does one clinic always offer reminders? |
+| Consistency | We define the offer clearly enough that the observed outcome corresponds to the assigned strategy. Are clinics delivering the same program? |
+| No interference | One patient’s offer does not affect another patient’s outcome. Could reminders fill the available appointments? |
 
-po_table$Causal_Effect <- po_table$Y1 - po_table$Y0
+**Identification** asks whether the design and assumptions let us express the causal effect using observable quantities. **Estimation** uses sample data to calculate that quantity and assess uncertainty. We can then ask how sensitive the conclusion is to departures from our assumptions.
 
-cat("=== Both potential outcomes ===\n\n")
-knitr::kable(po_table,
-             col.names = c("Patient", "Y(0)", "Y(1)", "Causal Effect"),
-             caption = "Complete potential outcomes table (only possible in a simulation)")
+## From the Causal Checklist to Your Project
 
-cat("\nTrue ATE:", mean(po_table$Causal_Effect), "\n")
-```
+> **Checklist item 1. Is the causal question well-defined?**
 
-Change the treatment assignments below. Which average stays fixed?
+For the hospital, ask how the proportion completing follow-up within 30 days would change if all eligible patients received a standardized reminder offer at discharge compared with usual care. This specifies who enters the study, when follow-up starts, the two strategies, the outcome and the effect measure.
 
-```r
-# Assign aspirin to patients 1, 3 and 5
-po_table$W <- c(1, 0, 1, 0, 1, 0)  # patients 1, 3, 5 get aspirin
+### A county-level question about wildfire smoke
 
-# What we actually observe
-po_table$Y_obs <- ifelse(po_table$W == 1, po_table$Y1, po_table$Y0)
+A health department sees more asthma admissions in counties with more wildfire smoke. Where might additional respiratory care be needed? Open the [wildfire smoke study brief](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) and identify what a single row tells you.
 
-# Build the "observed" table with ?'s
-obs_display <- data.frame(
-  Patient = po_table$Patient,
-  W = ifelse(po_table$W == 1, "Aspirin", "No aspirin"),
-  Y0_obs = ifelse(po_table$W == 0, po_table$Y0, "?"),
-  Y1_obs = ifelse(po_table$W == 1, po_table$Y1, "?"),
-  Y_observed = po_table$Y_obs
-)
+- **Population and unit.** The classroom file contains 3,104 US counties. Each row describes one county.
+- **Exposure.** The 2018 annual mean concentration of wildfire-attributable PM₂.₅ was at least 0.5 µg/m³ in 1,325 counties and below 0.5 µg/m³ in 1,779.
+- **Outcome.** The 2019 asthma inpatient discharge rate per 1,000 eligible fee-for-service Medicare beneficiaries.
+- **Target.** How would the average county discharge rate change under two specified smoke exposure scenarios? Could the effect vary with baseline county poverty?
 
-cat("=== What We Actually See ===\n\n")
-knitr::kable(obs_display,
-             col.names = c("Patient", "Treatment", "Y(0)", "Y(1)", "Observed Y"),
-             caption = "After treatment assignment: counterfactuals become '?'")
+The two categories summarize the data. A causal question also needs to describe what changes the smoke exposure within each scenario. A county-year comparison cannot isolate the effect of a single smoke day on one person.
 
-# Naive comparison
-mean_treated <- mean(po_table$Y_obs[po_table$W == 1])
-mean_control <- mean(po_table$Y_obs[po_table$W == 0])
+The [air pollution and maternal health examples](research-incubator.html#pm25) use **total PM₂.₅** above 9 versus at or below 9 µg/m³. The wildfire measure includes only the fraction attributed to smoke.
 
-cat("\nMean outcome (treated):", mean_treated, "\n")
-cat("Mean outcome (control):", mean_control, "\n")
-cat("Naive estimate (treated - control):", mean_treated - mean_control, "\n")
-cat("True ATE:", mean(po_table$Causal_Effect), "\n")
-```
-
-</details>
-
-## Causal Estimands and Identification
-
-A **causal estimand** specifies the effect we want to learn. Changing the population changes the question, even if we keep the treatment, comparison and outcome fixed.
-
-| Whose effect? | Estimand | Definition |
-|:--------------|:---------|:-----------|
-| Everyone in the target population | Average treatment effect (ATE) | $E[Y(1)-Y(0)]$ |
-| Those who received treatment | Average treatment effect on the treated (ATT) | $E[Y(1)-Y(0) \mid W=1]$ |
-| A subgroup defined by a baseline characteristic, such as age | Conditional average treatment effect (CATE) | $E[Y(1)-Y(0) \mid X=x]$ |
-
-**Identification** asks whether we can express the chosen effect in terms of observable quantities under stated assumptions. For example, using the untreated group to learn how the treated group would have fared without aspirin requires a reason to believe the comparison is fair. In our six-patient example that assumption fails.
-
-## Measuring Effects for Binary Outcomes
-
-Let $Y=1$ indicate death during follow-up and $Y=0$ survival. We can measure the same effect on an absolute or a relative scale.
-
-### Simulation: Heart Surgery and Survival
-
-In a hypothetical population of 500 patients, 101 would die under surgery and 155 would die without it. These numbers describe a teaching example.
-
-**Risk difference.** Subtract the risk under the comparison condition from the risk under treatment.
-
-$$\Pr[Y(1)=1]-\Pr[Y(0)=1]=0.202-0.310=-0.108$$
-
-This is a reduction of **10.8 percentage points**, equivalent to 54 fewer deaths among 500 patients.
-
-**Risk ratio.** Divide the risk under treatment by the risk under the comparison condition.
-
-$$\frac{\Pr[Y(1)=1]}{\Pr[Y(0)=1]}=\frac{0.202}{0.310}\approx 0.65$$
-
-The risk under surgery is about 65% of the risk without surgery, a relative reduction of about 35%.
-
-### The Fundamental Problem in Action
-
-In this example, older patients and those in poorer health are more likely to undergo surgery. Comparing only the observed groups gives a risk difference of about **−2.7 percentage points**. Why might this comparison understate the benefit in this hypothetical population?
-
-<details class="r-lab"><summary>Optional R programming · Risk differences and risk ratios</summary>
-
-**Compare both potential outcomes**
-
-```r
-library(ggplot2)
-
-set.seed(123)
-n <- 500
-
-# Simulate covariates
-age <- rnorm(n, 60, 12)
-age <- pmax(25, pmin(90, age))
-health_score <- rnorm(n, 60, 15)
-health_score <- pmax(0, pmin(100, health_score))
-
-# True potential outcome probabilities
-# Higher age and lower health → higher risk of death
-p0 <- plogis(-0.98 + 0.034 * age - 0.036 * health_score)
-p1 <- plogis(-0.98 + 0.034 * age - 0.036 * health_score - 0.51)  # surgery helps
-
-# Generate BOTH potential outcomes
-Y0 <- rbinom(n, 1, p0)
-Y1 <- rbinom(n, 1, p1)
-
-# True causal quantities (using potential outcomes directly)
-true_rd <- mean(Y1) - mean(Y0)
-true_rr <- mean(Y1) / mean(Y0)
-
-cat("=== True Causal Effects (from potential outcomes) ===\n")
-cat("Pr[Y(1)=1] (risk under surgery):", round(mean(Y1), 3), "\n")
-cat("Pr[Y(0)=1] (risk without surgery):", round(mean(Y0), 3), "\n")
-cat("Risk Difference:", round(true_rd, 3), "\n")
-cat("Risk Ratio:", round(true_rr, 3), "\n")
-```
-
-**Observe one outcome per patient**
-
-```r
-# Confounded treatment assignment: sicker patients get surgery
-W_prob <- plogis(-1 + 0.03 * age - 0.03 * health_score)
-W <- rbinom(n, 1, W_prob)
-
-# Observed outcome: we only see Y(1) for treated, Y(0) for untreated
-Y_obs <- ifelse(W == 1, Y1, Y0)
-
-# Naive comparison: difference in observed means
-naive_rd <- mean(Y_obs[W == 1]) - mean(Y_obs[W == 0])
-naive_rr <- mean(Y_obs[W == 1]) / mean(Y_obs[W == 0])
-
-cat("=== Naive Comparison (what we observe) ===\n")
-cat("Death rate among treated:", round(mean(Y_obs[W == 1]), 3), "\n")
-cat("Death rate among untreated:", round(mean(Y_obs[W == 0]), 3), "\n")
-cat("Naive Risk Difference:", round(naive_rd, 3), "\n")
-cat("Naive Risk Ratio:", round(naive_rr, 3), "\n\n")
-
-cat("=== Comparison ===\n")
-cat("True Risk Difference:", round(true_rd, 3), "\n")
-cat("Naive Risk Difference:", round(naive_rd, 3), "\n")
-cat("Estimation error:", round(naive_rd - true_rd, 3), "\n")
-```
-
-**Visualizing the bias**
-
-The null value is zero for the difference and one for the ratio.
-
-```r
-plot_df <- data.frame(
-  Measure = rep(c("Risk Difference", "Risk Ratio"), each = 2),
-  Type = rep(c("True (potential outcomes)", "Naive (observed)"), 2),
-  Value = c(true_rd, naive_rd, true_rr, naive_rr)
-)
-
-ggplot(plot_df, aes(x = Type, y = Value, fill = Type)) +
-  geom_col(width = 0.6, alpha = 0.8) +
-  facet_wrap(~ Measure, scales = "free_y") +
-  scale_fill_manual(values = c("True (potential outcomes)" = "#2CA02C",
-                                "Naive (observed)" = "#D62728")) +
-  geom_hline(data = data.frame(Measure = c("Risk Difference", "Risk Ratio"),
-                                Null = c(0, 1)),
-             aes(yintercept = Null), linetype = "dashed", color = "gray50") +
-  labs(title = "True vs. Naive Effect Estimates Under Confounding",
-       subtitle = "Dashed lines show the null value on each scale",
-       y = "Estimate", x = "") +
-  theme_minimal() +
-  theme(legend.position = "none", axis.text.x = element_text(size = 8))
-```
-
-</details>
-
-*Next module. How can randomized assignment help us make a fair comparison?*
+### Workshop
 
 ::: {.project-task}
-**Team project.** Choose one health decision from the [Causal Research Incubator](research-incubator.html). Draft a question that names the population, the two alternatives, the outcome and the follow-up period. Who would use your answer?
+**Team project.** Draft a question and a tentative ATE. Name the decision and who will use the answer.
+
+1. **10 minutes.** Choose a track. Read its study brief and data dictionary, then identify the unit of analysis.
+2. **15 minutes.** Write down the population, exposure, comparison, outcome, timing and effect measure.
+3. **10 minutes.** Exchange drafts with another team. Ask them to restate your comparison. Revise anything they found unclear.
+4. **5 minutes.** Two or three teams share their question and one alternative explanation for the association.
+
+Save your question. The diagram and analysis come later. Bring one relevant study, its citation and its research question to the next class.
 :::
+
+## Summary
+
+Would perfect prediction tell us which treatment to give? Even if we knew exactly who would miss a visit under usual care, we would still need to know how the reminder changes that outcome. The study design determines whether the data can answer that second question.
+
+Next, [randomized controlled trials](randomized-controlled-trials.html) introduce two questions. How was treatment assigned? Is the comparison fair?
+
+<details class="r-lab"><summary>Optional R programming</summary>
+
+These examples reproduce the calculations above using base R. Run each block on its own.
+
+**Simpson’s paradox.** Compare death rates within rows and then combine the counts. Which patients contribute most to each column?
+
+```r
+patients <- cbind(A = c(1400, 100), B = c(50, 500))
+deaths <- cbind(A = c(191, 38), B = c(6, 102))
+rates <- rbind(deaths / patients, colSums(deaths) / colSums(patients))
+rownames(rates) <- c("Mild", "Severe", "Overall")
+round(100 * rates, 1)
+```
+
+**Aspirin.** Keep the observed later score fixed and change only the counterfactual.
+
+```r
+with_aspirin <- 25
+without_aspirin <- c(75, 25)
+with_aspirin - without_aspirin
+```
+
+**Follow-up reminders.** Compute the four individual effects, the risk difference and the risk ratio.
+
+```r
+usual <- c(0, 0, 1, 1)
+offer <- c(1, 1, 1, 0)
+offer - usual
+mean(offer - usual)
+mean(offer) / mean(usual)
+```
+
+**HRT.** Compare the observed groups, then use the complete hypothetical table to calculate the ATE.
+
+```r
+y0 <- c(5, 8, 6, 15, 12, 18)
+y1 <- c(8, 10, 9, 18, 14, 21)
+w <- c(1, 1, 1, 0, 0, 0)
+observed <- ifelse(w == 1, y1, y0)
+mean(observed[w == 1]) - mean(observed[w == 0])
+mean(y1 - y0)
+```
+
+</details>

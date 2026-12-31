@@ -11,9 +11,16 @@ for (i in seq_along(pages)) {
   content <- xml2::xml_find_first(page, "//section[@id='section-']")
   stopifnot(!inherits(content, "xml_missing"))
   labs <- xml2::xml_find_all(content, ".//details[@class='r-lab']")
+  # Each numbered module and the setup guide end with a single closed R menu.
+  numbered <- length(xml2::xml_find_all(content, ".//h1/span[@class='header-section-number']")) > 0L
+  if (numbered || pages[[i]][[1]] == "setup.html") {
+    stopifnot(length(labs) == 1L,
+              trimws(xml2::xml_text(xml2::xml_find_first(labs, "./summary"))) == "Optional R programming",
+              !length(xml2::xml_find_all(labs, "following::*[ancestor::section[@id='section-']]")))
+  }
   stopifnot(!length(xml2::xml_find_all(labs, "self::*[@open]")))
   xml2::xml_remove(labs)
-  stopifnot(!length(xml2::xml_find_all(content, ".//pre/code[contains(@class,'sourceCode r')]")))
+  stopifnot(!length(xml2::xml_find_all(content, ".//pre")))
   pages[[i]][[3]] <- trimws(gsub("[[:space:]]+", " ", xml2::xml_text(content)))
 }
 jsonlite::write_json(pages, search_file, auto_unbox = TRUE)

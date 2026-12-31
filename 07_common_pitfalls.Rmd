@@ -1,6 +1,6 @@
 # Common Pitfalls in Causal Analysis {#other-common-pitfalls-and-how-to-identify-them}
 
-**What could make a treatment appear beneficial even if it had no effect?** Follow one person from eligibility through measurement, treatment and follow-up. Look for decisions that change who enters the comparison or how their outcomes are recorded.
+**Would winning an Oscar make an actor live longer?** Before comparing winners with other nominees, ask what had to happen for an actor to enter the winners' group. We will return to that question after looking at how studies measure, select and follow people.
 
 <!--
 > Slides: [**Module 7**](https://drive.google.com/file/d/1Hy4E4ql9JCevZickhy3o5KUFXZI7Jukm/view?usp=sharing)
@@ -15,17 +15,119 @@
 
 ## Measurement Error
 
-Consider a study of weekly physical activity. A questionnaire asks participants to recall their total hours of exercise. What would happen if two people with the same activity level remembered it differently?
+A blood pressure cuff can give different readings minutes apart. Someone recently diagnosed with a disease may recall past exposures more carefully than someone without that diagnosis. To predict the effect of an error, first identify **which variable is measured poorly** and **what affects the measurement**.
 
-**Nondifferential exposure error** means the recorded exposure, given the true exposure and relevant covariates, does not depend on the outcome. In a simple linear regression with independent, mean-zero additive exposure error, the slope shrinks toward zero. This direction of bias does not hold for every form of nondifferential error.
+**Error in treatment or exposure.** Let $W$ represent actual physical activity and $W^*$ the amount someone reports. If the error in the report is independent of heart disease given actual activity and relevant covariates, the exposure error is nondifferential. In a simple linear model with independent, mean-zero additive error, the slope shrinks toward zero. When the error variance equals the true exposure variance, the expected slope is halved. Other error mechanisms can behave differently.
 
-Suppose true activity and measurement error both have a standard deviation of two hours. The true activity accounts for half of the measured variance, $4/(4+4) = 0.5$. Under this model, a true slope of 2 outcome units per hour would appear as a slope of 1 in the population. Increasing the sample size can make that biased estimate more precise.
+If people with heart disease recall past activity differently from people without it, even at identical activity levels, the error is differential. The association may become larger, smaller or change direction.
 
-**Differential exposure error** arises if people with the same exposure recall it differently depending on their outcome. The observed association could become larger, smaller or even change direction.
+**Error in confounders.** Suppose socioeconomic circumstances affect both exposure and health. Income alone may miss differences in education, wealth and social support. Adjustment for recorded income can leave **residual confounding** because the proxy captures only part of what made the groups different.
 
-<details class="r-lab"><summary>Optional R programming · Measure the effect of exposure noise</summary>
+An important question for a paper's methods section is whether the investigators validated the measurements and whether the validation applies to both comparison groups.
 
-Compare slopes for true and recorded activity. Change the error standard deviation and predict how the slope will change before running the example again.
+## Selection Bias
+
+Who appears in the analysis? Hospital admission, continued employment, survey response and complete follow-up can all determine whether a person's outcome is observed.
+
+Suppose both treatment $W$ and a high outcome value $Y$ increase the chance of appearing in a study. Selection $S$ is a **collider** on $W \rightarrow S \leftarrow Y$. Restricting the analysis to $S=1$ opens this path. Among selected participants, untreated people may disproportionately have high outcomes. An apparent treatment benefit can arise even when treatment has no effect.
+
+Consider the **healthy worker effect**. People in good health may be more likely to start or keep a job. Comparing employees with the entire population can make workers appear healthier even when occupational exposure is harmful. Who would make a more credible comparison group?
+
+The same question arises in other settings.
+
+- **Loss to follow-up.** Do treatment and worsening health affect who returns for the next visit?
+- **Survivor bias.** Did the study exclude people who died before enrollment or assessment?
+- **Berkson's bias.** Can either of two conditions lead to hospital admission, creating an association when we study hospitalized patients alone?
+
+Trace each exclusion from the eligible population to the final sample. Draw possible causes of selection and identify which paths conditioning on selection could open.
+
+## Non-Compliance
+
+In a hypothetical trial of heart transplantation and five-year mortality, some people assigned to surgery never receive a transplant. Keep three variables separate.
+
+- $Z$ records randomized assignment.
+- $W$ records whether the patient received the transplant.
+- $Y$ records death within five years.
+
+An **intention-to-treat** comparison uses $Z$ and targets the effect of assignment. Under complete follow-up, this preserves the randomized comparison. Actual receipt $W$ may depend on a patient's health $U$, which also affects mortality. A simple comparison by receipt can therefore be confounded.
+
+A **per-protocol** question asks what would happen if participants followed the specified strategies. It requires an argument for how to account for factors that affect adherence and outcomes. Dropping people who deviated from assignment can introduce selection bias.
+
+Could $Z$ serve as an instrument for $W$? If assignment changes other care and thereby affects mortality directly, the exclusion restriction fails. Even with randomization, a complier effect requires further assumptions, including relevance and monotonicity.
+
+## Competing risks and immortal time bias
+
+### Competing risks
+
+A study asks whether a drug changes the probability of dying from cancer within five years. A patient who dies from heart disease during that period can no longer die from cancer. Heart disease death is a **competing event**.
+
+If the drug also changes cardiovascular mortality, the probability of dying from cancer can change simply because more or fewer people remain alive. For the real-world probability of cancer death, examine cumulative incidence with competing deaths accounted for. Explain which question a reported risk or hazard answers.
+
+### Immortal time bias
+
+Return to the Oscar example. Imagine starting the clock at first nomination and grouping actors by whether they ever win during their lifetime.
+
+| Actor | Before the award | Later follow-up |
+|:--|:--|:--|
+| A eventually wins | Must survive until the award to qualify as a winner | Contributes time as a winner |
+| B never wins | May die before the next award ceremony | Never contributes time as a winner |
+
+If we credit Actor A's entire follow-up to winning, the winners' group gets years of guaranteed survival before the award. That time can make winning appear protective even if the award changes nothing.
+
+In a drug study, the same mistake occurs when patients count as treated from enrollment because they start a drug later. Align eligibility, assignment and follow-up. Compare people who are still eligible at the same time and account for when treatment actually begins.
+
+## Ecological fallacy and reverse causation
+
+### Ecological fallacy
+
+Countries with higher chocolate consumption have been observed to have more Nobel laureates per capita. We do not know whether the people who ate more chocolate were the people who won prizes. National wealth could influence both food purchases and opportunities for research. An individual causal conclusion from this comparison would be an **ecological fallacy**.
+
+For a county project, ask whether the decision concerns counties or individuals. Match the conclusion to the unit the study can actually compare.
+
+### Reverse causation
+
+Does low physical activity contribute to depression, or do early symptoms of depression reduce physical activity? A single survey can be consistent with either explanation. A timeline showing when symptoms began, when activity changed and when the diagnosis was recorded helps separate them. The date of diagnosis may be much later than the start of symptoms.
+
+Exposure must precede the outcome it is proposed to cause. That ordering alone cannot rule out shared causes. Repeated measurements, a credible experiment or an appropriate instrument can help distinguish competing explanations.
+
+## Publication bias and misinterpretation
+
+If studies with striking results are more likely to appear in journals, a literature review may overstate the evidence. This is **publication bias**. A related problem arises within a study when investigators try many outcomes, subgroups or models and report only those with small p-values. This selective practice is often called **p-hacking**.
+
+Compare the published analysis with the protocol. Which outcomes were planned? Which analyses were exploratory? In your own report, document changes and explain what prompted them, including when the results were inconclusive.
+
+### Interpreting effect sizes and uncertainty
+
+A narrow confidence interval can coexist with serious bias. A wide interval that covers zero may also include effects large enough to matter. State the estimated contrast in the outcome's units, describe the uncertainty and explain which conclusions depend on unverified assumptions.
+
+**Checklist item 8. What other threats could undermine the conclusions?** Name a plausible source of bias, explain how it could change the comparison and identify what evidence would help you assess it. If you cannot predict the direction of bias, say why.
+
+## Apply the full checklist to air pollution and mortality
+
+Does long-term exposure to fine particulate matter increase mortality? For this classroom exercise, let $W=1$ indicate an annual mean PM$_{2.5}$ concentration **above 9 µg/m³** and $W=0$ a concentration **at or below 9 µg/m³**. A value of exactly 9 belongs in the comparison group. We use the level of the [EPA primary annual PM₂.₅ standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) as a teaching cutoff. The standard averages three annual means. A single year of exposure cannot establish attainment. What intervention would produce the proposed exposure contrast?
+
+Use the [eight checklist questions](the-complete-causal-credibility-checklist.html) to evaluate a proposed study before seeing any results.
+
+1. **Question.** Whose mortality are we studying, over what period and under which exposure strategies?
+2. **Assignment.** How do residence, emissions and weather determine exposure?
+3. **Comparison.** Where can we find comparable populations on both sides of the cutoff?
+4. **Confounding.** Could baseline smoking, income or access to care explain a difference in mortality?
+5. **Adjustment.** Which variables does the DAG suggest we need, and how well are they measured?
+6. **Estimation.** How will we estimate mortality risk over the same follow-up period and account for dependence among nearby areas?
+7. **Effect modification and mediation.** Could the effect of pollution on mortality differ by baseline age? Which pathways might connect exposure to death?
+8. **Other threats.** How could moving during follow-up or assigning an area average to every resident distort the comparison?
+
+The [Research Incubator](research-incubator.html#pm25) air pollution track examines healthcare utilization. Its emergency visit rate cannot answer the mortality question above. For your own study, check that your outcome, exposure period and unit of analysis match the decision you want to inform.
+
+::: {.project-task}
+**Team project.** Check your data against the protocol. Trace one row from eligibility to outcome, identify who was excluded and flag one threat to your interpretation. Record a feasible check or limitation for the final report. This Week 7 exercise is ungraded. Assignment 2 covers material through Module 6.
+:::
+
+<details class="r-lab"><summary>Optional R programming</summary>
+
+**Measure the effect of exposure noise**
+
+The true slope in this simulation is 2 and the error variance equals the exposure variance. Compare slopes for true and recorded activity. Change the error standard deviation and predict how the slope will change before running the example again.
 
 ```r
 set.seed(42)
@@ -47,15 +149,7 @@ cat("True effect: 2\n")
 cat("Attenuation factor:", round(coef(model_measured)["W_measured"] / coef(model_true)["W_true"], 3), "\n")
 ```
 
-</details>
-
-### Measurement bias in a smoking study
-
-Suppose participants in a lung cancer study underreport smoking. If everyone understates their daily consumption by exactly one cigarette, a linear model with an intercept keeps the same slope. If the amount of underreporting varies, the slope may change. Ask whether the study validated the reports and whether reporting errors differed by diagnosis.
-
-A diagram can distinguish true smoking exposure $W$ from the report $W^*$. Both the true exposure and a reporting factor $U$ can influence the recorded value, giving $W \rightarrow W^* \leftarrow U$. The reporting process matters even when the study measures the outcome accurately.
-
-<details class="r-lab"><summary>Optional R programming · Compare true and recorded exposure</summary>
+**Compare true and recorded exposure**
 
 This illustration uses a continuous outcome score and arbitrary exposure units. Compare the two fitted slopes, then set the reporting error standard deviation to zero to isolate the constant shift.
 
@@ -93,13 +187,7 @@ plot(
 )
 ```
 
-</details>
-
-## Measurement Error in Confounders
-
-**Residual confounding** can remain after adjustment when a measured variable captures only part of a shared cause of treatment and outcome. If a study adjusts for age using a single group for everyone over 65, treated patients could still be older within that group. Ask how precisely the investigators measured the confounder and whether a better measure is available.
-
-<details class="r-lab"><summary>Optional R programming · Adjust for a noisy confounder</summary>
+**Adjust for a noisy confounder**
 
 The treatment effect is 3 in this example. Compare the unadjusted estimate with estimates adjusted for the true confounder and for its noisy proxy.
 
@@ -124,17 +212,7 @@ cat("Adjusted (measured confounder):", round(coef(model_meas_adj)["W"], 3), "\n"
 cat("True effect: 3\n")
 ```
 
-</details>
-
-## Selection Bias
-
-Who appears in the analysis? Hospital admission, continued employment, survey response and complete follow-up can all determine whether a person's outcome is observed.
-
-Suppose both treatment $W$ and a high outcome value $Y$ increase the chance of appearing in a study. Selection $S$ is a **collider** on $W \rightarrow S \leftarrow Y$. Restricting the analysis to $S=1$ opens this path. Among selected participants, untreated people may disproportionately have high outcomes. An apparent treatment benefit can arise even when treatment has no effect.
-
-Compare the eligibility criteria with the final analytic sample. Identify every exclusion, ask what might cause it and draw those causes on the DAG. A high response rate alone cannot establish that the comparison is fair.
-
-<details class="r-lab"><summary>Optional R programming · Compare a source population with a selected sample</summary>
+**Compare a source population with a selected sample**
 
 Treatment and outcome are independent in the source population. Compare the observed mean differences before and after selecting participants, then inspect the distributions.
 
@@ -180,15 +258,7 @@ ggplot(plot_df, aes(x = W, y = Y, fill = W)) +
   theme(legend.position = "bottom")
 ```
 
-</details>
-
-## Non-Compliance
-
-A trial randomly assigns patients to an offer of care coordination. Some patients decline the offer. Comparing groups by assignment $Z$ preserves randomization and targets the effect of offering the program, assuming appropriate outcome follow-up. Comparing people by actual participation $W$ answers a different question.
-
-People who participate might have more time, better transportation or different health needs. Those factors can affect the outcome too. To estimate the effect of participation, explain how the analysis addresses those differences. Dropping people who declined can undo the original comparability.
-
-<details class="r-lab"><summary>Optional R programming · Draw assignment and treatment receipt separately</summary>
+**Draw assignment and treatment receipt separately**
 
 In this DAG, $U$ affects both participation and the outcome. The arrow from $Z$ to $Y$ allows an offer to influence outcomes through pathways other than participation. Trace the path that could confound a comparison based on $W$.
 
@@ -223,15 +293,7 @@ plot(
 )
 ```
 
-</details>
-
-## Immortal Time Bias
-
-A cohort study starts follow-up at hospital discharge and classifies patients as treated if they ever start a drug. Someone who starts on day 30 had to survive the first 30 days to enter the treated group. A patient who died on day 10 had no such opportunity. Counting those 30 days as treated time can make the drug appear protective.
-
-Draw a timeline for each group. Align eligibility, treatment assignment and the start of follow-up. If treatment starts at different times, consider a design that compares patients who are eligible at the same time or a method that accounts for changing treatment status and relevant confounding. Resetting the clock for treated patients alone leaves the comparison unresolved.
-
-<details class="r-lab"><summary>Optional R programming · Compare survival with and without immortal time</summary>
+**Compare survival with and without immortal time**
 
 Treatment has no effect in this example. First group patients by whether they ever receive treatment. Then count the time before treatment starts as untreated time and compare event rates. This second calculation works for this simple example with independent treatment timing and constant hazards.
 
@@ -262,15 +324,7 @@ cat("Untreated death rate:", sum(!treated) / untreated_time, "\n")
 cat("Treated death rate:", sum(treated) / treated_time, "\n")
 ```
 
-</details>
-
-## Ecological Fallacy
-
-Suppose counties with more wildfire smoke have higher respiratory hospitalization rates. These county averages alone cannot tell us whether the residents with the greatest exposure were the ones hospitalized. An **ecological fallacy** occurs when we use a group-level association to draw an unsupported conclusion about individuals.
-
-County-level evidence can still address county-level decisions. Match the population in your conclusion to the unit you analyzed, and consider shared causes such as geography or access to care.
-
-<details class="r-lab"><summary>Optional R programming · Compare individual and country-level associations</summary>
+**Compare individual and country-level associations**
 
 In this illustration, country wealth influences both chocolate consumption and a hypothetical achievement score. Compare the association across country averages with the association between individuals after adjustment for wealth.
 
@@ -320,25 +374,3 @@ ggplot(country_df, aes(x = chocolate, y = achievement)) +
 ```
 
 </details>
-
-## Non-Causal Diagrams
-
-A diagram of correlations can show which variables move together. A causal DAG goes further by stating which variables may cause others. Before choosing an adjustment set, explain what each arrow represents and which events happened first.
-
-For example, patients with more symptoms may seek care more often. An association between visits and symptom severity could reflect symptoms driving visits. Check whether the outcome process began before the recorded treatment, a form of reverse causation.
-
-## Publication Bias and P-Hacking
-
-If studies with striking results are more likely to appear in journals, a literature review may overstate the evidence. This is **publication bias**. A related problem arises within a study when investigators try many outcomes, subgroups or models and report only those with small p-values. This selective practice is often called **p-hacking**.
-
-Compare the published analysis with the protocol. Which outcomes were planned? Which analyses were exploratory? In your own report, document changes and explain what prompted them, including when the results were inconclusive.
-
-## Over- and Mis-Interpretation of Statistical Analyses
-
-A narrow confidence interval can coexist with serious bias. A wide interval that covers zero may also include effects large enough to matter. State the estimated contrast in the outcome's units, describe the uncertainty and explain which conclusions depend on unverified assumptions.
-
-**Checklist item 8. What other threats could undermine the conclusions?** Name a plausible source of bias, explain how it could change the comparison and identify what evidence would help you assess it. If you cannot predict the direction of bias, say why.
-
-::: {.project-task}
-**Team project.** Check your data against the protocol. Trace one row from eligibility to outcome, identify who was excluded and flag one threat to your interpretation. Record a feasible check or limitation for the final report. This Week 7 exercise is ungraded. Assignment 2 covers material through Module 6.
-:::

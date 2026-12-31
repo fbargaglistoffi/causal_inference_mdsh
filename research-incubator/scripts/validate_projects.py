@@ -49,7 +49,7 @@ def check(p,app,manifest):
         raw['saipe_median_household_income_kusd']=raw.saipe_median_household_income_usd/1000
         comparators={'smoke_mean_ge_0_5':('wildfire_pm25_mean_ug_m3',lambda s:s>=.5),
                      'heat_rel95_ge15':('heat_tmax_rel95_days',lambda s:s>=15),
-                     'pm25_mean_gt7':('pm25_lag1_ug_m3',lambda s:s>7),
+                     'pm25_mean_gt9':('pm25_lag1_ug_m3',lambda s:s>9),
                      'primary_care_lt60':('primary_care_per_100k',lambda s:s<60)}
         v,cmp=comparators[tx]
         z=raw[v].notna();assert raw.loc[z,tx].eq(cmp(raw.loc[z,v]).astype(int)).all()

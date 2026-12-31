@@ -5,8 +5,8 @@
     "births_annual_pm25.csv.gz": "7a83e4aba87698ab5590ba89aa6474c12a3fd27573440aa11b5353fff98f929c",
     "climate_extremes_county_year.csv.gz": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0"
   },
-  "design": "2018 annual exposures and 2019 births in the 574 named counties in source; baseline cutoff 2016; no individual gestational exposure.",
-  "treatment": "pm25_mean_gt7",
+  "design": "2019 births in 574 named counties; baseline cutoff 2016; no individual gestational exposure. 2018 modeled annual county mean total PM2.5 >9 vs <=9 ug/m3. The cutoff references the current EPA primary annual level. A single modeled year cannot determine attainment.",
+  "treatment": "pm25_mean_gt9",
   "outcome": "preterm_birth_pct",
   "candidate_covariates": [
     "saipe_median_household_income_kusd",
@@ -37,8 +37,8 @@
   "no_code_rows": 574,
   "excluded_in_no_code": 0,
   "treatment_counts_no_code": {
-    "1": 338,
-    "0": 236
+    "0": 547,
+    "1": 27
   },
   "missing_by_field_research": {
     "county_fips": 0,
@@ -75,11 +75,11 @@
     "heat_tmax_rel95_days": 0,
     "heat_tmax_abs95f_days": 0,
     "heat_index_abs100f_days": 0,
-    "pm25_mean_gt7": 0,
+    "pm25_mean_gt9": 0,
     "heat_rel95_ge15": 0
   },
   "file_sha256": {
-    "research.csv.gz": "6689bdecca26a3b884a79b5195062e6657b1ab7dee13e9b4de06f169e509949f",
-    "no_code.csv": "6dc47c6062f42531a9b638e5dd5a181d157fbc76049c759069221b48d28518b0"
+    "research.csv.gz": "4cfe82ba66984b04e03952c3af186a89881235b43936310f8fbccbcdc710ab5e",
+    "no_code.csv": "f183b364fd7185c7933966314fa72d52ef3971bd3f84499ff13a2f3cc8e4ea67"
   }
 }
