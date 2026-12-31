@@ -10,7 +10,7 @@ description: "BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoni
 
 <div class="course-term">BIOSTAT M235 &nbsp; / &nbsp; MDSH &nbsp; / &nbsp; Winter 2027</div>
 
-In teams of three or four, design a study and use health data to inform a decision. Present your findings in Week 10.
+This course introduces the principles and methods of causal inference, with applications in public health and medicine.
 
 <div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Research tracks</a><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></div>
 
@@ -20,7 +20,7 @@ In teams of three or four, design a study and use health data to inform a decisi
 
 | Week | Class | Project milestone |
 |:---|:---|:---|
-| 1 | [Foundations of causal thinking](foundations-of-causal-thinking.html) | Form a team and draft a question. |
+| 1 | [Foundations of causal thinking](foundations-of-causal-thinking.html) | Form a team of three or four and draft a question. |
 | 2 | [Randomized controlled trials](randomized-controlled-trials.html) | Find studies, [rank two papers](assignments.html#assignment-1) and [set up GitHub](setup.html#github). |
 | 3 | [Observational studies](observational-studies.html) | Identify plausible confounders. |
 | 4 | [Causal diagrams](introduction-to-causal-diagrams-dags.html) | Draw a DAG and draft the protocol. |
