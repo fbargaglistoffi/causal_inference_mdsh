@@ -54,11 +54,39 @@ def check(p,app,manifest):
         v,cmp=comparators[tx]
         z=raw[v].notna();assert raw.loc[z,tx].eq(cmp(raw.loc[z,v]).astype(int)).all()
         assert raw.loc[~z,tx].isna().all()
-    else:
+    elif p.name == '08-personalized-medicine':
         assert raw.unit_id.is_unique and no.age.ge(65).all()
         assert 'ptid' not in raw and not any('dte' in c for c in raw.columns)
         raw=raw.loc[raw.age.ge(65)]
+    elif p.name == '06-camden-hotspotting':
+        assert raw.unit_id.is_unique and len(raw)==782
+        assert j['no_code_filter']=='all_research_rows'
+        assert 'RCT_ID_TV2' not in raw and set(raw[y])=={0,1}
+        assert raw.groupby(tx)[y].sum().to_dict()=={0:240,1:245}
+        assert raw.groupby(tx).size().to_dict()=={0:389,1:393}
+    elif p.name == '07-smoking-cessation':
+        assert raw.unit_id.is_unique and len(raw)==2000
+        assert j['no_code_filter']=='cares_wave3_two_arm'
+        assert raw.assignment_arm.value_counts().to_dict()=={'CARES':781,'control':616,'cue_cards':603}
+        assert raw.loc[raw.assignment_arm.eq('cue_cards'),tx].isna().all()
+        assert raw.loc[raw.assignment_arm.eq('CARES'),tx].eq(1).all()
+        assert raw.loc[raw.assignment_arm.eq('control'),tx].eq(0).all()
+        assert raw[y].eq(raw.urine_test_pass_12m.eq(1).astype(int)).all()
+        assert raw.urine_test_pass_12m.isna().sum()==839
+        wave3=raw.loc[raw.marketing_wave.eq(3)]
+        assert wave3.allocation_cluster.is_unique
+        assert wave3.groupby('assignment_arm')[y].mean().round(3).to_dict()=={'CARES':.115,'control':.085,'cue_cards':.097}
+        raw=wave3.loc[wave3[tx].notna()]
+        assert len(raw)==1046
+    else:
+        raise AssertionError(f'Unknown non-county track {p.name}')
     expected=raw[['unit_id',tx,y,*cv]].dropna()
+    if 'no_code_eligible_rows' in j:
+        assert len(raw)==j['no_code_eligible_rows']
+        assert len(raw)-len(expected)==j['no_code_excluded_missing']
+        assert {str(int(k)):int(v) for k,v in no[y].value_counts().items()}==j['event_counts_no_code']
+        assert {str(int(w)):{'n':len(g),'events':int(g[y].sum())} for w,g in no.groupby(tx)}==j['event_counts_by_arm_no_code']
+
     pd.testing.assert_frame_equal(no.reset_index(drop=True),expected.reset_index(drop=True),check_dtype=False,check_exact=False,rtol=1e-12,atol=1e-12)
     if app:
         # Test only numerical compatibility, not validity of identification assumptions.

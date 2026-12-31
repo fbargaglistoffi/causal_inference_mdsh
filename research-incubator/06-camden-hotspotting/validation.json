@@ -1,0 +1,85 @@
+{
+  "source": "https://doi.org/10.7910/DVN/ZJVVQZ",
+  "source_version": "2.0",
+  "source_file": "analysis_claims.dta",
+  "source_file_url": "https://dataverse.harvard.edu/file.xhtml?fileId=6319548&version=2.0",
+  "license": "CC0 1.0",
+  "source_md5": "9ae3e6f7ce8dfceb02f6f8d423da01da",
+  "source_sha256": "4394aaab6bd8f3688efef29432acc2a001efafb99e4dc0cc912e392dccbe27bd",
+  "design": "RCT assignment to care coordination vs usual care; any inpatient readmission within 180 days of index discharge. Published analysis sample (782 of 800 randomized).",
+  "no_code_filter": "all_research_rows",
+  "published_check": "NEJM Table 4: control 61.70%, treatment 62.34%; 240/389 and 245/393 exactly reproduce rates.",
+  "original_randomized_n": 800,
+  "source_row_identifier_check": "782 unique nonmissing original random IDs; replaced by synthetic row labels",
+  "source_assignment_counts": {
+    "1": 393,
+    "0": 389
+  },
+  "research_rows": 782,
+  "no_code_rows": 782,
+  "no_code_eligible_rows": 782,
+  "no_code_excluded_design": 0,
+  "no_code_excluded_missing": 0,
+  "treatment": "hotspotting_offer",
+  "outcome": "readmission_180d",
+  "candidate_covariates": [
+    "male",
+    "age_45_64",
+    "age_65_plus",
+    "prior_admissions_0_180d",
+    "prior_admissions_181_365d",
+    "has_primary_care_provider",
+    "usual_care_ed_or_urgent",
+    "high_school_graduate",
+    "self_rated_poor_health",
+    "mobility_needs_help"
+  ],
+  "treatment_counts_no_code": {
+    "1": 393,
+    "0": 389
+  },
+  "event_counts_no_code": {
+    "1": 485,
+    "0": 297
+  },
+  "event_counts_by_arm_no_code": {
+    "0": {
+      "n": 389,
+      "events": 240
+    },
+    "1": {
+      "n": 393,
+      "events": 245
+    }
+  },
+  "missing_by_field_research": {
+    "unit_id": 0,
+    "hotspotting_offer": 0,
+    "readmission_180d": 0,
+    "male": 0,
+    "age_45_64": 0,
+    "age_65_plus": 0,
+    "prior_admissions_0_180d": 0,
+    "prior_admissions_181_365d": 0,
+    "has_primary_care_provider": 0,
+    "usual_care_ed_or_urgent": 0,
+    "high_school_graduate": 0,
+    "self_rated_poor_health": 0,
+    "mobility_needs_help": 0,
+    "medicaid_at_index": 0,
+    "index_asthma": 0,
+    "index_heart_failure": 0,
+    "index_diabetes": 0,
+    "index_copd_emphysema": 0,
+    "readmission_30d": 0,
+    "readmission_90d": 0,
+    "readmission_365d": 89,
+    "readmission_count_180d": 0,
+    "multiple_readmissions_180d": 0,
+    "hospital_days_180d": 0
+  },
+  "file_sha256": {
+    "research.csv.gz": "fad295cf506eecc7d0d74ac97e8265e23aead5ea2809e724f89376846a11d9ae",
+    "no_code.csv": "78b45ed5d7b912be112c175ba96be8bc84cd23336fc653b4f032ba7713322476"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "source": "https://doi.org/10.7910/DVN/28273",
+  "source_version": "2.3",
+  "source_archive": "Karlan - Smoking Cessation Dataverse files.zip",
+  "source_archive_file_url": "https://dataverse.harvard.edu/file.xhtml?persistentId=doi:10.7910/DVN/28273/W0IJ5Z&version=2.3",
+  "source_member": "Karlan - Smoking Cessation Dataverse files/data/cares1yr_preanalysis.dta",
+  "license": "CC0 1.0",
+  "source_archive_md5": "45fc8838820080e9543ef8c09d9a675b",
+  "source_archive_sha256": "60e60abae2fc3cb5ec582f08d99ee8cedeb59eee571722c5efe72104487f0bfb",
+  "source_sha256": "85032d2ea12094634e6639cbc9799a5d349f0b376abf73a1a8211f045c25322f",
+  "design": "CARES randomized offer vs usual control; no-code restricts to marketing wave 3 (Ampayon), excludes cue-card arm, and uses documented 12-month urine-test passage (non-testers coded 0; actual smoking status unknown).",
+  "no_code_filter": "cares_wave3_two_arm",
+  "published_check": "Table 2 wave 3: 515 CARES, 536 cue cards, 531 control; documented passage rates 0.115, 0.097, 0.085, reproduced from original code assumption 1.",
+  "source_arm_counts": {
+    "CARES": 781,
+    "cue_cards": 603,
+    "control": 616
+  },
+  "source_row_identifier_check": "2000 rows, no exact duplicate source rows; no documented unique participant ID; synthetic row labels and synthetic allocation cluster labels",
+  "research_observed_urine_results": 1161,
+  "research_missing_urine_results": 839,
+  "research_rows": 2000,
+  "no_code_rows": 1043,
+  "no_code_eligible_rows": 1046,
+  "no_code_excluded_design": 954,
+  "no_code_excluded_missing": 3,
+  "treatment": "cares_offer",
+  "outcome": "verified_abstinence_12m",
+  "candidate_covariates": [
+    "female",
+    "age",
+    "cigarettes_per_day",
+    "tried_quit_past_year",
+    "wants_to_quit"
+  ],
+  "treatment_counts_no_code": {
+    "0": 530,
+    "1": 513
+  },
+  "event_counts_no_code": {
+    "0": 939,
+    "1": 104
+  },
+  "event_counts_by_arm_no_code": {
+    "0": {
+      "n": 530,
+      "events": 45
+    },
+    "1": {
+      "n": 513,
+      "events": 59
+    }
+  },
+  "missing_by_field_research": {
+    "unit_id": 0,
+    "cares_offer": 603,
+    "verified_abstinence_12m": 0,
+    "female": 0,
+    "age": 5,
+    "cigarettes_per_day": 3,
+    "tried_quit_past_year": 1,
+    "wants_to_quit": 0,
+    "assignment_arm": 0,
+    "assignment_arm_detail": 0,
+    "marketing_wave": 0,
+    "allocation_cluster": 0,
+    "urine_test_pass_12m": 839,
+    "found_12m": 2,
+    "took_urine_test_12m": 782,
+    "cares_takeup": 0
+  },
+  "file_sha256": {
+    "research.csv.gz": "97fc12d53060b032360d15fedb561e2e99e86b94c0fe6e9210de30e57f4330d2",
+    "no_code.csv": "2d712229698fbcb3d5b29fb800afd8e4068cd405287e140fa84ab64090691916"
+  }
+}
