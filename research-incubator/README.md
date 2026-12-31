@@ -48,6 +48,7 @@ Select baseline covariates using your causal diagram. Percentages run from 0 to 
 | `unemployment_pct` | Percent unemployed in the labor force |
 | `baseline_tmax_c` | Annual average daily maximum temperature in °C, baseline year |
 | `baseline_specific_humidity_g_kg` | Annual average specific humidity (g/kg), baseline year |
+| `baseline_asthma_discharges_per_1000` | [Track 2](02-wildfire-smoke/) only. Asthma discharges per 1,000 eligible fee-for-service Medicare beneficiaries in 2016, before the 2018 smoke exposure |
 
 Check the year columns against the baseline cutoff. Avoid automatic adjustment for IDs, constant years, treatment-defining exposures, other outcomes and outcome denominators.
 

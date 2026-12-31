@@ -69,11 +69,18 @@ def publish(source, slug, data, tx, outcome, covars, source_files, design):
     print(slug,len(data),len(model),result['treatment_counts_no_code'],flush=True)
 
 def climate(source, slug):
+    covars=CANDIDATES.copy()
     common=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year']+CANDIDATES
     if slug=='02-wildfire-smoke':
         exp=['wildfire_pm25_mean_ug_m3','wildfire_pm25_max_daily_ug_m3','wildfire_days_ge5','wildfire_days_ge10','wildfire_positive_days','wildfire_modeled_smoke_days']
         outcomes=['asthma_discharges_per_1000','asthma_discharges_per_1000_denom_group','copd_discharges_per_1000','copd_discharges_per_1000_denom_group']
         d=read(source,NATIONAL,common+outcomes,2019)
+        # Use the 2016 rate to capture county differences before the 2018 smoke exposure.
+        prior='baseline_asthma_discharges_per_1000'
+        baseline=read(source,NATIONAL,[outcomes[0]],2016).rename(
+            columns={'year':'baseline_year',outcomes[0]:prior})
+        d=d.merge(baseline,on=['county_fips','baseline_year'],how='left',validate='one_to_one')
+        covars.append(prior)
         t=read(source,CLIMATE,exp,2018,'exposure_year')
         tx='smoke_mean_ge_0_5';outcome=outcomes[0]
         threshold=lambda d:binary(d[exp[0]],lambda v:v>=0.5)
@@ -90,7 +97,7 @@ def climate(source, slug):
     d=d.merge(t,on='county_fips',validate='one_to_one',how='left')
     assert len(d)==3108 and d[exp].notna().all().all()
     d[tx]=threshold(d)
-    publish(source,slug,d,tx,outcome,CANDIDATES,[NATIONAL,CLIMATE],
+    publish(source,slug,d,tx,outcome,covars,[NATIONAL,CLIMATE],
         'US contiguous counties: baseline ends by 2016, exposure 2018, outcome 2019. Equal unit weight; threshold is an illustrative binary comparison, not a health standard.')
 
 def pm(source):

@@ -17,7 +17,8 @@
     "nh_black_pct",
     "hispanic_pct",
     "baseline_tmax_c",
-    "baseline_specific_humidity_g_kg"
+    "baseline_specific_humidity_g_kg",
+    "baseline_asthma_discharges_per_1000"
   ],
   "research_candidate_covariates": [
     "saipe_median_household_income_usd",
@@ -28,7 +29,8 @@
     "nh_black_pct",
     "hispanic_pct",
     "baseline_tmax_c",
-    "baseline_specific_humidity_g_kg"
+    "baseline_specific_humidity_g_kg",
+    "baseline_asthma_discharges_per_1000"
   ],
   "no_code_unit_conversion": {
     "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
@@ -60,6 +62,7 @@
     "baseline_weather_year": 0,
     "baseline_tmax_c": 3,
     "baseline_specific_humidity_g_kg": 3,
+    "baseline_asthma_discharges_per_1000": 1,
     "exposure_year": 0,
     "wildfire_pm25_mean_ug_m3": 0,
     "wildfire_pm25_max_daily_ug_m3": 0,
@@ -70,7 +73,7 @@
     "smoke_mean_ge_0_5": 0
   },
   "file_sha256": {
-    "research.csv.gz": "356c17c7a447cb27b0e9c438fccf5655179f5199ec2146e43ce1f5f1869a7865",
-    "no_code.csv": "86423bbd52b62c4201734ef312cb7ee70929724c5c894b954ae03fbf9be9e29c"
+    "research.csv.gz": "5806c7422a6eac8d00513eb209a048297675e4fdfc9c8cc96571ed78bf2e726e",
+    "no_code.csv": "97e2f30ac8c49b4fc127ad389b015ea7854283255d4bcd6914bb564340657012"
   }
 }

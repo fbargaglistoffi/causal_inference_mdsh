@@ -47,6 +47,18 @@ def check(p,app,manifest):
         assert raw.county_fips.str.fullmatch(r'\d{5}').all() and raw.county_fips.is_unique
         raw['unit_id']='county_'+raw.county_fips
         raw['saipe_median_household_income_kusd']=raw.saipe_median_household_income_usd/1000
+        if p.name=='02-wildfire-smoke':
+            prior='baseline_asthma_discharges_per_1000'
+            assert prior in cv and prior in j['research_candidate_covariates']
+            assert (tx,y)==('smoke_mean_ge_0_5','asthma_discharges_per_1000')
+            assert raw.baseline_year.eq(2016).all() and raw.exposure_year.eq(2018).all() and raw.year.eq(2019).all()
+            panel=pd.read_csv(ROOT/'panels/data/processed/national_county_year.csv.gz',
+                              usecols=['county_fips','year',y],dtype={'county_fips':str})
+            for year,col in [(2016,prior),(2019,y)]:
+                source=panel.loc[panel.year.eq(year)].set_index('county_fips')[y].sort_index()
+                actual=raw.set_index('county_fips')[col].sort_index()
+                pd.testing.assert_series_equal(actual,source,check_names=False,check_exact=True)
+                assert actual.isna().sum()==j['missing_by_field_research'][col]
         comparators={'smoke_mean_ge_0_5':('wildfire_pm25_mean_ug_m3',lambda s:s>=.5),
                      'heat_rel95_ge15':('heat_tmax_rel95_days',lambda s:s>=15),
                      'pm25_mean_gt9':('pm25_lag1_ug_m3',lambda s:s>9),
