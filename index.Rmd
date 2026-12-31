@@ -12,11 +12,18 @@ description: "BIOSTAT M235, UCLA MDSH, Winter 2027. Study design, causal reasoni
 
 This course introduces the principles and methods of causal inference, with applications in public health and medicine.
 
+## Teaching team {- #office-hours}
+
+**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor · [Email](mailto:falco@ucla.edu) · [GitHub](https://github.com/fbargaglistoffi)  
+**[Timothy Shen](https://github.com/timothyzshen)** · Teaching assistant · [Email](mailto:tzshen@g.ucla.edu) · Projects, grading and attendance
+
+See the MDSH calendar for meeting details and office hours.
+
 <div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Research tracks</a><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></div>
 
 ## Weekly schedule {- #schedule}
 
-**First class · Saturday, January 9.** Three-hour sessions meet online weekly and in person one weekend a month, on both Saturday and Sunday. Attendance is mandatory.
+Three-hour sessions meet online weekly and in person one weekend a month, on both Saturday and Sunday. Attendance is mandatory.
 
 | Week | Class | Project milestone |
 |:---|:---|:---|
@@ -30,13 +37,6 @@ This course introduces the principles and methods of causal inference, with appl
 | 8 | [Project workshop and catch-up](assignments.html#assignment-2) | **[Assignment 2 due](assignments.html#assignment-2)** · Analysis and interpretation |
 | 9 | [Peer review](assignments.html#peer-review) | Exchange feedback and revise. |
 | 10 | [Research symposium](assignments.html#symposium) | **[Final project due](assignments.html#symposium)** · Report and presentation |
-
-## Teaching team {- #office-hours}
-
-**[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor · [Email](mailto:falco@ucla.edu) · [GitHub](https://github.com/fbargaglistoffi)  
-**[Timothy Shen](https://github.com/timothyzshen)** · Teaching assistant · [Email](mailto:tzshen@g.ucla.edu) · Projects, grading and attendance
-
-See the MDSH calendar for meeting details and office hours.
 
 ## Readings and tools {- #tools}
 
