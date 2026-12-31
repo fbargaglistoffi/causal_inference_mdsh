@@ -3,6 +3,7 @@ import argparse, hashlib, json, pathlib
 import pandas as pd
 import numpy as np
 import build_air_smoke
+import build_heat
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SOURCE_COMMIT='33787203e2315cc9321078261b5e819243c23181'
@@ -69,24 +70,6 @@ def publish(source, slug, data, tx, outcome, covars, source_files, design):
     (dest/'validation.json').write_text(json.dumps(result,indent=2)+'\n')
     print(slug,len(data),len(model),result['treatment_counts_no_code'],flush=True)
 
-def climate(source, slug):
-    covars=CANDIDATES.copy()
-    common=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year']+CANDIDATES
-    exp=['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days']
-    outcomes=['ed_visits_per_1000','inpatient_stays_per_1000','om_beneficiaries','ed_check','inpatient_check']
-    d=read(source,NATIONAL,common+outcomes,2019)
-    d.loc[~d.ed_check.eq(True),outcomes[0]]=np.nan
-    d.loc[~d.inpatient_check.eq(True),outcomes[1]]=np.nan
-    t=read(source,CLIMATE,exp,2018,'exposure_year')
-    tx='heat_rel95_ge15';outcome=outcomes[1]
-    threshold=lambda d:binary(d[exp[0]],lambda v:v>=15)
-    assert d.pm25_lag1_exposure_year.eq(2018).all() and d[['ses_reference_year','baseline_year','baseline_weather_year']].eq(2016).all().all()
-    d=d.merge(t,on='county_fips',validate='one_to_one',how='left')
-    assert len(d)==3108 and d[exp].notna().all().all()
-    d[tx]=threshold(d)
-    publish(source,slug,d,tx,outcome,covars,[NATIONAL,CLIMATE],
-        'US contiguous counties: baseline ends by 2016, exposure 2018, outcome 2019. Equal unit weight; threshold is an illustrative binary comparison, not a health standard.')
-
 def maternal(source):
     timing=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year','maternal_reference_year']
     covars=SES+['smoking_pct','nh_black_pct','hispanic_pct','female_pct']+WEATHER
@@ -126,7 +109,7 @@ def main():
     for slug in a.tracks:
         if slug=='01-air-pollution': build_air_smoke.air(a.source)
         elif slug=='02-wildfire-smoke': build_air_smoke.smoke()
+        elif slug=='03-extreme-heat': build_heat.heat()
         elif slug=='04-maternal-health': maternal(a.source)
         elif slug=='05-healthcare-access': access(a.source)
-        else: climate(a.source,slug)
 if __name__=='__main__':main()

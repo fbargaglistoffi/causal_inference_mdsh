@@ -15,4 +15,4 @@ Keep each module to links for readings, course materials and relevant tools. Pla
 
 With Pandoc and the R packages `bookdown`, `xml2`, `jsonlite`, `htmltools`, `svglite`, `igraph` and `MatchIt` installed, run `Rscript render.R` from the repository root. Preview the affected pages, then commit the sources and updated `docs/` files together. The build refreshes search, the sensitivity explorer and redirects for renamed pages.
 
-The [regression interval tool](study-intervals.Rhtml) reads the Track 1 and 2 classroom and check files. Keep variable names and calendar groups in sync with the [builder](research-incubator/scripts/build_air_smoke.py). The book build copies the tool into `docs/`.
+The [regression interval tool](study-intervals.Rhtml) reads the classroom and check files for Tracks 1–3. Keep variable names and calendar groups in sync with the builders for [air and smoke](research-incubator/scripts/build_air_smoke.py) and [heat](research-incubator/scripts/build_heat.py). The book build copies the tool into `docs/`.

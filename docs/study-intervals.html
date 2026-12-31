@@ -58,34 +58,60 @@ footer a{margin-right:16px;display:inline-block}
 </section>
 <details><summary>How the intervals work</summary><p id="method"></p>
 <p>These are approximate intervals for a linear regression with an intercept. They apply only to this regression. Bias from omitted variables or exposure measurement can remain.</p></details>
-<footer><a id="brief">Study brief and sources</a><a id="other"></a></footer>
+<footer><a id="brief">Study brief and sources</a><span id="other"></span></footer>
 </main>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const air = new URLSearchParams(location.search).get("track") !== "2";
-const track = air ? "01-air-pollution" : "02-wildfire-smoke";
+const requested = new URLSearchParams(location.search).get("track");
+const number = ["1", "2", "3"].includes(requested) ? Number(requested) : 1;
+const air = number === 1, heat = number === 3;
 const path = "fbargaglistoffi/causal_inference_mdsh";
-const folder = "research-incubator/" + track + "/";
-$("number").textContent = "Track " + (air ? "1" : "2") + " · Regression intervals";
-$("title").textContent = air ? "Air pollution and mortality" : "Wildfire smoke and respiratory care";
-$("question").textContent = air
- ? "Compare counties above 9 µg/m³ with those at or below it in 2010–2012. Was a mortality gap visible in 2009?"
- : "Compare San Francisco days with an eight-day mean smoke concentration of at least 0.5 µg/m³ with days below it. What changes when you exclude the Camp Fire period?";
-$("unit").textContent = air ? "Age-adjusted deaths per 1,000 residents aged 65+ per year" : "Unscheduled respiratory encounters per day";
+const tracks = [
+  {
+    slug: "01-air-pollution", label: "Air pollution", title: "Air pollution and mortality",
+    question: "Compare counties above 9 µg/m³ with those at or below it in 2010–2012. Was a mortality gap visible in 2009?",
+    unit: "Age-adjusted deaths per 1,000 residents aged 65+ per year",
+    checkLabel: "2009 · Common sample",
+    interpret: "The last two rows use the same counties. A gap in 2009 suggests that earlier exposures or other county differences could explain part of the later comparison.",
+    tx: "pm25_mean_gt9", counts: [2940, 2934], widths: [13, 13],
+    groups: [["Earlier mortality",[3]],["Household income",[4]],["Poverty",[5]],["Education",[6]],
+             ["Temperature",[7]],["Humidity",[8]],["Metropolitan area",[9]],["Census region",[10,11,12]]]
+  },
+  {
+    slug: "02-wildfire-smoke", label: "Wildfire smoke", title: "Wildfire smoke and respiratory care",
+    question: "Compare San Francisco days with an eight-day mean smoke concentration of at least 0.5 µg/m³ with days below it. What changes when you exclude the Camp Fire period?",
+    unit: "Unscheduled respiratory encounters per day",
+    checkLabel: "Excluding Camp Fire windows",
+    interpret: "The check removes November 9–27, 2018, covering every eight-day window that includes a day of the November 9–20 smoke event.",
+    tx: "smoke_8d_ge_0_5", counts: [1224, 1205], widths: [22, 22],
+    groups: [["Temperature",[3]],["Humidity",[4]],["Year",[5,6,7,8,9,10,11]],["Month",[12,13,14,15]],["Day of week",[16,17,18,19,20,21]]]
+  },
+  {
+    slug: "03-extreme-heat", label: "Extreme heat", title: "Extreme heat and mortality in Chicago",
+    question: "Were there more deaths after extremely hot days? Compare days above the 95th percentile of daily mean temperature with other May–September days in 1987–2000.",
+    unit: "Difference in next-day nonaccidental deaths across Chicago",
+    checkLabel: "Excluding July 1995",
+    interpret: "The second estimate excludes pairs with either day in July 1995. Both use the same heat cutoff (about 27.76 °C). Consecutive hot days can contribute to the same episode.",
+    tx: "heat_gt_p95", counts: [2142, 2110], widths: [79, 78],
+    groups: [["Dew point",[3]],["Next-day weekday",[4,5,6,7,8,9]],["Month within year",Array.from({length:69},(_,i)=>i+10)]]
+  }
+];
+const study = tracks[number-1], groups = study.groups;
+const folder = "research-incubator/" + study.slug + "/";
+$("number").textContent = "Track " + number + " · Regression intervals";
+for (const id of ["title","question","unit","interpret"]) $(id).textContent = study[id];
 $("method").textContent = air
  ? "Counties have equal weight. Standard errors allow for correlation within 49 jurisdictions, including DC. We use the CR1 correction and a t critical value with 48 degrees of freedom. Dependence across states may remain."
- : "Each July–November day has equal weight. Newey–West standard errors allow for serial correlation through 14 calendar days using Bartlett weights and a normal critical value. Dates outside the sample contribute no scores. Longer dependence may remain.";
-$("interpret").textContent = air
- ? "The last two rows use the same counties. A gap in 2009 suggests that earlier exposures or other county differences could explain part of the later comparison."
- : "The check removes November 9–27, 2018, covering every eight-day window that includes a day of the November 9–20 smoke event.";
+ : "Each " + (heat ? "May–September" : "July–November") + " day has equal weight. Newey–West standard errors allow for serial correlation through 14 calendar days using Bartlett weights and a normal critical value. Dates outside the sample contribute no scores. Longer dependence may remain.";
 $("brief").href = "https://github.com/" + path + "/tree/main/" + folder;
-$("other").href = "?track=" + (air ? 2 : 1);
-$("other").textContent = air ? "Track 2 · Wildfire smoke →" : "Track 1 · Air pollution →";
-const groups = air ? [
- ["Earlier mortality",[3]],["Household income",[4]],["Poverty",[5]],["Education",[6]],
- ["Temperature",[7]],["Humidity",[8]],["Metropolitan area",[9]],["Census region",[10,11,12]]
-] : [["Temperature",[3]],["Humidity",[4]],["Year",[5,6,7,8,9,10,11]],["Month",[12,13,14,15]],["Day of week",[16,17,18,19,20,21]]];
+tracks.forEach((item, i) => {
+  if (item === study) return;
+  const link = document.createElement("a");
+  link.href = "?track=" + (i+1);
+  link.textContent = "Track " + (i+1) + " · " + item.label + " →";
+  $("other").append(link);
+});
 const boxes = groups.map(([title]) => {
   const label = document.createElement("label"), box = document.createElement("input");
   box.type="checkbox"; box.checked=true; label.append(box,title); $("choices").append(label); return box;
@@ -102,9 +128,17 @@ $("reset").onclick=()=>{
 function parse(text,check) {
   const [first,...lines]=text.trim().split(/\r?\n/);
   const names=first.split(",");
-  const expected = air ? (check ? 2934 : 2940) : (check ? 1205 : 1224);
-  const tx = air ? "pm25_mean_gt9" : "smoke_8d_ge_0_5";
-  if (lines.length!==expected || names[1]!==tx || names.length!==(air?13:22)) throw Error("Version");
+  const i = Number(check);
+  if (lines.length!==study.counts[i] || names[1]!==study.tx || names.length!==study.widths[i]) throw Error("Version");
+  if (heat) {
+    const fields = ["unit_id","heat_gt_p95","deaths_next_day","dew_point"];
+    for(let d=1;d<=6;d++) fields.push("weekday_"+d);
+    for(let year=1987;year<=2000;year++) for(let m=5;m<=9;m++) {
+      if ((year===1987 && m===5) || (check && year===1995 && m===7)) continue;
+      fields.push("ym_"+year+"_0"+m);
+    }
+    if (first!==fields.join(",")) throw Error("Calendar fields");
+  }
   return lines.map(line=>{
     const [id,...values]=line.split(",");
     if (values.length!==names.length-1 || values.some(v=>!v || !Number.isFinite(Number(v)))) throw Error("Invalid data");
@@ -114,6 +148,8 @@ function parse(text,check) {
 // Partial out the intercept and chosen covariates with an orthonormal basis.
 // The remaining treatment and OLS residuals give each row's coefficient score.
 function fit(data,cols) {
+  // The July check has 68 contiguous month indicators after the weekday columns.
+  if (heat) cols=cols.filter(col=>col<data[0].length);
   const n=data.length, k=2+cols.length;
   const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
   const basis=[];
@@ -166,7 +202,7 @@ function show(a,c,cols) {
     const ids=new Set(c.map(r=>r[0]));
     items.push(["2013–2015 · Common sample",fit(a.filter(r=>ids.has(r[0])),cols)]);
   }
-  items.push([air?"2009 · Common sample":"Excluding Camp Fire windows",fit(c,cols)]);
+  items.push([study.checkLabel,fit(c,cols)]);
   const bound=Math.max(...items.flatMap(([,v])=>[Math.abs(v.lo),Math.abs(v.hi)]))*1.1;
   const x=value=>150+145*value/bound;
   const fmt=z=>(z>0?"+":"")+z.toFixed(2).replace("-","−");
@@ -187,7 +223,7 @@ $("model").onsubmit=async e=>{
   $("run").disabled=true; $("results").hidden=true; $("status").textContent="Reading both course files…";
   try {
     if(!files) files=await Promise.all(["no_code.csv","check.csv"].map(async (name,i)=>{
-      const response=await fetch("https://raw.githubusercontent.com/"+path+"/main/"+folder+name,
+      const response=await fetch("https://raw.githubusercontent.com/"+path+"/main/"+folder+name+(heat?"?v=chicago1":""),
                                  {signal:AbortSignal.timeout(18000)});
       if(!response.ok) throw Error("Unavailable");
       return parse(await response.text(),i===1);

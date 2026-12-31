@@ -89,6 +89,40 @@ def check_applications(p, j, raw, no):
     return eligible
 
 
+def check_heat(p, j, raw, no):
+    src = p / "sources" / "chicago_daily.csv"
+    assert digest(src) == j["local_sources_sha256"][src.name]
+    daily = pd.read_csv(src, parse_dates=["date"], float_precision="round_trip").set_index("date")
+    dates = pd.date_range("1987-01-01", "2000-12-31")
+    assert daily.index.equals(dates) and pd.DatetimeIndex(raw.date).equals(dates)
+    for field, original in {"temp_c":"temp", "dew_point":"dptp", "deaths":"death", "cvd":"cvd", "resp":"resp"}.items():
+        np.testing.assert_array_equal(raw[field], daily[original].to_numpy())
+    assert raw.unit_id.tolist() == ("ch_" + dates.strftime("%Y-%m-%d")).tolist()
+    assert pd.DatetimeIndex(raw.outcome_date[:-1]).equals(dates[1:])
+    assert raw.iloc[-1][["outcome_date","deaths_next_day"]].isna().all()
+    np.testing.assert_array_equal(raw.deaths_next_day[:-1], daily.death.to_numpy()[1:])
+    season = dates.month.isin([5,6,7,8,9])
+    np.testing.assert_array_equal(raw.in_season, season)
+    cutoff = np.percentile(daily.temp[season], 95)
+    assert np.isclose(cutoff, 27.763888888889) and cutoff == j["cutoff_c"]
+    assert raw.loc[~season, "heat_gt_p95"].isna().all()
+    exclude = (dates >= "1995-06-30") & (dates <= "1995-07-31")
+    np.testing.assert_array_equal(raw.july_1995_window, exclude)
+    eligible = raw.loc[season].copy()
+    np.testing.assert_array_equal(eligible.heat_gt_p95, daily.temp[season] > cutoff)
+    assert len(eligible) == 2142 and eligible.heat_gt_p95.sum() == 108
+    assert eligible.groupby(eligible.date.str[:7]).heat_gt_p95.nunique().eq(2).sum() == 28
+    for i in range(1, 7):
+        eligible[f"weekday_{i}"] = ((dates[season].weekday + 2) % 7 == i).astype(int)
+    for ym in dates[season].strftime("%Y_%m").unique()[1:]:
+        eligible["ym_"+ym] = (dates[season].strftime("%Y_%m") == ym).astype(int)
+    assert list(no.columns[3:]) == ["dew_point"] + list(eligible.columns[len(raw.columns):])
+    check = pd.read_csv(p/"check.csv", float_precision="round_trip")
+    alt = eligible.loc[~exclude[season], no.columns].drop(columns="ym_1995_07")
+    assert len(check) == j["check_rows"] == 2110 and check.heat_gt_p95.sum() == 100
+    pd.testing.assert_frame_equal(check, alt.reset_index(drop=True), check_dtype=False, check_exact=True)
+    return eligible
+
 def check(p,app,manifest):
     j=json.loads((p/'validation.json').read_text())
     for f,h in j.get('input_sha256',{}).items():
@@ -106,12 +140,13 @@ def check(p,app,manifest):
     assert {str(k):int(v) for k,v in no[tx].value_counts().items()}==j['treatment_counts_no_code']
     if p.name in ('01-air-pollution','02-wildfire-smoke'):
         raw=check_applications(p,j,raw,no)
+    elif p.name=='03-extreme-heat':
+        raw=check_heat(p,j,raw,no)
     elif 'county_fips' in raw:
         assert raw.county_fips.str.fullmatch(r'\d{5}').all() and raw.county_fips.is_unique
         raw['unit_id']='county_'+raw.county_fips
         raw['saipe_median_household_income_kusd']=raw.saipe_median_household_income_usd/1000
-        comparators={'heat_rel95_ge15':('heat_tmax_rel95_days',lambda s:s>=15),
-                     'pm25_mean_gt9':('pm25_lag1_ug_m3',lambda s:s>9),
+        comparators={'pm25_mean_gt9':('pm25_lag1_ug_m3',lambda s:s>9),
                      'primary_care_lt60':('primary_care_per_100k',lambda s:s<60)}
         v,cmp=comparators[tx]
         z=raw[v].notna();assert raw.loc[z,tx].eq(cmp(raw.loc[z,v]).astype(int)).all()

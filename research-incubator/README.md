@@ -12,7 +12,7 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | --- | --- |
 | 1. [Air pollution and mortality at ages 65+](01-air-pollution/) | County study |
 | 2. [Wildfire smoke and respiratory health](02-wildfire-smoke/) | Daily time series in San Francisco |
-| 3. [Extreme heat and health disparities](03-extreme-heat/) | County study |
+| 3. [Extreme heat and mortality](03-extreme-heat/) | Daily time series in Chicago |
 | 4. [Environmental exposures and maternal health](04-maternal-health/) | County study |
 | 5. [Healthcare access and preventable hospitalizations](05-healthcare-access/) | County study |
 | 6. [Targeting healthcare interventions — Camden hotspotting](06-camden-hotspotting/) | Randomized offer |
@@ -25,14 +25,14 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | --- | --- |
 | `no_code.csv` | Complete cases for the [Causal Inference app](https://causalapp.streamlit.app/). Choose **Download raw file**. Columns start with `unit_id`, binary treatment, outcome and candidate adjustment variables. |
 | `research.csv.gz` | Full research sample with additional fields and missing values. Check the track’s eligibility rules before defining your population. |
-| `check.csv` | Repeat the same analysis with an earlier outcome (Track 1) or without the Camp Fire window (Track 2). |
+| `check.csv` | Repeat the analysis with an earlier outcome (Track 1), without the Camp Fire period (Track 2) or excluding July 1995 (Track 3). |
 | `validation.json` | File checksums, sample sizes and treatment counts. |
 
 Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. The app assumes independent observations. Address shared exposures, spillovers and clustering where relevant. The [longitudinal panels](panels/) include repeated observations per county.
 
 ## County covariates
 
-Use the variables available in your track. Track 1 also includes earlier mortality, metropolitan status and region. Track 2 has its own [daily measures](02-wildfire-smoke/). Percentages run from 0 to 100. See [Census measures](panels/docs/socioeconomic.md), [County Health Rankings](panels/docs/county_health_rankings.md) and [gridMET](panels/docs/weather.md) for definitions and timing.
+Use the variables available in your track. Track 1 also includes earlier mortality, metropolitan status and region. See the daily measures for [San Francisco](02-wildfire-smoke/) and [Chicago](03-extreme-heat/). Percentages run from 0 to 100. See [Census measures](panels/docs/socioeconomic.md), [County Health Rankings](panels/docs/county_health_rankings.md) and [gridMET](panels/docs/weather.md) for definitions and timing.
 
 | Variable | Definition |
 | --- | --- |
@@ -57,10 +57,10 @@ Credit UW Population Health Institute County Health Rankings & Roadmaps and foll
 <details>
 <summary>Rebuild and validate the course files</summary>
 
-Use the [county builder](scripts/build_county_projects.py) with the course panels, the source files in Tracks 1 and 2, pandas and NumPy. To build selected tracks, run
+Use the [study builder](scripts/build_county_projects.py) with the course panels, the source files in Tracks 1–3, pandas and NumPy. To build selected tracks, run
 
 ```sh
-python3 research-incubator/scripts/build_county_projects.py --tracks 01-air-pollution 02-wildfire-smoke
+python3 research-incubator/scripts/build_county_projects.py --tracks 01-air-pollution 02-wildfire-smoke 03-extreme-heat
 ```
 
 The [SUPPORT builder](scripts/build_support_project.py) uses the public RHC file. The [trial builder](scripts/build_trial_projects.py) uses CC0 Dataverse downloads. Pass `--camden path/to/analysis_claims.dta` or `--cares path/to/original.zip`.

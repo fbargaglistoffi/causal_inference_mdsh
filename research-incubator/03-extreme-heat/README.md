@@ -1,44 +1,47 @@
-# Extreme heat and health disparities
+# Extreme heat and mortality in Chicago
 
-Which counties should a public health agency prioritize for heat preparedness, outreach and healthcare capacity?
+Chicago is planning heat-response outreach. How did mortality on the day after extreme heat compare with mortality after other warm-season days?
 
-## Data
+[Classroom CSV](no_code.csv) · [July 1995 check](check.csv) · [Research data](research.csv.gz) · [Regression intervals](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=3)
 
-[Research CSV](research.csv.gz) · [No-code CSV](no_code.csv) · [Validation, checksums and missingness](validation.json)
+## Compare days
 
-The research file retains missing outcomes across 3,108 counties identified by five-digit FIPS.
-The [nine baseline covariates](../README.md#county-covariates) end by 2016.
-Heat counts cover May–September 2018. Both healthcare rates cover 2019 and appear only where source checks passed.
+Each row represents one Chicago day in May–September, 1987–2000. Compare the citywide number of deaths the following day.
 
-The [Causal Inference app](https://causalapp.streamlit.app/) compares inpatient stays across heat groups.
-The no-code file uses a text `unit_id` and includes 3,099 complete cases, with 516 higher-burden and 2,583 lower-burden counties.
-
-| Variable | Definition |
+| In the [app](https://causalapp.streamlit.app/) | Definition |
 | --- | --- |
-| `heat_tmax_rel95_days` | Days when maximum temperature exceeded the CDC local 95th percentile |
-| `heat_tmax_abs95f_days` | Days when maximum temperature exceeded 95°F |
-| `heat_index_abs100f_days` | Days when the maximum heat index exceeded 100°F |
-| `heat_rel95_ge15` | 1 for at least 15 days above the local 95th percentile, 0 for fewer days |
-| `inpatient_stays_per_1000` | Covered inpatient stays per 1,000 Original Medicare beneficiaries |
-| `ed_visits_per_1000` | Emergency department visits per 1,000 Original Medicare beneficiaries, including repeat visits |
-| `om_beneficiaries` | Original Medicare beneficiaries in the county, a subset of all residents |
+| `heat_gt_p95` | Daily mean temperature above the pooled 95th percentile (about 27.76 °C, 108 days) versus at or below it (2,034 days) |
+| `deaths_next_day` | Nonaccidental deaths across Chicago on the next calendar day |
+| Adjustment variables | Same-day dew point, weekday of the outcome and a separate indicator for each month within each year, with reference categories omitted |
 
-## Study design
+Use **linear regression** with all three adjustment groups. Only 28 of the 70 months contain both types of day, which limits matching. Use [regression intervals](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=3) to account for correlation between nearby days.
 
-- **Local or absolute heat?** Choose a measure that fits the decision before comparing results.
-  The 15-day split serves only as a classroom example. It sets no clinical threshold. Modeled outdoor counts measure neither personal exposure nor consecutive heat-wave days.
-- **Which counties are comparable?** Check overlap in climate, geography, socioeconomic conditions, demographics and healthcare access.
-  Air conditioning, occupational exposure and migration are unmeasured. Could county poverty modify the effect?
-- **What can the timing show?** Next-year county rates cannot establish acute heat-wave effects or individual risks.
-  Consider missing records, equal county weighting and cross-county spillovers. App intervals ignore spatial dependence.
+**How much does the [July 1995 heat wave](https://doi.org/10.1056/NEJM199607113350203) influence the comparison?** The second file keeps the cutoff fixed and excludes pairs with either day in July 1995. Compare the two estimates and their uncertainty.
 
-## Readings
+Heat often lasts several days. This association cannot isolate a single day’s effect or tell us how many deaths outreach would prevent.
 
-- Bobb, Obermeyer, Wang and Dominici (2014), [Cause-specific risk of hospital admission related to extreme heat in older adults](https://doi.org/10.1001/jama.2014.15715). Compare their daily matched design and heat-wave definition with these seasonal counts.
-- [CDC Environmental Public Health Tracking on heat and heat-related illness](https://www.cdc.gov/environmental-health-tracking/php/data-research/heat-heat-related-illness.html). Review how CDC measures extreme heat.
+<details>
+<summary>Variables and timing</summary>
 
-## Sources and use
+- `unit_id` gives the exposure date. For September 30, the outcome comes from October 1.
+- `weekday_1`–`weekday_6` represent Monday through Saturday, with Sunday as the reference. The `ym_` columns represent exposure months, with May 1987 as the reference. The check omits `ym_1995_07`.
+- The research file contains all 5,114 days. It includes mean temperature (`temp_c`), dew point in source units (`dew_point`), nonaccidental deaths (`deaths`), and cardiovascular and respiratory deaths (`cvd`, `resp`). These counts refer to the exposure date. The last date has no observed next day.
+- `in_season` flags May–September. Only those dates receive a heat indicator. `july_1995_window` flags June 30 through July 31, 1995.
 
-CDC National Environmental Public Health Tracking Network, historical NLDAS-based heat indicator 423, and [CMS Geographic Variation public use data](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county).
-See the [1999–2023 heat series](../panels/docs/climate_extremes.md) and [source definitions](../panels/).
-These files contain no individual health records.
+</details>
+
+<details>
+<summary>Source and reproducibility</summary>
+
+The [daily extract](sources/chicago_daily.csv) comes from the National Morbidity, Mortality, and Air Pollution Study (NMMAPS), distributed as [chicagoNMMAPS](https://rdrr.io/cran/dlnm/man/chicagoNMMAPS.html) in Gasparrini and Armstrong’s [dlnm 2.4.10](https://doi.org/10.32614/CRAN.package.dlnm). The source is GPL-2 or later. The course extract and derived files are distributed under [GPL-3](UPSTREAM_LICENSE.txt).
+
+To rebuild from the bundled extract, run the following from the repository root with Python, pandas and NumPy.
+
+```sh
+python3 research-incubator/scripts/build_county_projects.py --tracks 03-extreme-heat
+python3 research-incubator/scripts/validate_projects.py
+```
+
+The [optional R script](../scripts/prepare_heat.R) recreates the extract from the [pinned source](https://github.com/cran/dlnm/blob/81ea8e8cc73d01bb43e0c5e4318348f15b0bdc01/data/chicagoNMMAPS.rda) and verifies its checksum. The [Python script](../scripts/build_heat.py) pairs dates before filtering and computes the percentile by linear interpolation (R type 7). See [file checksums and counts](validation.json).
+
+</details>

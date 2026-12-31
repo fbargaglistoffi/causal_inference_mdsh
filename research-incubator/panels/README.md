@@ -35,4 +35,4 @@ python3 research-incubator/scripts/build_county_projects.py --tracks 01-air-poll
 python3 research-incubator/scripts/validate_projects.py
 ```
 
-The builder also reads [mortality and urbanicity](../01-air-pollution/sources/) and [daily San Francisco data](../02-wildfire-smoke/sources/) from the course repository. The annual wildfire panel remains available for separate research questions. The full panels are intended for broader research designs; verify temporal order, overlap, missingness and dependence before performing additional analyses.
+The builder also reads [mortality and urbanicity](../01-air-pollution/sources/) and daily data for [San Francisco](../02-wildfire-smoke/sources/) and [Chicago](../03-extreme-heat/sources/) from the course repository. The annual smoke and heat panel remains available for separate research questions. Verify temporal order, overlap, missingness and dependence before performing additional analyses.
