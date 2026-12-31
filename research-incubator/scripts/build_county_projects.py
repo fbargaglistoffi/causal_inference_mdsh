@@ -2,6 +2,7 @@
 import argparse, hashlib, json, pathlib
 import pandas as pd
 import numpy as np
+import build_air_smoke
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SOURCE_COMMIT='33787203e2315cc9321078261b5e819243c23181'
@@ -71,45 +72,20 @@ def publish(source, slug, data, tx, outcome, covars, source_files, design):
 def climate(source, slug):
     covars=CANDIDATES.copy()
     common=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year']+CANDIDATES
-    if slug=='02-wildfire-smoke':
-        exp=['wildfire_pm25_mean_ug_m3','wildfire_pm25_max_daily_ug_m3','wildfire_days_ge5','wildfire_days_ge10','wildfire_positive_days','wildfire_modeled_smoke_days']
-        outcomes=['asthma_discharges_per_1000','asthma_discharges_per_1000_denom_group','copd_discharges_per_1000','copd_discharges_per_1000_denom_group']
-        d=read(source,NATIONAL,common+outcomes,2019)
-        # Use the 2016 rate to capture county differences before the 2018 smoke exposure.
-        prior='baseline_asthma_discharges_per_1000'
-        baseline=read(source,NATIONAL,[outcomes[0]],2016).rename(
-            columns={'year':'baseline_year',outcomes[0]:prior})
-        d=d.merge(baseline,on=['county_fips','baseline_year'],how='left',validate='one_to_one')
-        covars.append(prior)
-        t=read(source,CLIMATE,exp,2018,'exposure_year')
-        tx='smoke_mean_ge_0_5';outcome=outcomes[0]
-        threshold=lambda d:binary(d[exp[0]],lambda v:v>=0.5)
-    else:
-        exp=['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days']
-        outcomes=['ed_visits_per_1000','inpatient_stays_per_1000','om_beneficiaries','ed_check','inpatient_check']
-        d=read(source,NATIONAL,common+outcomes,2019)
-        d.loc[~d.ed_check.eq(True),outcomes[0]]=np.nan
-        d.loc[~d.inpatient_check.eq(True),outcomes[1]]=np.nan
-        t=read(source,CLIMATE,exp,2018,'exposure_year')
-        tx='heat_rel95_ge15';outcome=outcomes[1]
-        threshold=lambda d:binary(d[exp[0]],lambda v:v>=15)
+    exp=['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days']
+    outcomes=['ed_visits_per_1000','inpatient_stays_per_1000','om_beneficiaries','ed_check','inpatient_check']
+    d=read(source,NATIONAL,common+outcomes,2019)
+    d.loc[~d.ed_check.eq(True),outcomes[0]]=np.nan
+    d.loc[~d.inpatient_check.eq(True),outcomes[1]]=np.nan
+    t=read(source,CLIMATE,exp,2018,'exposure_year')
+    tx='heat_rel95_ge15';outcome=outcomes[1]
+    threshold=lambda d:binary(d[exp[0]],lambda v:v>=15)
     assert d.pm25_lag1_exposure_year.eq(2018).all() and d[['ses_reference_year','baseline_year','baseline_weather_year']].eq(2016).all().all()
     d=d.merge(t,on='county_fips',validate='one_to_one',how='left')
     assert len(d)==3108 and d[exp].notna().all().all()
     d[tx]=threshold(d)
     publish(source,slug,d,tx,outcome,covars,[NATIONAL,CLIMATE],
         'US contiguous counties: baseline ends by 2016, exposure 2018, outcome 2019. Equal unit weight; threshold is an illustrative binary comparison, not a health standard.')
-
-def pm(source):
-    timing=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year']
-    outcomes=['ed_visits_per_1000','inpatient_stays_per_1000','om_beneficiaries','ed_check','inpatient_check']
-    d=read(source,NATIONAL,timing+CANDIDATES+['pm25_lag1_ug_m3']+outcomes,2019)
-    assert d.pm25_lag1_exposure_year.eq(2018).all() and d[['ses_reference_year','baseline_year','baseline_weather_year']].eq(2016).all().all()
-    d.loc[~d.ed_check.eq(True),outcomes[0]]=np.nan
-    d.loc[~d.inpatient_check.eq(True),outcomes[1]]=np.nan
-    d['pm25_mean_gt9']=binary(d.pm25_lag1_ug_m3,lambda v:v>9)
-    publish(source,'01-air-pollution',d,'pm25_mean_gt9',outcomes[0],CANDIDATES,[NATIONAL],
-      '2019 Medicare utilization; baseline cutoff 2016. 2018 modeled annual county mean total PM2.5 >9 vs <=9 ug/m3. The cutoff references the current EPA primary annual level. A single modeled year cannot determine attainment.')
 
 def maternal(source):
     timing=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year','maternal_reference_year']
@@ -148,7 +124,8 @@ def main():
     p.add_argument('--tracks',nargs='+',choices=['01-air-pollution','02-wildfire-smoke','03-extreme-heat','04-maternal-health','05-healthcare-access'],required=True)
     a=p.parse_args()
     for slug in a.tracks:
-        if slug=='01-air-pollution': pm(a.source)
+        if slug=='01-air-pollution': build_air_smoke.air(a.source)
+        elif slug=='02-wildfire-smoke': build_air_smoke.smoke()
         elif slug=='04-maternal-health': maternal(a.source)
         elif slug=='05-healthcare-access': access(a.source)
         else: climate(a.source,slug)

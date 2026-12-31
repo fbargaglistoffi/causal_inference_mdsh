@@ -1,70 +1,91 @@
 {
-  "source_repository": "course-local panels/data/processed",
-  "source_provenance_revision": "33787203e2315cc9321078261b5e819243c23181",
-  "input_sha256": {
-    "national_county_year.csv.gz": "5780db957197b70feea9d83e5f9fe3b9f771ba21190403702eafb111a148daba"
-  },
-  "design": "2019 Medicare utilization; baseline cutoff 2016. 2018 modeled annual county mean total PM2.5 >9 vs <=9 ug/m3. The cutoff references the current EPA primary annual level. A single modeled year cannot determine attainment.",
+  "design": "County mean total PM2.5 >9 vs <=9 ug/m3 in 2010-12. Outcome is mean annual age-adjusted all-cause mortality per 1,000 aged 65+ in 2013-15. Equal county weight.",
   "treatment": "pm25_mean_gt9",
-  "outcome": "ed_visits_per_1000",
+  "outcome": "mortality65_per_1000",
   "candidate_covariates": [
+    "baseline_mortality65_per_1000",
     "saipe_median_household_income_kusd",
     "saipe_poverty_pct_all_ages",
     "acs5_bachelors_plus_pct_25plus",
-    "age65plus_pct",
-    "smoking_pct",
-    "nh_black_pct",
-    "hispanic_pct",
     "baseline_tmax_c",
-    "baseline_specific_humidity_g_kg"
+    "baseline_specific_humidity_g_kg",
+    "metro_2006",
+    "midwest",
+    "south",
+    "west"
   ],
-  "research_candidate_covariates": [
-    "saipe_median_household_income_usd",
-    "saipe_poverty_pct_all_ages",
-    "acs5_bachelors_plus_pct_25plus",
-    "age65plus_pct",
-    "smoking_pct",
-    "nh_black_pct",
-    "hispanic_pct",
-    "baseline_tmax_c",
-    "baseline_specific_humidity_g_kg"
-  ],
-  "no_code_unit_conversion": {
-    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
-  },
   "research_rows": 3108,
-  "no_code_rows": 3102,
-  "excluded_in_no_code": 6,
+  "eligible_rows": 3107,
+  "no_code_rows": 2940,
+  "excluded_in_no_code": 168,
+  "missing_among_eligible": 167,
   "treatment_counts_no_code": {
-    "0": 3051,
-    "1": 51
+    "0": 1606,
+    "1": 1334
   },
   "missing_by_field_research": {
     "county_fips": 0,
-    "year": 0,
-    "pm25_lag1_exposure_year": 0,
-    "pm25_lag1_ug_m3": 0,
-    "ses_reference_year": 0,
-    "saipe_median_household_income_usd": 0,
-    "saipe_poverty_pct_all_ages": 0,
-    "acs5_bachelors_plus_pct_25plus": 0,
-    "om_beneficiaries": 1,
-    "ed_visits_per_1000": 3,
-    "inpatient_stays_per_1000": 6,
-    "ed_check": 0,
-    "inpatient_check": 0,
-    "baseline_year": 0,
-    "age65plus_pct": 0,
-    "hispanic_pct": 0,
-    "nh_black_pct": 0,
-    "smoking_pct": 0,
-    "baseline_weather_year": 0,
+    "saipe_median_household_income_usd": 1,
+    "saipe_poverty_pct_all_ages": 1,
+    "acs5_bachelors_plus_pct_25plus": 1,
     "baseline_tmax_c": 3,
     "baseline_specific_humidity_g_kg": 3,
-    "pm25_mean_gt9": 0
+    "ses_reference_year": 0,
+    "baseline_weather_year": 0,
+    "acs5_start_year": 1,
+    "acs5_end_year": 1,
+    "unit_id": 0,
+    "saipe_median_household_income_kusd": 1,
+    "nchs_2006": 0,
+    "metro_2006": 0,
+    "northeast": 0,
+    "midwest": 0,
+    "south": 0,
+    "west": 0,
+    "prior_pm25_2006_08": 0,
+    "pm25_2010": 0,
+    "pm25_2011": 0,
+    "pm25_2012": 0,
+    "pm25_mean_2010_12": 0,
+    "pm25_mean_gt9": 0,
+    "baseline_mortality65_per_1000": 140,
+    "check_mortality65_2009_per_1000": 114,
+    "mortality65_per_1000": 140,
+    "stable_boundary": 0
+  },
+  "input_sha256": {
+    "national_county_year.csv.gz": "5780db957197b70feea9d83e5f9fe3b9f771ba21190403702eafb111a148daba",
+    "pm25_gl03_county_year.csv.gz": "e5df66e40a73d0272de94c1bfae7abcef6da1eb13a157bd92a700824b8627e2b"
+  },
+  "local_sources_sha256": {
+    "mortality65.csv": "e8e5e2db0fe2f531781762e789c8e0f8224d98df874c1853d4c363b991769a5f",
+    "urban_rural.csv": "87e7b7d76380796625e8fa7e6aacef7c6dca2187d3089a95f12c06d8e02a2976"
   },
   "file_sha256": {
-    "research.csv.gz": "da9e7e5704b0351d982f1877e251daa3298d12dd1580b7230775a28c1c0b131f",
-    "no_code.csv": "8d240dc0891211a978525a47633e0f853d8f6fad10ec4c0ee7e8b98ca7e09523"
-  }
+    "research.csv.gz": "25ea43ac0ed07dbaf1facf95798fbe4854e37b863aaefbb75ca89716dd585a4c",
+    "no_code.csv": "5506b6951b1ff8d4f7f17d0a0f1842dc17c401987b4a562a8ef2ade0815532f3",
+    "check.csv": "7e1b431a90425cd5df9c7219a319afee0464f0b7a809d0fe43598d03a75589f1"
+  },
+  "baseline_years": [
+    2006,
+    2007,
+    2008
+  ],
+  "check_year": 2009,
+  "exposure_years": [
+    2010,
+    2011,
+    2012
+  ],
+  "outcome_years": [
+    2013,
+    2014,
+    2015
+  ],
+  "boundary_exclusion": "51019",
+  "region_reference": "northeast",
+  "upstream_mortality_sha256": "1cc3588858723df4f3de57277f419eb16bf001bbb87aae997cd3c653f3d968e0",
+  "upstream_urban_sha256": "6a6bb9a4ccfcd195b1cb985343b4d1fa513cac5e33cd1b8f0fac20a3de8143f4",
+  "check_design": "Same exposure groups with 2009 mortality where observed.",
+  "check_rows": 2934
 }

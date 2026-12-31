@@ -6,8 +6,8 @@ Choose a track and a health decision. Each brief links to the data, definitions 
 
 | Study brief | Exposure or offer | Outcome | Data |
 |:---|:---|:---|:---|
-| [1. Air pollution](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution) | 2018 total PM₂.₅ | 2019 emergency visits | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv){aria-label="Open the Air pollution and healthcare use CSV on GitHub"} |
-| [2. Wildfire smoke](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) | 2018 wildfire PM₂.₅ | 2019 asthma discharges | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv){aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub"} |
+| [1. Air pollution](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution) | 2010–2012 mean PM₂.₅ | 2013–2015 mortality at ages 65+ | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv){aria-label="Open the Air pollution and mortality CSV on GitHub"} · [Intervals](study-intervals.html?track=1) |
+| [2. Wildfire smoke](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke) | 8-day mean wildfire PM₂.₅ | Daily respiratory encounters | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv){aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub"} · [Intervals](study-intervals.html?track=2) |
 | [3. Extreme heat](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/03-extreme-heat) | Days of extreme heat | Inpatient stays | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/03-extreme-heat/no_code.csv){aria-label="Open the Extreme heat and health disparities CSV on GitHub"} |
 | [4. Maternal health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health) | 2018 total PM₂.₅ | 2019 preterm births | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv){aria-label="Open the Environmental exposures and maternal health CSV on GitHub"} |
 | [5. Healthcare access](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access) | Primary care supply | Preventable stays | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv){aria-label="Open the Healthcare access and preventable hospital stays CSV on GitHub"} |
@@ -15,11 +15,12 @@ Choose a track and a health decision. Each brief links to the data, definitions 
 | [7. Smoking cessation](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/07-smoking-cessation) | Savings account offer | Verified abstinence at 12 months | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv){aria-label="Open the Smoking cessation incentives CSV on GitHub"} |
 | [8. SUPPORT (age 65+)](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/08-personalized-medicine) | Right-heart catheterization | 30-day mortality | [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv){aria-label="Open the SUPPORT (age 65+) CSV on GitHub"} |
 
-For the [Causal Inference app](https://causalapp.streamlit.app/), select **CSV → Download raw file**. The classroom file contains complete cases. The research file retains additional variables and missing values.
+For the [Causal Inference app](https://causalapp.streamlit.app/), select **CSV → Download raw file**. Tracks 1 and 2 each include a second CSV in the study brief for a sensitivity check.
 
 ## Study design {- #study-design}
 
-- **Tracks 1–5.** Each row is a county. Consider shared exposures across counties. County rates alone cannot establish individual effects.
+- **Tracks 1, 3–5.** Each row is a county. Check geography and baseline differences.
+- **Track 2.** Each row is a San Francisco day. Adjacent days share exposure. Use the regression intervals linked above.
 - **Tracks 6–7.** The studies randomized offers. Distinguish assignment from uptake.
 - **Track 8.** Treatment was observational. Consider why clinicians chose catheterization.
 

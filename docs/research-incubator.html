@@ -216,15 +216,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <tbody>
 <tr class="odd">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution">1. Air pollution</a></td>
-<td align="left">2018 total PM₂.₅</td>
-<td align="left">2019 emergency visits</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv" aria-label="Open the Air pollution and healthcare use CSV on GitHub">CSV</a></td>
+<td align="left">2010–2012 mean PM₂.₅</td>
+<td align="left">2013–2015 mortality at ages 65+</td>
+<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv" aria-label="Open the Air pollution and mortality CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=1">Intervals</a></td>
 </tr>
 <tr class="even">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke">2. Wildfire smoke</a></td>
-<td align="left">2018 wildfire PM₂.₅</td>
-<td align="left">2019 asthma discharges</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv" aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub">CSV</a></td>
+<td align="left">8-day mean wildfire PM₂.₅</td>
+<td align="left">Daily respiratory encounters</td>
+<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv" aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=2">Intervals</a></td>
 </tr>
 <tr class="odd">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/03-extreme-heat">3. Extreme heat</a></td>
@@ -264,12 +264,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 </tbody>
 </table>
-<p>For the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>, select <strong>CSV → Download raw file</strong>. The classroom file contains complete cases. The research file retains additional variables and missing values.</p>
+<p>For the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>, select <strong>CSV → Download raw file</strong>. Tracks 1 and 2 each include a second CSV in the study brief for a sensitivity check.</p>
 </div>
 <div id="study-design" class="section level2 unnumbered hasAnchor">
 <h2>Study design<a href="research-incubator.html#study-design" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
-<li><strong>Tracks 1–5.</strong> Each row is a county. Consider shared exposures across counties. County rates alone cannot establish individual effects.</li>
+<li><strong>Tracks 1, 3–5.</strong> Each row is a county. Check geography and baseline differences.</li>
+<li><strong>Track 2.</strong> Each row is a San Francisco day. Adjacent days share exposure. Use the regression intervals linked above.</li>
 <li><strong>Tracks 6–7.</strong> The studies randomized offers. Distinguish assignment from uptake.</li>
 <li><strong>Track 8.</strong> Treatment was observational. Consider why clinicians chose catheterization.</li>
 </ul>

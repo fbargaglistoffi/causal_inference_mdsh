@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regression intervals · BIOSTAT M235</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdfdfb;color:#24374b;font:16px/1.55 system-ui,sans-serif}
+header{background:#102e48;border-top:4px solid #ffcf5a;padding:18px 0}
+nav,main{max-width:860px;margin:auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav a{color:white;font:21px Georgia,serif;text-decoration:none}
+nav span,small{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+nav span{color:#ffcf5a}small{color:#006962}
+main{padding-top:30px;padding-bottom:40px}
+h1,h2,legend{color:#112f4a}
+h1{font:clamp(27px,4vw,37px)/1.2 Georgia,serif;margin:5px 0 12px}
+p{margin:8px 0 16px}
+a{color:#126290;text-underline-offset:3px}
+fieldset{border:none;margin:24px 0 14px;padding:0}
+legend,h2{font-size:18px;font-weight:650;padding:0;margin:0 0 5px}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:4px 12px}
+label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;padding:5px 0}
+input{accent-color:#006962;width:17px;height:17px;flex-shrink:0}
+button{background:#006962;color:white;border:0;padding:11px 18px;font:600 15px system-ui;border-radius:6px;cursor:pointer}
+button:hover{background:#00504b}
+:focus-visible{outline:3px solid #cb8000;outline-offset:3px}
+button:disabled{opacity:.65}
+#reset{color:#126290;background:none;text-decoration:underline;text-underline-offset:3px}
+#note,footer,details{font-size:14px;color:#52667a}
+#results{padding:18px 20px 6px;border-radius:8px;background:#edf6f4;margin:20px 0}
+.result{padding:10px 0;border-top:1px solid #bed9d6}
+.result div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 14px}
+.result b{font-variant-numeric:tabular-nums;color:#005752}
+svg{width:100%;display:block;overflow:visible;margin:5px 0}
+summary{color:#126290;cursor:pointer;font-weight:600}
+footer{border-top:1px solid #d7e1e5;margin-top:20px;padding-top:14px}
+footer a{margin-right:16px;display:inline-block}
+</style>
+<header><nav><a href="research-incubator.html">← Research Incubator</a><span>UCLA · BIOSTAT M235</span></nav></header>
+<main>
+<small id="number"></small>
+<h1 id="title"></h1>
+<p id="question"></p>
+<form id="model">
+<fieldset><legend>Adjustment variables</legend>
+<div id="choices"></div></fieldset>
+<p id="note">Use the same variables as in your regression. Choose them before looking at the results.</p>
+<button type="submit" id="run">Calculate 95% intervals</button><button type="button" id="reset">Clear all</button>
+</form>
+<div role="status" id="status"></div>
+<section id="results" hidden>
+<h2>Higher minus lower exposure</h2>
+<p id="unit"></p>
+<div id="rows"></div>
+<p style="font-size:14px">The dot marks the estimate and the bar shows its 95% interval. The center line marks zero.</p>
+<p id="interpret"></p>
+</section>
+<details><summary>How the intervals work</summary><p id="method"></p>
+<p>These are approximate intervals for a linear regression with an intercept. They apply only to this regression. Bias from omitted variables or exposure measurement can remain.</p></details>
+<footer><a id="brief">Study brief and sources</a><a id="other"></a></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const air = new URLSearchParams(location.search).get("track") !== "2";
+const track = air ? "01-air-pollution" : "02-wildfire-smoke";
+const path = "fbargaglistoffi/causal_inference_mdsh";
+const folder = "research-incubator/" + track + "/";
+$("number").textContent = "Track " + (air ? "1" : "2") + " · Regression intervals";
+$("title").textContent = air ? "Air pollution and mortality" : "Wildfire smoke and respiratory care";
+$("question").textContent = air
+ ? "Compare counties above 9 µg/m³ with those at or below it in 2010–2012. Was a mortality gap visible in 2009?"
+ : "Compare San Francisco days with an eight-day mean smoke concentration of at least 0.5 µg/m³ with days below it. What changes when you exclude the Camp Fire period?";
+$("unit").textContent = air ? "Age-adjusted deaths per 1,000 residents aged 65+ per year" : "Unscheduled respiratory encounters per day";
+$("method").textContent = air
+ ? "Counties have equal weight. Standard errors allow for correlation within 49 jurisdictions, including DC. We use the CR1 correction and a t critical value with 48 degrees of freedom. Dependence across states may remain."
+ : "Each July–November day has equal weight. Newey–West standard errors allow for serial correlation through 14 calendar days using Bartlett weights and a normal critical value. Dates outside the sample contribute no scores. Longer dependence may remain.";
+$("interpret").textContent = air
+ ? "The last two rows use the same counties. A gap in 2009 suggests that earlier exposures or other county differences could explain part of the later comparison."
+ : "The check removes November 9–27, 2018, covering every eight-day window that includes a day of the November 9–20 smoke event.";
+$("brief").href = "https://github.com/" + path + "/tree/main/" + folder;
+$("other").href = "?track=" + (air ? 2 : 1);
+$("other").textContent = air ? "Track 2 · Wildfire smoke →" : "Track 1 · Air pollution →";
+const groups = air ? [
+ ["Earlier mortality",[3]],["Household income",[4]],["Poverty",[5]],["Education",[6]],
+ ["Temperature",[7]],["Humidity",[8]],["Metropolitan area",[9]],["Census region",[10,11,12]]
+] : [["Temperature",[3]],["Humidity",[4]],["Year",[5,6,7,8,9,10,11]],["Month",[12,13,14,15]],["Day of week",[16,17,18,19,20,21]]];
+const boxes = groups.map(([title]) => {
+  const label = document.createElement("label"), box = document.createElement("input");
+  box.type="checkbox"; box.checked=true; label.append(box,title); $("choices").append(label); return box;
+});
+function invalidate() {
+  $("results").hidden=true; $("status").textContent="";
+  $("reset").textContent=boxes.some(b=>b.checked) ? "Clear all" : "Select all";
+}
+$("model").onchange=invalidate;
+$("reset").onclick=()=>{
+  const state=!boxes.some(b=>b.checked);
+  boxes.forEach(b=>b.checked=state); invalidate();
+};
+function parse(text,check) {
+  const [first,...lines]=text.trim().split(/\r?\n/);
+  const names=first.split(",");
+  const expected = air ? (check ? 2934 : 2940) : (check ? 1205 : 1224);
+  const tx = air ? "pm25_mean_gt9" : "smoke_8d_ge_0_5";
+  if (lines.length!==expected || names[1]!==tx || names.length!==(air?13:22)) throw Error("Version");
+  return lines.map(line=>{
+    const [id,...values]=line.split(",");
+    if (values.length!==names.length-1 || values.some(v=>!v || !Number.isFinite(Number(v)))) throw Error("Invalid data");
+    return [id,...values.map(Number)];
+  });
+}
+// Partial out the intercept and chosen covariates with an orthonormal basis.
+// The remaining treatment and OLS residuals give each row's coefficient score.
+function fit(data,cols) {
+  const n=data.length, k=2+cols.length;
+  const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
+  const basis=[];
+  function residual(v) {
+    for(const q of basis) {
+      const a=dot(q,v);
+      v=v.map((x,i)=>x-a*q[i]);
+    }
+    return v;
+  }
+  for(const col of [0,...cols]) {
+    const v=residual(data.map(r=>col===0?1:r[col])), len=Math.sqrt(dot(v,v));
+    if (!(len>1e-8)) throw Error("Rank");
+    basis.push(v.map(x=>x/len));
+  }
+  const w=residual(data.map(r=>r[1])), y=residual(data.map(r=>r[2]));
+  const den=dot(w,w), b=dot(w,y)/den;
+  const score=w.map((x,i)=>x*(y[i]-b*x)/den);
+  let variance=0, critical=1.95996398454;
+  if (air) {
+    const by=new Map();
+    data.forEach((row,i)=>{
+      const state=row[0].slice(7,9);
+      by.set(state,(by.get(state)||0)+score[i]);
+    });
+    const g=by.size;
+    if (g!==49) throw Error("Unexpected geography");
+    for (const z of by.values()) variance+=z*z;
+    variance*=g/(g-1)*(n-1)/(n-k);
+    critical=2.010634757624232;
+  } else {
+    const by=new Map();
+    data.forEach((row,i)=>{
+      const day=Date.parse(row[0].slice(3))/86400000;
+      if (!Number.isFinite(day) || by.has(day)) throw Error("Dates");
+      by.set(day,score[i]);
+    });
+    for (const [day,z] of by) {
+      variance+=z*z;
+      for(let lag=1;lag<=14;lag++) variance+=2*(1-lag/15)*z*(by.get(day-lag)||0);
+    }
+  }
+  const half=critical*Math.sqrt(variance);
+  if(!Number.isFinite(half)) throw Error("Model");
+  return {n,b,lo:b-half,hi:b+half};
+}
+function show(a,c,cols) {
+  const items=[[air?"2013–2015 · All counties in the analysis":"All eligible days",fit(a,cols)]];
+  if(air) {
+    const ids=new Set(c.map(r=>r[0]));
+    items.push(["2013–2015 · Common sample",fit(a.filter(r=>ids.has(r[0])),cols)]);
+  }
+  items.push([air?"2009 · Common sample":"Excluding Camp Fire windows",fit(c,cols)]);
+  const bound=Math.max(...items.flatMap(([,v])=>[Math.abs(v.lo),Math.abs(v.hi)]))*1.1;
+  const x=value=>150+145*value/bound;
+  const fmt=z=>(z>0?"+":"")+z.toFixed(2).replace("-","−");
+  $("rows").replaceChildren();
+  for(const [name,v] of items) {
+    const row=document.createElement("div"); row.className="result";
+    row.innerHTML='<div><span>'+name+' (n = '+v.n.toLocaleString("en-US")+')</span><b>'+fmt(v.b)+' ['+fmt(v.lo)+', '+fmt(v.hi)+']</b></div>'+
+    '<svg aria-hidden="true" width="100%" height="24"><line x1="0" x2="100%" y1="12" y2="12" stroke="#b3cecc"/><line x1="50%" x2="50%" y1="0" y2="24" stroke="#52667a"/>'+
+    '<line y1="12" y2="12" x1="'+x(v.lo)/3+'%" x2="'+x(v.hi)/3+'%" stroke="#006962" stroke-width="4" stroke-linecap="round"/><circle r="6" cy="12" cx="'+x(v.b)/3+'%" fill="#112f4a"/></svg>';
+    $("rows").append(row);
+  }
+  $("status").textContent="";
+  $("results").hidden=false;
+}
+let files;
+$("model").onsubmit=async e=>{
+  e.preventDefault();
+  $("run").disabled=true; $("results").hidden=true; $("status").textContent="Reading both course files…";
+  try {
+    if(!files) files=await Promise.all(["no_code.csv","check.csv"].map(async (name,i)=>{
+      const response=await fetch("https://raw.githubusercontent.com/"+path+"/main/"+folder+name,
+                                 {signal:AbortSignal.timeout(18000)});
+      if(!response.ok) throw Error("Unavailable");
+      return parse(await response.text(),i===1);
+    }));
+    show(...files,groups.flatMap(([,indices],i)=>boxes[i].checked?indices:[]));
+  } catch(err) {
+    $("status").textContent="The course files could not be verified. Check your connection and reload this page.";
+  } finally { $("run").disabled=false; }
+};
+</script>
+</html>

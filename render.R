@@ -1,6 +1,7 @@
 # Run from the repository root. The build executes each module example to make its plot.
 bookdown::render_book("index.Rmd", output_format = "bookdown::gitbook", clean = TRUE)
 stopifnot(file.copy("sensitivity-analysis.Rhtml", "docs/sensitivity-analysis.html", overwrite = TRUE))
+stopifnot(file.copy("study-intervals.Rhtml", "docs/study-intervals.html", overwrite = TRUE))
 
 # Keep source code and package names out of the default lesson search results.
 search_file <- "docs/search_index.json"

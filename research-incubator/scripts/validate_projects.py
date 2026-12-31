@@ -28,6 +28,67 @@ def check_panels():
             assert n==info['rows'],name
         print(f'{name}: verified {n} rows and checksum',flush=True)
     return manifest
+def check_applications(p, j, raw, no):
+    for name, expected in j['local_sources_sha256'].items():
+        assert digest(p / 'sources' / name) == expected
+    assert raw.unit_id.is_unique
+    assert raw.isna().sum().to_dict() == j['missing_by_field_research']
+    w, y = j['treatment'], j['outcome']
+    if p.name == '01-air-pollution':
+        assert (w, y) == ('pm25_mean_gt9', 'mortality65_per_1000')
+        assert raw.county_fips.str.fullmatch(r'\d{5}').all()
+        assert raw.unit_id.eq('county_' + raw.county_fips).all()
+        assert raw.loc[raw.stable_boundary.eq(0), 'county_fips'].tolist() == ['51019']
+        assert raw[['northeast','midwest','south','west']].sum(axis=1).eq(1).all()
+        assert raw.ses_reference_year.eq(2009).all() and raw.baseline_weather_year.eq(2009).all()
+        assert raw.acs5_end_year.dropna().eq(2009).all()
+        d = raw.set_index('county_fips')
+        pm = pd.read_csv(ROOT/'panels/data/processed/pm25_gl03_county_year.csv.gz',
+                         dtype={'county_fips':str}).pivot(index='county_fips',
+                         columns='exposure_year', values='pm25_gl03_ug_m3').loc[d.index]
+        for year in [2010,2011,2012]:
+            np.testing.assert_allclose(pm[year], d[f'pm25_{year}'])
+        mean = (pm[2010]+pm[2011]+pm[2012])/3
+        np.testing.assert_allclose(mean, d.pm25_mean_2010_12)
+        assert d[w].eq(mean.gt(9)).all()
+        rates = pd.read_csv(p/'sources/mortality65.csv',dtype={'county_fips':str}).pivot(
+            index='county_fips',columns='year',values='mortality65_age_adjusted_per_100k').loc[d.index]
+        for field, years in [('baseline_mortality65_per_1000',[2006,2007,2008]),
+                             ('check_mortality65_2009_per_1000',[2009]),(y,[2013,2014,2015])]:
+            np.testing.assert_allclose(d[field], rates[years].mean(axis=1,skipna=False)/100, equal_nan=True)
+        eligible = raw.loc[raw.stable_boundary.eq(1)]
+        check = raw[raw.unit_id.isin(no.unit_id)].copy()
+        check[y] = check.check_mortality65_2009_per_1000
+        check = check[no.columns].dropna().rename(columns={y:'check_mortality65_2009_per_1000'})
+        assert len(check)==2934 and len(no)==2940
+    else:
+        assert (w, y) == ('smoke_8d_ge_0_5','respiratory_encounters')
+        src = pd.read_csv(p/'sources/data_case_study_11to18.csv', float_precision='round_trip')
+        dates = pd.to_datetime(src.date)
+        assert pd.DatetimeIndex(dates).equals(pd.date_range('2011-01-01','2018-12-31'))
+        assert raw.unit_id.eq('sf_'+src.date).all() and raw.date.eq(src.date).all()
+        assert raw[y].eq(src.respiratory).all() and raw[y].ge(0).all()
+        for field, col in [('smoke_8d','PM25_smk'),('temp_8d_c','Tmean'),('humidity_8d_pct','RH')]:
+            windows = np.lib.stride_tricks.sliding_window_view(src[col].to_numpy(),8)
+            assert raw[field].iloc[:7].isna().all()
+            np.testing.assert_allclose(raw[field].iloc[7:],windows.mean(axis=1),atol=1e-12)
+        assert raw[w].iloc[:7].isna().all() and raw[w].iloc[7:].eq(raw.smoke_8d.iloc[7:].ge(.5)).all()
+        assert raw.weekday.eq(dates.dt.weekday+1).all()
+        assert raw.camp_fire_window.eq(1).equals(dates.between('2018-11-09','2018-11-27'))
+        for c in j['candidate_covariates']:
+            if c.startswith(('year_', 'month_', 'weekday_')):
+                field, v = c.split('_')
+                assert raw[c].eq(raw[field].eq(int(v))).all()
+        assert raw.in_season.eq(dates.dt.month.between(7,11)).all()
+        eligible = raw.loc[raw.in_season.eq(1)]
+        check = eligible.loc[eligible.camp_fire_window.eq(0),no.columns]
+        assert len(check)==1205 and len(no)==1224
+    assert len(eligible)==j['eligible_rows']
+    pd.testing.assert_frame_equal(pd.read_csv(p/'check.csv'),check.reset_index(drop=True),
+                                  check_dtype=False,check_exact=False,rtol=1e-12,atol=1e-12)
+    return eligible
+
+
 def check(p,app,manifest):
     j=json.loads((p/'validation.json').read_text())
     for f,h in j.get('input_sha256',{}).items():
@@ -43,24 +104,13 @@ def check(p,app,manifest):
     assert set(no[tx])=={0,1} and 20<=len(no)<=5000
     assert np.isfinite(no.select_dtypes('number')).all().all()
     assert {str(k):int(v) for k,v in no[tx].value_counts().items()}==j['treatment_counts_no_code']
-    if 'county_fips' in raw:
+    if p.name in ('01-air-pollution','02-wildfire-smoke'):
+        raw=check_applications(p,j,raw,no)
+    elif 'county_fips' in raw:
         assert raw.county_fips.str.fullmatch(r'\d{5}').all() and raw.county_fips.is_unique
         raw['unit_id']='county_'+raw.county_fips
         raw['saipe_median_household_income_kusd']=raw.saipe_median_household_income_usd/1000
-        if p.name=='02-wildfire-smoke':
-            prior='baseline_asthma_discharges_per_1000'
-            assert prior in cv and prior in j['research_candidate_covariates']
-            assert (tx,y)==('smoke_mean_ge_0_5','asthma_discharges_per_1000')
-            assert raw.baseline_year.eq(2016).all() and raw.exposure_year.eq(2018).all() and raw.year.eq(2019).all()
-            panel=pd.read_csv(ROOT/'panels/data/processed/national_county_year.csv.gz',
-                              usecols=['county_fips','year',y],dtype={'county_fips':str})
-            for year,col in [(2016,prior),(2019,y)]:
-                source=panel.loc[panel.year.eq(year)].set_index('county_fips')[y].sort_index()
-                actual=raw.set_index('county_fips')[col].sort_index()
-                pd.testing.assert_series_equal(actual,source,check_names=False,check_exact=True)
-                assert actual.isna().sum()==j['missing_by_field_research'][col]
-        comparators={'smoke_mean_ge_0_5':('wildfire_pm25_mean_ug_m3',lambda s:s>=.5),
-                     'heat_rel95_ge15':('heat_tmax_rel95_days',lambda s:s>=15),
+        comparators={'heat_rel95_ge15':('heat_tmax_rel95_days',lambda s:s>=15),
                      'pm25_mean_gt9':('pm25_lag1_ug_m3',lambda s:s>9),
                      'primary_care_lt60':('primary_care_per_100k',lambda s:s<60)}
         v,cmp=comparators[tx]
