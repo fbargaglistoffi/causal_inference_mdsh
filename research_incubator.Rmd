@@ -25,17 +25,4 @@ For the [Causal Inference app](https://causalapp.streamlit.app/), select **CSV �
 
 Define eligibility, both strategies, time zero, follow-up and the target effect. Use your diagram to choose covariates. Check exclusions and overlap before estimating.
 
-## PM₂.₅ exposure groups {- #pm25}
-
-Tracks 1 and 4 use the modeled 2018 county mean for total PM₂.₅. The variable `pm25_mean_gt9` equals 1 above 9 µg/m³ and 0 otherwise for observed values.
-
-| Classroom file | Above 9 µg/m³ | At or below 9 µg/m³ | 2019 outcome |
-|:---|---:|---:|:---|
-| 1. Air pollution | 51 | 3,051 | Emergency visits per 1,000 Original Medicare beneficiaries |
-| 4. Maternal health | 27 | 547 | Births before 37 completed weeks as a percentage of births with known gestational status |
-
-Few counties exceed 9. Check overlap within subgroups. The [EPA annual standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) averages three years. One modeled year cannot establish attainment or a safe exposure level.
-
-**Track 2** compares wildfire PM₂.₅ at or above 0.5 µg/m³ with levels below 0.5 µg/m³.
-
 [Data documentation](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator) · [Team repository](setup.html#github) · [Assignments](assignments.html)

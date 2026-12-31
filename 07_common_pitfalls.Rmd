@@ -17,7 +17,7 @@
 <h2>Project resources</h2>
 
 - [Causal credibility checklist](the-complete-causal-credibility-checklist.html)
-- [PM₂.₅ exposure groups and county counts](research-incubator.html#pm25)
+- [Air pollution study brief](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution)
 - [EPA air quality standards](https://www.epa.gov/criteria-air-pollutants/naaqs-table)
 - [Assignment 2 · Analysis and interpretation](assignments.html#assignment-2)
 
