@@ -62,19 +62,27 @@
   box-shadow: inset 4px 0 #ffcf5a;
 }
 .book .book-summary ul.summary li a b { color: #8ee0d4; margin-right: 7px; }
+.book .book-summary ul.summary li.divider + li.divider { display: none; }
 .book .book-summary ul.summary li.divider { background: #31516a; margin: 14px 20px; }
 .book .book-summary ul.summary li.course-brand a {
   padding: 26px 20px 6px;
   font: 600 24px/1.2 Georgia, serif;
   color: white;
 }
-.course-brand span,.course-brand small {
+.book .book-summary ul.summary li.course-brand a > :is(span,small) {
   display: block;
+  padding: 0;
+  opacity: 1;
+  cursor: pointer;
+  background: transparent;
+  white-space: normal;
+  overflow: visible;
+  filter: none;
   font: 600 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: .08em;
 }
-.course-brand span { color: #ffcf5a; margin-bottom: 8px; }
-.course-brand small { color: #cddeeb; margin-top: 8px; letter-spacing: .03em; }
+.book .book-summary ul.summary li.course-brand a > span { color: #ffcf5a; margin-bottom: 8px; }
+.book .book-summary ul.summary li.course-brand a > small { color: #cddeeb; margin-top: 8px; letter-spacing: .03em; }
 .book .book-body, .book .book-body .book-header { background: var(--paper); }
 .book .book-body .book-header .btn,
 .book .book-body .book-header h1 a { color: var(--muted); }
