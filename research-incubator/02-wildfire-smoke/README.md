@@ -18,7 +18,7 @@ The 0.5 µg/m³ cutoff defines a classroom comparison. Some same-day exposure ca
 
 **Does one event drive the estimate?** Repeat your analysis with the Camp Fire check. It removes all 19 days whose exposure window includes any part of November 9–20, 2018.
 
-For regression, use the interval tool above with the same adjustment set. Nearby days share smoke exposure. The app treats rows as independent, which can understate uncertainty.
+For regression, use the interval tool above with the same adjustment set. Nearby days share smoke exposure. Treating these days as independent can understate uncertainty.
 
 <details>
 <summary>Variables and timing</summary>
@@ -36,3 +36,5 @@ For regression, use the interval tool above with the same adjustment set. Nearby
 [Dey et al. (2025), *Two-stage interrupted time series analysis with machine learning*](https://doi.org/10.1093/aje/kwaf147) · [Source CSV](sources/data_case_study_11to18.csv) · [Validation](validation.json)
 
 Adapted December 31, 2026 from Tarik Benmarhnia and Yiqun Ma’s [ISEE workshop](https://github.com/benmarhnia-lab/ISEE_ITS_workshop/tree/db2100bd8b10704caffbc651a47f5fa4f84d592b). The [course builder](../scripts/build_air_smoke.py) adds rolling measures, calendar indicators and sample restrictions. The source and adapted data retain the [GNU GPL v3 license](UPSTREAM_LICENSE.txt).
+
+[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

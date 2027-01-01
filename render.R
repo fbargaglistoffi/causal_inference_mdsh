@@ -82,6 +82,8 @@ for (i in seq_along(pages)) {
     )
   }
   xml2::xml_remove(labs)
+  # Keep the optional answer check out of search previews.
+  xml2::xml_remove(xml2::xml_find_all(content, ".//details[@id='results-check']"))
   stopifnot(!length(xml2::xml_find_all(content, ".//pre")))
   pages[[i]][[3]] <- trimws(gsub("[[:space:]]+", " ", xml2::xml_text(content)))
 }

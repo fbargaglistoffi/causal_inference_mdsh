@@ -14,7 +14,7 @@ The panel follows 574 counties for nine birth years (2016–2024). Each row repr
 | Outcome | Percentage of births before 37 completed weeks among births with known gestational age |
 | Analysis | Linear regression with county and birth-year fixed effects. Each of the 5,166 county-years has equal weight. |
 
-Use the **panel calculator** above. It loads the full file automatically. The general classroom app would sample 5,000 rows.
+Use the **panel calculator** above. It loads the full file automatically. Keep all 5,166 rows so that each county contributes nine years.
 
 County indicators account for stable differences between places. Birth-year indicators account for shifts shared across counties. Report the difference in **percentage points** and its 95% interval, clustered by state. Check how often counties cross the cutoff and how the result changes when California is excluded.
 
@@ -42,3 +42,5 @@ County indicators account for stable differences between places. Birth-year indi
 - [Bekkar et al. (2020)](https://doi.org/10.1001/jamanetworkopen.2020.8243) review air pollution, heat and birth outcomes in the US.
 - [Birth data](../panels/docs/births.md) use observed CDC WONDER aggregates from Karan Tejpal’s [perinatal-ews](https://github.com/karantejpal12/perinatal-ews/tree/b0210066d1ed2cf91348e919f89a7d50f1f36c74/results/2024) ([MIT notice](UPSTREAM_LICENSE.txt)). The sample favors larger counties. Follow [CDC restrictions](https://wonder.cdc.gov/datause.html). Use these data only for statistical research. Never identify individuals or reconstruct counts from rounded rates.
 - [ACAG GL03](../panels/docs/discoverHTE_inputs.md) supplies annual PM₂.₅. See [panel documentation](../panels/) for heat, Census, gridMET and UW Population Health Institute County Health Rankings & Roadmaps measures and terms.
+
+[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

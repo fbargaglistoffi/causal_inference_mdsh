@@ -19,16 +19,18 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | 7. [Behavioral incentives and smoking cessation — CARES](07-smoking-cessation/) | Randomized offer |
 | 8. [Personalized medicine — SUPPORT](08-personalized-medicine/) | Observational cohort |
 
+[Open the eight calculators](https://fbargaglistoffi.github.io/causal_inference_mdsh/research-incubator.html#tracks) · [Check your results](results.md) · [Reproduce in R](check_results.R)
+
 ## Working with data
 
 | File | Use |
 | --- | --- |
-| `no_code.csv` | Track 4 opens directly in the [panel calculator](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=4). For other tracks, choose **Download raw file** for the [Causal Inference app](https://causalapp.streamlit.app/). |
+| `no_code.csv` | Your calculator loads this file. For other methods, select **Download raw file** and upload the CSV to the [Causal Inference app](https://causalapp.streamlit.app/). Use the panel calculator for Track 4. |
 | `research.csv.gz` | Full research sample with additional fields and missing values. Check the track’s eligibility rules before defining your population. |
 | `check.csv` | Repeat the analysis with an earlier outcome (Track 1), without the Camp Fire period (Track 2) or excluding July 1995 (Track 3). |
 | `validation.json` | File checksums, sample sizes and treatment counts. |
 
-Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. The general app assumes independent observations. The Track 4 and [Track 5](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=5) calculators cluster by state. Address shared exposures, spillovers and clustering where relevant. The [longitudinal panels](panels/) include repeated observations per county.
+Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. For intervals, use the track calculator. It accounts for state clustering on Tracks 1, 4 and 5 and correlation between nearby days on Tracks 2 and 3. The [longitudinal panels](panels/) include repeated observations per county.
 
 ## County covariates
 

@@ -186,6 +186,16 @@
 .book #section-.normal #tracks table td:last-child { white-space: nowrap; }
 .book #section-.normal #the-complete-causal-credibility-checklist li { padding-left: .5em; margin-bottom: 1.2em; }
 .book #section-.normal #the-complete-causal-credibility-checklist li::marker { color: var(--teal); font-weight: 700; }
+/* The reference estimates stay closed until a team chooses to compare. */
+.book #section-.normal #results-check {
+  margin: 1.1em 0; border-block: 1px solid var(--line); padding: 0 .2em;
+}
+.book #section-.normal #results-check > summary {
+  color: var(--teal); cursor: pointer; padding: .85em 0;
+}
+.book #section-.normal #results-check ol { padding-inline-start: 1.7em; }
+.book #section-.normal #results-check li::marker { color: var(--teal); font-weight: 700; }
+.book #section-.normal #results-check[open] { padding-bottom: .6em; }
 /* Module reading lists and project links share the same compact layout. */
 .book #section-.normal .module-links h2 {
   margin: 1.55em 0 .65em;
@@ -424,7 +434,22 @@
   .book #section-.normal #schedule table td:first-child { grid-row: 1 / 3; }
   .book #section-.normal #schedule table td:first-child::before { content: "Week "; }
   .book #section-.normal #schedule table td:last-child { grid-column: 2; padding-top: .25em; }
-  .book #section-.normal #tracks table tr td { overflow-wrap: anywhere; }
+  .book #section-.normal #tracks table :is(tbody,tr) { display: block; }
+  .book #section-.normal #tracks table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .book #section-.normal #tracks table tr {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; border-top: 1px solid var(--line);
+    gap: .22em .5em; padding: .9em 0;
+  }
+  .book #section-.normal #tracks table tr td {
+    width: auto; border: 0; padding: 0; text-align: left; overflow-wrap: anywhere;
+  }
+  .book #section-.normal #tracks table td:nth-child(2),
+  .book #section-.normal #tracks table td:nth-child(3) { grid-column: 1 / -1; }
+  .book #section-.normal #tracks table td:nth-child(2)::before { content: "Compare  "; color: var(--muted); }
+  .book #section-.normal #tracks table td:nth-child(3)::before { content: "Outcome  "; color: var(--muted); }
+  .book #section-.normal #tracks table td:last-child { grid-area: 1 / 2; font-size: .93em; }
 
 }
 @media print {

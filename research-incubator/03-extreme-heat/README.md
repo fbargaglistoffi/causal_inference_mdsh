@@ -45,3 +45,5 @@ python3 research-incubator/scripts/validate_projects.py
 The [optional R script](../scripts/prepare_heat.R) recreates the extract from the [pinned source](https://github.com/cran/dlnm/blob/81ea8e8cc73d01bb43e0c5e4318348f15b0bdc01/data/chicagoNMMAPS.rda) and verifies its checksum. The [Python script](../scripts/build_heat.py) pairs dates before filtering and computes the percentile by linear interpolation (R type 7). See [file checksums and counts](validation.json).
 
 </details>
+
+[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

@@ -1,13 +1,15 @@
 # Targeting healthcare interventions — Camden hotspotting
 
-With limited capacity, whom should a health system offer intensive care coordination to reduce hospital readmissions?
+Did offering intensive care coordination reduce 180-day readmissions? What evidence would justify targeting the offer?
+
+[Compare groups](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=6)
 
 ## Data
 
 [Research CSV](research.csv.gz) · [No-code CSV](no_code.csv) · [Validation and provenance](validation.json)
 
 The trial randomized 800 people. Both files contain the 782 participants in the published primary analysis.
-The other 18 records are unavailable in the replication file.
+The investigators could not link the index discharge for 6 of 399 assigned to the offer and 12 of 401 assigned to usual care.
 The no-code file has complete data for assignment, the primary outcome and selected baseline variables.
 
 | Assignment | Participants | Readmitted within 180 days of index discharge |
@@ -53,3 +55,5 @@ It converts 0/100 indicators to 0/1 and preserves source missingness.
 The validation record includes source file hashes.
 The files omit original IDs, exact dates and restricted claim details.
 Do not attempt reidentification. This historical trial exercise provides no individual clinical guidance.
+
+[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

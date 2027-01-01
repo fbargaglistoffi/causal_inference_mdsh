@@ -276,8 +276,15 @@ def check(p,app,manifest):
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter('always')
             ps=estimate_propensity(no,tx,cv)
+            # Exercise the bootstrap with three draws only as a software check.
+            # The revised app deliberately withholds inference for so few draws.
             fit=regression(no,y,tx,cv,n_boot=3)
-            assert np.isfinite(ps).all() and np.isfinite(fit.ate) and np.isfinite(fit.se)
+            assert np.isfinite(ps).all() and np.isfinite(fit.ate)
+            if "n_boot_valid" in fit.diagnostics:
+                assert fit.diagnostics["n_boot_valid"] == 3 and fit.diagnostics["n_boot_failed"] == 0
+                assert np.isnan(fit.se) and np.isnan(fit.ci_low) and np.isnan(fit.ci_high)
+            else:
+                assert np.isfinite(fit.se)
             assert not any(isinstance(v.message,ConvergenceWarning) for v in w),p
     print(f'{p.name}: verified {j["research_rows"]} research rows, {len(no)} no-code rows'+('; propensity and regression smoke test passed' if app else ''),flush=True)
 def main():

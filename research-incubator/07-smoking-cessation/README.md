@@ -1,6 +1,8 @@
 # Behavioral incentives and smoking cessation — CARES
 
-Does offering a voluntary commitment savings product increase documented smoking abstinence at 12 months?
+Does offering a commitment savings account increase the chance of a documented pass on the 12-month smoking test?
+
+[Compare groups](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=7)
 
 ## Data
 
@@ -33,7 +35,7 @@ A missing test counts as **no documented pass**. It does not establish smoking s
 
 1. Compare the randomized offer with original control by intention to treat. Uptake was voluntary. Conditioning on it can bias the total effect. Estimating mediation requires additional assumptions.
 2. Check baseline balance and test participation by arm. The endpoint includes follow-up participation. Restricting to tested participants can introduce selection bias. Inference about actual abstinence requires assumptions about missing tests.
-3. Wave 3 has one person per original allocation cluster and a narrower target population. As in Table 2, consider how assignment probabilities varied across waves. Full-trial analyses need design-specific weights and clustered inference where applicable. The app assumes independent observations and cannot implement those adjustments.
+3. Wave 3 has one person per original allocation cluster and a narrower target population. Assignment probabilities changed across waves. For the full trial, Table 5, column 1 includes wave and cue-card indicators and clusters standard errors by allocation group. Columns 3–6 also use sampling weights. Use the research file for those models.
 
 For subgroup comparisons, consider baseline smoking intensity or desire to quit and report uncertainty.
 Would the findings transfer to other countries or delivery models?
@@ -53,3 +55,5 @@ Harvard Dataverse V2.3, [CC0 1.0](https://creativecommons.org/publicdomain/zero/
 The [rebuild script](../scripts/build_trial_projects.py) extracts selected documented variables from `cares1yr_preanalysis.dta` in the [original replication ZIP](https://dataverse.harvard.edu/file.xhtml?persistentId=doi:10.7910/DVN/28273/W0IJ5Z&version=2.3).
 The authors used this file for Tables 1–5. Validation reproduces assignment counts, test missingness and wave-3 Table 2 outcome proportions.
 Participant and cluster identifiers are synthetic. Do not attempt reidentification.
+
+[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

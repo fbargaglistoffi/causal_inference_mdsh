@@ -50,3 +50,5 @@ The classroom file excludes 10 counties without usable counts and populations, 3
 - UW Population Health Institute, County Health Rankings & Roadmaps. [Primary care physicians](https://www.countyhealthrankings.org/health-data/community-conditions/health-infrastructure/clinical-care/primary-care-physicians) and [preventable hospital stays](https://www.countyhealthrankings.org/health-data/community-conditions/health-infrastructure/clinical-care/preventable-hospital-stays).
 - [Trends guide, pp. 8 and 10](https://www.countyhealthrankings.org/sites/default/files/media/document/Trends%20documentation%202025.pdf). The count covers practicing nonfederal primary-care MDs and DOs under 75 (HRSA Area Health Resources Files and AMA). Hospital rates come from CMS Mapping Medicare Disparities.
 - [County measures and periods](../panels/docs/county_health_rankings.md) · [Census SAIPE and ACS](../panels/docs/socioeconomic.md) · [Educational and nonprofit research terms](https://www.countyhealthrankings.org/terms-use)
+
+[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

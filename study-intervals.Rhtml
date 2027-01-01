@@ -36,6 +36,10 @@ svg{width:100%;display:block;overflow:visible;margin:5px 0}
 #panelDesign{margin-top:22px}
 #panelDesign p{margin:4px 0;color:#006962;font-weight:600}
 #overlap{margin:12px 0}
+#armTable{margin:0 0 16px;font-size:15px}
+#armTable :is(th,td):first-child{text-align:left}
+#armTable th[scope=row]{font-weight:500}
+@media(max-width:440px){#armTable{font-size:13px}#armTable :is(th,td){padding:5px 2px}}
 table{width:100%;max-width:590px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:4px;text-align:right;border-bottom:1px solid #d7e1e5}
 th{color:#112f4a}
@@ -67,6 +71,10 @@ footer a:not([hidden]){margin-right:16px;display:inline-block}
 <section id="results" hidden>
 <h2 id="resultTitle">Higher minus lower exposure</h2>
 <p id="unit"></p>
+<table id="armTable" aria-label="Observed outcomes by group" hidden>
+<thead><tr><th scope="col">Group</th><th id="eventsLabel" scope="col"></th><th scope="col">Rate</th></tr></thead>
+<tbody id="armRows"></tbody>
+</table>
 <div id="rows"></div>
 <p style="font-size:14px">The dot marks the estimate and the bar shows its 95% interval. The center line marks zero.</p>
 <p id="interpret"></p>
@@ -85,7 +93,8 @@ footer a:not([hidden]){margin-right:16px;display:inline-block}
 "use strict";
 const $ = id => document.getElementById(id);
 const requested = new URLSearchParams(location.search).get("track");
-const number = ["1", "2", "3", "4", "5"].includes(requested) ? Number(requested) : 1;
+const number = /^[1-8]$/.test(requested) ? Number(requested) : 1;
+const binary = number >= 6, support = number === 8;
 const air = number === 1, heat = number === 3, maternal = number === 4, access = number === 5;
 const path = "fbargaglistoffi/causal_inference_mdsh";
 const tracks = [
@@ -130,6 +139,36 @@ const tracks = [
     unit: "Differences in age-adjusted stays per 100,000 fee-for-service Medicare enrollees. Each county has equal weight.",
     interpret: "The groups reflect physician supply in 2016. Shortages may have existed earlier, so the 2015 comparison gives context. It cannot show what would happen if a county added physicians.",
     tx: "primary_care_lt60", counts: [3059], widths: [13], groups: []
+  },
+  {
+    slug: "06-camden-hotspotting", label: "Camden", title: "Camden care coordination",
+    question: "Did offering care coordination reduce hospital readmissions within 180 days of discharge?",
+    note: "Compare participants by randomized offer, regardless of participation. The study linked hospital records for 782 of 800 participants.",
+    resultTitle: "Program offer minus usual care", unit: "Difference in 180-day readmission rates, in percentage points.",
+    arms: ["Program offer", "Usual care"], event: "Readmitted",
+    interpret: "The comparison excludes 6 people in the offer group and 12 in usual care with unlinked records. How might their outcomes change the result?",
+    tx: "hotspotting_offer", outcome: "readmission_180d", counts: [782], widths: [13], groups: [],
+    hash: "78b45ed5d7b912be112c175ba96be8bc84cd23336fc653b4f032ba7713322476"
+  },
+  {
+    slug: "07-smoking-cessation", label: "Smoking cessation", title: "CARES and smoking cessation",
+    question: "Did offering a commitment savings account increase documented abstinence at 12 months?",
+    note: "Compare randomized offers in Wave 3. The classroom sample excludes the cue-card group and three participants with missing baseline data.",
+    resultTitle: "CARES offer minus control", unit: "Difference in documented 12-month urine test pass rates, in percentage points.",
+    arms: ["CARES offer", "Control"], event: "Passed",
+    interpret: "A missing test counts as no documented pass. Smoking status remains unknown for those who missed the test, about 39% of each group.",
+    tx: "cares_offer", outcome: "verified_abstinence_12m", counts: [1043], widths: [8], groups: [],
+    hash: "2d712229698fbcb3d5b29fb800afd8e4068cd405287e140fa84ab64090691916"
+  },
+  {
+    slug: "08-personalized-medicine", label: "SUPPORT", title: "Right-heart catheterization and mortality",
+    question: "Among critically ill adults aged 65 or older, how did 30-day mortality differ by early right-heart catheterization (RHC)?",
+    note: "Early RHC means catheterization within 24 hours of study entry. Compare the observed gap with a regression adjusted for age, sex, medical history and initial diagnosis.",
+    resultTitle: "Early RHC minus no early RHC", unit: "Difference in 30-day mortality, in percentage points.",
+    arms: ["Early RHC", "No early RHC"], event: "Deaths",
+    interpret: "Clinicians chose who received RHC. Differences in illness severity may still confound this observational comparison. The results cannot establish which patients would benefit.",
+    tx: "rhc_day1", outcome: "death_30d", counts: [2737], widths: [18], groups: [],
+    hash: "24dfdc23602bb3274d7715d9c12a2d12198dcd2b6accf4189cd15cae4067517c"
   }
 ];
 const study = tracks[number-1], groups = study.groups;
@@ -165,6 +204,7 @@ function parse(text,check) {
   const names=first.split(",");
   const i = Number(check);
   if (lines.length!==study.counts[i] || names[1]!==study.tx || names.length!==study.widths[i]) throw Error("Version");
+  if (binary && (names[0]!=="unit_id" || names[2]!==study.outcome)) throw Error("Outcome");
   if (heat) {
     const fields = ["unit_id","heat_gt_p95","deaths_next_day","dew_point"];
     for(let d=1;d<=6;d++) fields.push("weekday_"+d);
@@ -204,7 +244,10 @@ function fit(data,cols) {
   const den=dot(w,w), b=dot(w,y)/den;
   const score=w.map((x,i)=>x*(y[i]-b*x)/den);
   let variance=0, critical=1.95996398454;
-  if (air || access) {
+  if (binary) {
+    // HC1 for independent participants. Scores use the residualized treatment.
+    variance=dot(score,score)*n/(n-k);
+  } else if (air || access) {
     const by=new Map();
     data.forEach((row,i)=>{
       const state=row[0].slice(7,9);
@@ -243,7 +286,7 @@ function show(a,c,cols) {
 function plotRows(items) {
   const bound=Math.max(...items.flatMap(([,v])=>[Math.abs(v.lo),Math.abs(v.hi)]))*1.1;
   const x=value=>150+145*value/bound;
-  const fmt=z=>(z>0?"+":"")+z.toFixed(access?0:2).replace("-","−");
+  const fmt=z=>(z>0?"+":"")+z.toFixed(access?0:maternal?3:2).replace("-","−");
   $("rows").replaceChildren();
   for(const [name,v] of items) {
     const row=document.createElement("div"); row.className="result";
@@ -378,11 +421,56 @@ function accessModels(files,includeZero) {
     ["2019 · Also compare within states",fit(within,withState)]
   ];
 }
+// Tracks 6 and 7 compare randomized offers. Only SUPPORT adds covariates.
+if (binary) {
+  $("adjustment").hidden=true;
+  $("reset").hidden=true;
+  $("run").textContent=support ? "Compare mortality" : "Compare groups";
+  $("note").textContent=study.note;
+  $("resultTitle").textContent=study.resultTitle;
+  $("eventsLabel").textContent=study.event+" / n";
+  $("method").textContent="Each person has equal weight. The regression uses robust standard errors (HC1) and a normal critical value for the 95% interval. "+
+    (support ? "The second model adds the 15 classroom covariates. Day-one physiology may have been measured after RHC and is excluded." :
+               "The only predictor is the randomized offer. The difference in group percentages is calculated before rounding.");
+  $("panelFile").hidden=false;
+  $("panelFile").href="https://github.com/"+path+"/blob/main/"+folder+"no_code.csv";
+  $("panelFile").textContent="Classroom CSV · "+study.hash.slice(0,8);
+}
+function showBinary(data) {
+  if (new Set(data.map(r=>r[0])).size!==data.length ||
+      data.some(r=>![0,1].includes(r[1]) || ![0,1].includes(r[2]))) throw Error("Binary data");
+  $("armRows").replaceChildren();
+  study.arms.forEach((label,i)=>{
+    const arm=data.filter(r=>r[1]===1-i);
+    const n=arm.length, events=arm.reduce((s,r)=>s+r[2],0);
+    if (!n) throw Error("Missing group");
+    const tr=document.createElement("tr");
+    for (const value of [label,events.toLocaleString("en-US")+" / "+n.toLocaleString("en-US"),(100*events/n).toFixed(2)+"%"]) {
+      const cell=document.createElement(value===label?"th":"td");
+      if (value===label) cell.scope="row";
+      cell.textContent=value;
+      tr.append(cell);
+    }
+    $("armRows").append(tr);
+  });
+  $("armTable").hidden=false;
+  // Fit on a 0–100 scale to express coefficients and intervals in percentage points.
+  const scaled=data.map(([id,x,y,...covariates])=>[id,x,100*y,...covariates]);
+  const items=[[support?"Unadjusted":"Randomized offer",fit(scaled,[])]];
+  if (support) items.push(["Adjusted · 15 covariates",fit(scaled,Array.from({length:15},(_,i)=>i+3))]);
+  plotRows(items);
+}
 let files;
 $("model").onsubmit=async e=>{
   e.preventDefault();
   $("run").disabled=true; $("results").hidden=true; $("status").textContent="Reading both course files…";
   try {
+    if (binary) {
+      $("status").textContent="Reading the classroom file…";
+      if (!files) files=parse(await verifiedText("no_code.csv",study.hash),false);
+      showBinary(files);
+      return;
+    }
     if (access) {
       $("status").textContent="Reading county rates…";
       if (!files) files=await loadAccess();

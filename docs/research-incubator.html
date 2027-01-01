@@ -122,7 +122,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
-<link rel="stylesheet" href="style.css?v=d2db12dfc9e3" type="text/css" />
+<link rel="stylesheet" href="style.css?v=587cb4cc032b" type="text/css" />
 </head>
 
 <body>
@@ -210,7 +210,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <th align="left">Study brief</th>
 <th align="left">Exposure or offer</th>
 <th align="left">Outcome</th>
-<th align="left">Data</th>
+<th align="left">Analysis</th>
 </tr>
 </thead>
 <tbody>
@@ -218,62 +218,82 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution">1. Air pollution</a></td>
 <td align="left">2010–2012 mean PM₂.₅</td>
 <td align="left">2013–2015 mortality at ages 65+</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv" aria-label="Open the Air pollution and mortality CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=1">Intervals</a></td>
+<td align="left"><a href="study-intervals.html?track=1">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/01-air-pollution/no_code.csv" aria-label="Open the Air pollution and mortality CSV on GitHub">CSV</a></td>
 </tr>
 <tr class="even">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke">2. Wildfire smoke</a></td>
 <td align="left">8-day mean wildfire PM₂.₅</td>
-<td align="left">Daily respiratory encounters</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv" aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=2">Intervals</a></td>
+<td align="left">Daily respiratory encounters in San Francisco</td>
+<td align="left"><a href="study-intervals.html?track=2">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/02-wildfire-smoke/no_code.csv" aria-label="Open the Wildfire smoke and respiratory health CSV on GitHub">CSV</a></td>
 </tr>
 <tr class="odd">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/03-extreme-heat">3. Extreme heat</a></td>
 <td align="left">Extreme heat in Chicago</td>
 <td align="left">Next-day nonaccidental deaths</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/03-extreme-heat/no_code.csv" aria-label="Open the Chicago extreme heat CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=3">Intervals</a></td>
+<td align="left"><a href="study-intervals.html?track=3">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/03-extreme-heat/no_code.csv" aria-label="Open the Chicago extreme heat CSV on GitHub">CSV</a></td>
 </tr>
 <tr class="even">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health">4. Maternal health</a></td>
 <td align="left">Prior-year PM₂.₅</td>
 <td align="left">Preterm birth rate, 2016–2024</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv" aria-label="Open the maternal health panel CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=4">Panel calculator</a></td>
+<td align="left"><a href="study-intervals.html?track=4">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv" aria-label="Open the maternal health panel CSV on GitHub">CSV</a></td>
 </tr>
 <tr class="odd">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access">5. Healthcare access</a></td>
-<td align="left">2016 primary-care physicians</td>
+<td align="left">2016 physician supply</td>
 <td align="left">Preventable stays, 2015 and 2019</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv" aria-label="Open the healthcare access CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=5">Compare rates</a></td>
+<td align="left"><a href="study-intervals.html?track=5">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv" aria-label="Open the healthcare access CSV on GitHub">CSV</a></td>
 </tr>
 <tr class="even">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/06-camden-hotspotting">6. Camden</a></td>
 <td align="left">Care coordination offer</td>
-<td align="left">180-day readmission</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/06-camden-hotspotting/no_code.csv" aria-label="Open the Camden care coordination CSV on GitHub">CSV</a></td>
+<td align="left">Readmission within 180 days</td>
+<td align="left"><a href="study-intervals.html?track=6">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/06-camden-hotspotting/no_code.csv" aria-label="Open the Camden care coordination CSV on GitHub">CSV</a></td>
 </tr>
 <tr class="odd">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/07-smoking-cessation">7. Smoking cessation</a></td>
-<td align="left">Savings account offer</td>
-<td align="left">Verified abstinence at 12 months</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv" aria-label="Open the Smoking cessation incentives CSV on GitHub">CSV</a></td>
+<td align="left">CARES savings offer</td>
+<td align="left">Documented pass on the 12-month urine test</td>
+<td align="left"><a href="study-intervals.html?track=7">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv" aria-label="Open the Smoking cessation incentives CSV on GitHub">CSV</a></td>
 </tr>
 <tr class="even">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/08-personalized-medicine">8. SUPPORT (age 65+)</a></td>
-<td align="left">Right-heart catheterization</td>
+<td align="left">Right-heart catheterization within 24 hours</td>
 <td align="left">30-day mortality</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv" aria-label="Open the SUPPORT (age 65+) CSV on GitHub">CSV</a></td>
+<td align="left"><a href="study-intervals.html?track=8">Calculator</a> · <a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv" aria-label="Open the SUPPORT (age 65+) CSV on GitHub">CSV</a></td>
 </tr>
 </tbody>
 </table>
-<p>Tracks 4 and 5 load directly in their calculators. To use the <a href="https://causalapp.streamlit.app/">Causal Inference app</a> for any track except Track 4, select <strong>CSV → Download raw file</strong>.</p>
+<p>Each calculator loads the data for that track. For other methods, see <a href="setup.html#browser-tools">Study tools</a>.</p>
+<details id="results-check">
+<summary>
+<strong>Check your results after analysis</strong>
+</summary>
+<p>Use these estimates to check your analysis after choosing your comparison and adjustment variables. Each difference is group 1 minus group 0. Brackets show a 95% confidence interval. A percentage point is the difference between two percentages.</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Air pollution.</strong> In 2,940 counties, the adjusted gap was <strong>+1.33 [0.71, 1.96]</strong> annual deaths per 1,000 residents aged 65 or older. In the 2,934 counties with both periods, the gap was +1.57 in 2009 and +1.32 in 2013–2015. It predates the exposure window.</p></li>
+<li><p><strong>Wildfire smoke.</strong> Across 1,224 San Francisco days, the adjusted gap was <strong>+0.83 [−0.71, 2.36]</strong> unscheduled respiratory encounters per day. Excluding windows that overlapped the Camp Fire reduced the estimate to +0.43. Both intervals include zero.</p></li>
+<li><p><strong>Extreme heat.</strong> Across 2,142 Chicago days, the adjusted gap was <strong>+12.10 [1.51, 22.68]</strong> nonaccidental deaths the following day. Excluding pairs that touched July 1995 reduced the estimate to +6.57.</p></li>
+<li><p><strong>Preterm birth.</strong> Across 5,166 county-years, the within-county estimate was <strong>+0.083 [−0.053, 0.218]</strong> percentage points. Of 574 counties, 205 crossed the exposure cutoff. A county average cannot establish exposure during an individual pregnancy.</p></li>
+<li><p><strong>Primary care.</strong> Across 3,059 counties, the adjusted 2019 gap was <strong>+56 [−43, 155]</strong> preventable stays per 100,000 eligible Medicare enrollees. The unadjusted gap was already +694 in 2015. Adding state indicators changed the 2019 estimate to −22.</p></li>
+<li><p><strong>Camden.</strong> Among 782 patients with linked records, readmissions were 62.34% with the offer and 61.70% with usual care. The difference was <strong>+0.64 [−6.17, 7.46]</strong> percentage points. Both groups used less hospital care after enrollment.</p></li>
+<li><p><strong>CARES.</strong> Among 1,043 participants in the classroom sample, 11.50% of the offer group and 8.49% of controls passed the 12-month test. The difference was <strong>+3.01 [−0.63, 6.65]</strong> percentage points. We do not know the smoking status of participants who missed the test.</p></li>
+<li><p><strong>SUPPORT.</strong> Among 2,737 adults aged 65 or older, 30-day mortality was 43.43% with early catheterization and 33.20% without it. The adjusted gap was <strong>+12.70 [8.86, 16.54]</strong> percentage points. Differences in severity could still explain part of the gap.</p></li>
+</ol>
+<p><strong>How to reproduce the estimates</strong></p>
+<p>Use the default adjustment groups in Tracks 1–3. Track 4 includes county and birth-year indicators. For Track 5, include counties reporting zero physicians and use the row that adds the 2015 stay rate. Tracks 6–7 compare randomized offers without adjustment. Track 8 uses all 15 classroom covariates.</p>
+<p>Intervals account for clustering by state in Tracks 1, 4 and 5 and for serial correlation through 14 calendar days in Tracks 2–3. Tracks 6–8 use robust standard errors (HC1). The separate app uses bootstrap intervals, so its endpoints can differ.</p>
+<p><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/check_results.R">Optional R script</a> for all eight tracks. Install the <code>sandwich</code> package once before running it.</p>
+</details>
 </div>
 <div id="study-design" class="section level2 unnumbered hasAnchor">
 <h2>Study design<a href="research-incubator.html#study-design" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
 <li><strong>Tracks 1 and 5.</strong> Each row is a county. Check whether the outcome gap was already present before the exposure year.</li>
-<li><strong>Tracks 2 and 3.</strong> Each row is a day in San Francisco or Chicago. Use the linked regression intervals to account for correlation between nearby days.</li>
+<li><strong>Tracks 2 and 3.</strong> Each row is a day in San Francisco or Chicago. Nearby days can share exposures.</li>
 <li><strong>Track 4.</strong> Compare each county across years, accounting for changes shared across counties.</li>
 <li><strong>Tracks 6–7.</strong> The studies randomized offers. Distinguish assignment from uptake.</li>
-<li><strong>Track 8.</strong> Treatment was observational. Consider why clinicians chose catheterization.</li>
+<li><strong>Track 8.</strong> Consider why clinicians chose early catheterization and when they measured illness severity.</li>
 </ul>
 <p>Define eligibility, both strategies, time zero, follow-up and the target effect. Use your diagram to choose covariates. Check exclusions and overlap before estimating.</p>
 <p><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator">Data documentation</a> · <a href="setup.html#github">Team repository</a> · <a href="assignments.html">Assignments</a></p>

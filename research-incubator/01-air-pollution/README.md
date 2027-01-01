@@ -16,7 +16,7 @@ In the [app](https://causalapp.streamlit.app/), select `pm25_mean_gt9` and `mort
 
 **Was there already a gap?** Repeat your analysis with the 2009 check and the same adjustment set. The check uses mortality measured before 2010. Consider earlier pollution and other persistent county differences when interpreting the comparison.
 
-For regression, use the interval tool above with your chosen covariates. It accounts for clustering within states and shows both periods for the same counties.
+For regression, use the interval tool above with your chosen covariates. It accounts for clustering within states. The last two rows compare the same 2,934 counties in both periods.
 
 <details>
 <summary>Variables and sample</summary>
@@ -33,3 +33,5 @@ For regression, use the interval tool above with your chosen covariates. It acco
 [Di et al. (2017), *Air Pollution and Mortality in the Medicare Population*](https://doi.org/10.1056/NEJMoa1702747) · [Source notes and use restrictions](sources/) · [Validation](validation.json)
 
 Use these aggregate rates only for health statistical reporting and analysis. Follow [CDC WONDER restrictions](https://wonder.cdc.gov/datause.html).
+
+[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)
