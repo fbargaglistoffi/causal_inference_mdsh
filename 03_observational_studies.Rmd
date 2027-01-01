@@ -17,6 +17,7 @@
 <h2>Tools and data</h2>
 
 - [Sensitivity Analysis Explorer](sensitivity-analysis.html)
+- [Homework 2 · Study protocol and individual assessment](assignments.html#assignment-2)
 - [Study design guide](research-incubator.html#study-design)
 - [County covariates and data sources](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/#county-covariates)
 

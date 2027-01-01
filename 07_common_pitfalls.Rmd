@@ -19,7 +19,7 @@
 - [Causal credibility checklist](the-complete-causal-credibility-checklist.html)
 - [Air pollution study brief](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution)
 - [EPA air quality standards](https://www.epa.gov/criteria-air-pollutants/naaqs-table)
-- [Assignment 2 · Analysis and interpretation](assignments.html#assignment-2)
+- [Peer review and reproducibility](assignments.html#peer-review)
 
 ::::
 

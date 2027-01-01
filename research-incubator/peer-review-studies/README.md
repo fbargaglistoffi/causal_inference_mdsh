@@ -1,8 +1,8 @@
-# Assignment 1 · Individual appraisal
+# Homework 1 · Individual appraisal
 
 **Week 2.** Rank two papers from P1–P6. Timothy will confirm one. Your team’s separate literature review can cover another topic.
 
-**Week 5.** Submit your own appraisal of the assigned paper in **400 words or fewer**. Read the full study and cite it.
+**Week 3.** Submit your own appraisal of the assigned paper in **400 words or fewer**. Read the full study and cite it.
 
 ## Approved readings
 
@@ -22,8 +22,8 @@ Use the published article for figures, tables and supplements. For P3, read the 
 | Points | What to address |
 | ---: | --- |
 | 3 | What question and design did the authors use? Name the population, comparison and outcome. |
-| 3 | Which assumption supports a causal interpretation, and why? |
-| 3 | Explain one specific threat to that interpretation. |
+| 3 | Describe one strength of the design. How does it make the comparison more informative? |
+| 3 | Describe one limitation. How might it affect the conclusion? |
 | 1 | Cite the study and give one lesson for your team’s project. |
 
 ## Sources, licenses and provenance

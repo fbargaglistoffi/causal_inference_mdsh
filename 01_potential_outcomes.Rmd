@@ -15,6 +15,7 @@
 
 <h2>Project resources</h2>
 
+- [Homework 1 · Research proposal and paper appraisal](assignments.html#assignment-1)
 - [Research tracks and datasets](research-incubator.html#tracks)
 - [Wildfire smoke and respiratory health](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/02-wildfire-smoke)
 - [Causal credibility checklist](the-complete-causal-credibility-checklist.html)

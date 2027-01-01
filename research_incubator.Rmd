@@ -4,7 +4,7 @@ Choose a track and a health decision. Each brief links to the data, definitions 
 
 ## Research tracks {- #tracks}
 
-<div class="course-actions"><a href="https://causalapp.streamlit.app/">Open the analysis app</a><a href="setup.html#browser-tools">Save an analysis report</a><a href="assignments.html#symposium">Project requirements</a></div>
+<div class="course-actions"><a href="https://causalapp.streamlit.app/">Open the analysis app</a><a href="setup.html#browser-tools">Study tools</a><a href="assignments.html#symposium">Project requirements</a></div>
 
 | Study brief | Exposure or offer | Outcome | Checks and data |
 |:---|:---|:---|:---|

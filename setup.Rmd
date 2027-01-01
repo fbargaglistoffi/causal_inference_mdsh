@@ -2,7 +2,7 @@
 
 ## Team repository {- #github}
 
-By the end of Week 2, complete these steps.
+By the end of Week 2, form a team of three or four, choose a [research track](research-incubator.html#tracks) and rank two [papers for your individual appraisal](assignments.html#assignment-1). Set up your team repository together.
 
 1. [Sign in or create a GitHub account](https://github.com/signup). Share your username privately with Timothy. Star the [course repository](https://github.com/fbargaglistoffi/causal_inference_mdsh). This step carries no points.
 2. [Create one private repository](https://github.com/new) per team. Invite teammates and [Timothy](https://github.com/timothyzshen) under **Settings → Collaborators**.
@@ -10,13 +10,14 @@ By the end of Week 2, complete these steps.
 
 ## Study tools {- #browser-tools}
 
-**Weeks 1–4.** Choose a [research track](research-incubator.html#tracks). Identify the unit of analysis and draw your causal diagram in [DAGitty](https://dagitty.net/).
+**Homework 1 · Research proposal.** Use your study brief and the literature to define the question and the ideal comparison.
 
-**After submitting your protocol.** Open the [Causal Inference app](https://causalapp.streamlit.app/). The default **M235 research track** option loads the data for your study.
+**Homework 2 · Study protocol.** Draw your diagram in [DAGitty](https://dagitty.net/). In the [Causal Inference app](https://causalapp.streamlit.app/), choose your **M235 research track**. Use the group sizes and **Balance** tab to describe baseline differences and overlap. For Track 4, use **Panel design** to check how many counties crossed the exposure threshold.
 
-1. Select your track. Check the groups, outcome and units.
-2. For an adjusted estimate, open **Adjusted comparison**. Select **Baseline covariates** according to your [plan](assignments.html#symposium). Use **Compare with and without one variable** to keep the sample fixed, then click **Estimate**. For Camden and CARES, start with the randomized offer under **Group comparison**.
-3. Read the estimate and 95% confidence interval together. Choose **Download analysis report** and save the PDF to your private repository. It records the data version, group sizes, covariates, method, results and plots.
+**Final project · Analysis.** After submitting your protocol, estimate the effect using one method practiced in class.
+
+1. In **Adjusted comparison**, select **Baseline covariates** according to your [plan](assignments.html#symposium). Use **Compare with and without one variable** where appropriate, then click **Estimate**. For Camden and CARES, use **Group comparison** for the randomized offer.
+2. Interpret the estimate and 95% confidence interval together. Choose **Download analysis report** and save the PDF to your private repository. It records the data version, group sizes, covariates, method, results and plots.
 
 Advanced methods are optional. Use the [track calculators](research-incubator.html#tracks) to check the same classroom model and sample.
 

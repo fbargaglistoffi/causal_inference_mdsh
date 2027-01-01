@@ -2,9 +2,9 @@
 
 Choose a track, identify a decision and compare 3–4 relevant studies. Use your team’s evidence review to define a question the data can address.
 
-## Assignment 1 reading pool
+## Homework 1 · Week 3
 
-Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 2. Timothy will confirm one. Your team chooses its own studies separately.
+Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 2. Timothy will confirm one. Submit your individual appraisal in 400 words or fewer. Your team chooses its own studies for the research proposal (up to two pages, excluding references).
 
 ## Research tracks
 
@@ -23,7 +23,9 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 
 ## Working with data
 
-Choose your study under **M235 research track** in the app. Check the comparison and overlap. Use **Download analysis report** to save the data version, sample sizes, covariates, method, estimate, 95% confidence interval and plots in one PDF. Add it to your private team repository.
+**Homework 2 · Week 6.** Choose your study under **M235 research track**. Use **Balance** to assess baseline balance and overlap, or **Panel design** for Track 4. Include descriptive checks in your team protocol (up to three pages, excluding references) with the causal diagram, assumptions, adjustment plan and one additional baseline variable to consider. Individually, discuss the main threat to identification and how to address it.
+
+**Final project · Week 10.** Estimate the effect after submitting your protocol. Use **Download analysis report** to save the data version, sample sizes, covariates, method, estimate, 95% confidence interval and plots in one PDF. Add it to your private team repository.
 
 | File | Use |
 | --- | --- |
@@ -36,7 +38,7 @@ The primary analyses in both tools account for state clustering in Tracks 1, 4 a
 
 ## Final project
 
-Justify your adjustment set using your diagram and the literature. Identify one additional baseline variable. In observational studies, compare estimates with and without it using the same sample and method if appropriate and available. Otherwise discuss the consequences of omitting it. In Camden and CARES, keep the randomized offer comparison primary and discuss potential gains in precision. Adjustment is optional for these trials.
+Use one practiced method. Explain the uncertainty and discuss effect modification and mediation conceptually. Justify your adjustment set using your diagram and the literature. Revisit your proposed baseline variable. In observational studies, compare estimates with and without it using the same sample and method if appropriate and available. Otherwise discuss the consequences of omitting it. In Camden and CARES, keep the randomized offer comparison primary and discuss potential gains in precision. Adjustment is optional for these trials.
 
 **Optional extra credit.** Add a baseline variable from beyond the classroom CSV, document its source, timing and linkage, and interpret any change. See the [file format](https://fbargaglistoffi.github.io/causal_inference_mdsh/setup.html#external-variables) and [final project requirements](https://fbargaglistoffi.github.io/causal_inference_mdsh/assignments.html#symposium). Never identify participants or link personal records.
 

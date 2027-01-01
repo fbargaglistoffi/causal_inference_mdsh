@@ -2,29 +2,37 @@
 
 | Assessment | Due | Team | Individual | Total |
 |:---|:---|---:|---:|---:|
-| [Assignment 1](#assignment-1) | Week 5 | 15 | 10 | **25** |
-| [Assignment 2](#assignment-2) | Week 8 | 15 | 10 | **25** |
+| [Homework 1](#assignment-1) | Week 3 | 15 | 10 | **25** |
+| [Homework 2](#assignment-2) | Week 6 | 15 | 10 | **25** |
 | [Final project](#symposium) | Week 10 | 30 | 10 | **40** |
 | [Attendance and participation](#participation) | Weekly | 0 | 10 | **10** |
 | **Total** | | **60** | **40** | **100** |
 
 Upload assignments before 8 p.m. on the due date. Late penalties apply.
 
-## Assignment 1 · Week 5 {- #assignment-1}
+## Homework 1 · Week 3 {- #assignment-1}
 
-**Team protocol · Modules 1–4.** Compare 3–4 studies and identify a gap. Define the population, treatment, comparator, outcome, timing and target effect. Draw a causal diagram. Use it and the literature to justify your adjustment set and assumptions. Propose one additional baseline variable and explain its role. Save estimation for Assignment 2.
+**Team research proposal · 2 pages maximum, excluding references.** Compare 3–4 studies and identify a gap. State the health decision and your causal question. Define the population, treatment, comparator, outcome, timing and target effect. Describe the ideal randomized comparison.
 
-**Individual appraisal · 400 words maximum.** Rank two [papers](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies) by the end of Week 2. Timothy will confirm your paper. Cite it and describe its question, design, one causal assumption, one threat and one lesson for your team.
+**Individual paper appraisal · 400 words maximum.** Rank two [papers](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies) by the end of Week 2. Timothy will confirm your paper. Cite it and describe the question, design, one strength, one limitation and a lesson for your team.
 
-## Assignment 2 · Week 8 {- #assignment-2}
+Save the causal diagram and assumptions for Homework 2. Estimation comes in the final project.
 
-**Team memo · Modules 1–6.** Apply one method practiced in class. Report the estimate, units and 95% confidence interval. Save the [analysis report](setup.html#browser-tools) or equivalent output with the file version, sample, comparison and settings. Explain changes to your protocol.
+## Homework 2 · Week 6 {- #assignment-2}
 
-**Individual interpretation.** Explain the decision, key assumptions and uncertainty. Describe one baseline effect modifier and one possible pathway. Discuss both conceptually.
+**Team study protocol · 3 pages maximum, excluding references.** Build on your proposal.
+
+1. Define eligibility, treatment assignment, time zero and follow-up. Draw a causal diagram (DAG).
+2. Use the diagram and literature to justify your adjustment plan. Explain your assumptions in plain language and propose one additional baseline variable. For Camden and CARES, compare randomized offers and discuss whether adjustment could improve precision.
+3. Describe the sample. Use the [study tools](setup.html#browser-tools) to assess baseline balance and overlap. For the maternal health panel, examine how exposure changes within counties instead.
+
+**Individual assessment.** Identify the most important threat to causal identification in your study. Explain how it could affect the comparison and how you would address it.
+
+Keep the analysis descriptive. Save effect estimates, confidence intervals, effect modification and mediation for the final project.
 
 ## Peer review · Week 9 {- #peer-review}
 
-Exchange drafts. Identify one strength, one threat and one revision. Reproduce the main result and revise the report. This workshop is ungraded.
+Exchange drafts and reproduce another team’s main result. Identify one strength, one threat and one revision. Use the feedback to revise your report. This workshop is ungraded.
 
 ## Research symposium · Week 10 {- #symposium}
 
@@ -32,9 +40,11 @@ Exchange drafts. Identify one strength, one threat and one revision. Reproduce t
 > Slides: [**Final Project Overview**](slides/final-project.pdf)
 -->
 
-**Team report.** Submit a scientific manuscript or professional decision report (8 pages maximum, excluding references and appendices). Use the [causal checklist](the-complete-causal-credibility-checklist.html) to connect the evidence to a decision. One practiced method and a conceptual discussion of subgroups and mediation are sufficient.
+**Team report.** Submit a scientific manuscript or professional decision report (8 pages maximum, excluding references and appendices). Use the [causal checklist](the-complete-causal-credibility-checklist.html) to connect the evidence to a decision.
 
-**Adjustment set.** Justify your choices with your causal diagram and the literature. Discuss one additional baseline variable.
+**Analysis.** Apply one method practiced in class. Report the sample size, estimate, units and 95% confidence interval. Explain any changes to the protocol. Discuss how the effect might vary by one baseline characteristic and how a mediator might explain it. A conceptual discussion is sufficient.
+
+**Adjustment set.** Justify your choices with your causal diagram and the literature. Revisit the additional baseline variable you proposed in Homework 2.
 
 - **Observational studies.** If the variable is available and appropriate, compare estimates with and without it using the same method and sample. If you cannot include it, explain how its omission could affect your conclusion. Keep any required calendar or county controls.
 - **Camden and CARES.** Compare groups by randomized offer. Explain how a baseline predictor could improve precision. Adjustment is optional.
@@ -43,7 +53,7 @@ Exchange drafts. Identify one strength, one threat and one revision. Reproduce t
 
 **Individual defense.** Each team has 10 minutes to present and about 4 minutes for questions. Every member speaks and answers a question.
 
-**Submission.** Save the README, report, presentation, protocol, diagram, data documentation, analysis steps and outputs in the [private repository](setup.html#github). Submit its URL and final commit ID through the course submission channel.
+**Submission.** Save the README, report, presentation, protocol, diagram, data documentation, analysis steps and [analysis PDF](setup.html#browser-tools) or equivalent output in the [private repository](setup.html#github). Submit its URL and final commit ID through the course submission channel.
 
 ## Attendance and participation {- #participation}
 

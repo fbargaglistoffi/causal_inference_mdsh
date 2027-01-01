@@ -17,7 +17,7 @@
 <h2>Tools and assignments</h2>
 
 - [DAGitty diagram editor](https://www.dagitty.net/dags.html)
-- [Assignment 2 · Analysis and interpretation](assignments.html#assignment-2)
+- [Final project · Effect modification and mediation](assignments.html#symposium)
 
 ::::
 

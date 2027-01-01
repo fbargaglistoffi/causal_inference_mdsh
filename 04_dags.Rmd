@@ -17,7 +17,7 @@
 <h2>Tools and assignments</h2>
 
 - [DAGitty diagram editor](https://www.dagitty.net/dags.html)
-- [Assignment 1 · Study protocol and appraisal](assignments.html#assignment-1)
+- [Homework 2 · Study protocol and individual assessment](assignments.html#assignment-2)
 
 ::::
 

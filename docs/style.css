@@ -181,7 +181,10 @@
   border-bottom: 2px solid var(--line);
 }
 .book #section-.normal #schedule table td:first-child { color: var(--teal); font-weight: 700; text-align: center; }
-.book #section-.normal #schedule table td:nth-child(2) { width: 38%; }
+.book #section-.normal #schedule table td:nth-child(2) { width: 23%; }
+.book #section-.normal #modules ol { columns: 2 19em; column-gap: 2em; padding: 0; }
+.book #section-.normal #modules li { break-inside: avoid; margin-left: 1.7em; padding: .2em 0 .2em .25em; }
+.book #section-.normal #modules li::marker { color: var(--teal); font-weight: 700; }
 .book #section-.normal #tracks table td:first-child { width: 27%; }
 .book #section-.normal #tracks table td:last-child { white-space: nowrap; }
 .book #section-.normal #the-complete-causal-credibility-checklist li { padding-left: .5em; margin-bottom: 1.2em; }

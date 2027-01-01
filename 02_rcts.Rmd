@@ -18,8 +18,8 @@
 <h2>Project resources</h2>
 
 - [Team repository setup](setup.html#github)
-- [Assignment 1 reading pool](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies)
-- [Study protocol and appraisal](assignments.html#assignment-1)
+- [Homework 1 reading pool](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies)
+- [Research proposal and paper appraisal](assignments.html#assignment-1)
 
 ::::
 

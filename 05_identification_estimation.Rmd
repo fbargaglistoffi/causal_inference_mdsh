@@ -17,6 +17,7 @@
 <h2>Tools and data</h2>
 
 - [Causal Inference app](https://causalapp.streamlit.app/)
+- [Final project · Analysis and reporting](assignments.html#symposium)
 - [Research datasets and CSV files](research-incubator.html#tracks)
 - [Air pollution study brief](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/01-air-pollution)
 

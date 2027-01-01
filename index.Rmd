@@ -17,26 +17,31 @@ This course introduces the principles and methods of causal inference, with appl
 **[Falco J. Bargagli-Stoffi](https://www.falcobargaglistoffi.com/)** · Instructor · [Email](mailto:falco@ucla.edu) · [GitHub](https://github.com/fbargaglistoffi)  
 **[Timothy Shen](https://github.com/timothyzshen)** · Teaching assistant · [Email](mailto:tzshen@g.ucla.edu) · Projects, grading and attendance
 
-See the MDSH calendar for meeting details and office hours.
+We meet for three hours online each week and in person one weekend a month, on both Saturday and Sunday. Attendance is mandatory. See the MDSH calendar for dates and office hours.
 
 <div class="course-actions"><a href="foundations-of-causal-thinking.html">Start Module 1</a><a href="research-incubator.html">Research tracks</a><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh">Course repository</a></div>
 
-## Weekly schedule {- #schedule}
+## Course modules {- #modules}
 
-Three-hour sessions meet online weekly and in person one weekend a month, on both Saturday and Sunday. Attendance is mandatory.
+We cover seven modules over nine teaching weeks, with time for discussion and practice as needed.
 
-| Week | Class | Project milestone |
+1. [Foundations of causal thinking](foundations-of-causal-thinking.html)
+2. [Randomized controlled trials](randomized-controlled-trials.html)
+3. [Observational studies](observational-studies.html)
+4. [Causal diagrams](introduction-to-causal-diagrams-dags.html)
+5. [Identification and estimation](from-identification-to-estimation.html)
+6. [Effect modification and mediation](effect-modification-and-mediation.html)
+7. [Common pitfalls](other-common-pitfalls-and-how-to-identify-them.html)
+
+## Project deadlines {- #schedule}
+
+| Week | Milestone | What to do |
 |:---|:---|:---|
-| 1 | [Foundations of causal thinking](foundations-of-causal-thinking.html) | Form a team of three or four and draft a question. |
-| 2 | [Randomized controlled trials](randomized-controlled-trials.html) | Find studies, [rank two papers](assignments.html#assignment-1) and [set up GitHub](setup.html#github). |
-| 3 | [Observational studies](observational-studies.html) | Identify plausible confounders. |
-| 4 | [Causal diagrams](introduction-to-causal-diagrams-dags.html) | Draw a DAG and draft the protocol. |
-| 5 | [Identification and estimation](from-identification-to-estimation.html) | **[Assignment 1 due](assignments.html#assignment-1)** · Protocol and appraisal |
-| 6 | [Effect modification and mediation](effect-modification-and-mediation.html) | Consider subgroups and pathways. |
-| 7 | [Common pitfalls](other-common-pitfalls-and-how-to-identify-them.html) | Check data and assumptions. |
-| 8 | [Project workshop and catch-up](assignments.html#assignment-2) | **[Assignment 2 due](assignments.html#assignment-2)** · Analysis and interpretation |
-| 9 | [Peer review](assignments.html#peer-review) | Exchange feedback and revise. |
-| 10 | [Research symposium](assignments.html#symposium) | **[Final project due](assignments.html#symposium)** · Report and presentation |
+| 2 | [Team setup](setup.html#github) | Form a team of three or four, choose a track, rank two papers and set up GitHub. |
+| 3 | **[Homework 1](assignments.html#assignment-1)** | Submit the team research proposal and individual paper appraisal. |
+| 6 | **[Homework 2](assignments.html#assignment-2)** | Submit the team protocol and your assessment of the main threat to identification. |
+| 9 | [Peer review](assignments.html#peer-review) | Reproduce another team’s result and exchange feedback. Ungraded. |
+| 10 | **[Final project](assignments.html#symposium)** | Submit the report and present your findings. |
 
 ## Readings and tools {- #tools}
 
