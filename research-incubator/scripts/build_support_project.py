@@ -18,7 +18,7 @@ def build(path):
     t['rhc_day1']=t.swang1.map({'RHC':1,'No RHC':0})
     t['death_30d']=t.dth30.map({'Yes':1,'No':0})
     t['male']=t.sex.map({'Male':1,'Female':0})
-    assert t.rhc_day1.sum()==2184 and t.death_30d.sum()==1918
+    assert t.rhc_day1.sum()==2184 and t.death_30d.eq(t.dth30.eq('Yes')).all()
     d=t.drop(columns=['swang1','dth30','sex'])
     # Include diagnosis dummies with acute respiratory failure as reference (not every category).
     diag={'CHF':'dx_chf','COPD':'dx_copd','Cirrhosis':'dx_cirrhosis','Coma':'dx_coma','Colon Cancer':'dx_colon_cancer','Lung Cancer':'dx_lung_cancer','MOSF w/Malignancy':'dx_mosf_malignancy','MOSF w/Sepsis':'dx_mosf_sepsis'}
@@ -47,11 +47,10 @@ def build(path):
              no_code_excluded_age_lt65=int((~eligible).sum()),no_code_excluded_missing=int(eligible.sum()-len(model)),
              treatment='rhc_day1',outcome='death_30d',candidate_covariates=cv,
              treatment_counts_no_code={str(k):int(v) for k,v in model.rhc_day1.value_counts().items()},
-             event_counts_no_code={str(k):int(v) for k,v in model.death_30d.value_counts().items()},
              missing_by_field_research={c:int(v) for c,v in d.isna().sum().items()},
              file_sha256={f:sha(p/f) for f in ['research.csv.gz','no_code.csv']})
     (p/'validation.json').write_text(json.dumps(out,indent=2)+'\n')
-    print('RHC',len(d),len(model),out['treatment_counts_no_code'],out['event_counts_no_code'])
+    print('RHC',len(d),len(model),out['treatment_counts_no_code'])
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source',type=pathlib.Path,required=True)
     build(p.parse_args().source)

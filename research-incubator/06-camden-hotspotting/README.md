@@ -12,12 +12,7 @@ The trial randomized 800 people. Both files contain the 782 participants in the 
 The investigators could not link the index discharge for 6 of 399 assigned to the offer and 12 of 401 assigned to usual care.
 The no-code file has complete data for assignment, the primary outcome and selected baseline variables.
 
-| Assignment | Participants | Readmitted within 180 days of index discharge |
-| --- | ---: | ---: |
-| Program offer | 393 | 245/393 |
-| Usual care | 389 | 240/389 |
-
-These proportions reproduce Table 4. In the [Causal Inference app](https://causalapp.streamlit.app/), compare `readmission_180d` by `hotspotting_offer`.
+The analysis sample includes 393 people assigned to the offer and 389 assigned to usual care. In the [Causal Inference app](https://causalapp.streamlit.app/), compare `readmission_180d` by `hotspotting_offer`.
 
 | Field | Meaning |
 | --- | --- |
@@ -37,7 +32,7 @@ These proportions reproduce Table 4. In the [Causal Inference app](https://causa
 
 1. Start with the unadjusted intention-to-treat comparison by offer. Check eligibility, time zero and how excluding 18 people could affect the estimate.
 2. Map baseline prognosis, assignment, participation, coordination and readmission. Consider adherence, attrition, spillovers and regression to the mean. Keep participation and post-assignment outcomes out of the adjustment set.
-3. An uncertain average effect cannot establish subgroup differences. For a targeting decision, weigh prespecified baseline modifiers, uncertainty, replication, costs and whether the historical findings apply today.
+3. Which baseline characteristic might change the benefit of an offer? Explain what evidence would support a targeting decision today.
 
 ## Readings
 
@@ -55,5 +50,3 @@ It converts 0/100 indicators to 0/1 and preserves source missingness.
 The validation record includes source file hashes.
 The files omit original IDs, exact dates and restricted claim details.
 Do not attempt reidentification. This historical trial exercise provides no individual clinical guidance.
-
-[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

@@ -10,7 +10,6 @@
   "source_sha256": "85032d2ea12094634e6639cbc9799a5d349f0b376abf73a1a8211f045c25322f",
   "design": "CARES randomized offer vs usual control; no-code restricts to marketing wave 3 (Ampayon), excludes cue-card arm, and uses documented 12-month urine-test passage (non-testers coded 0; actual smoking status unknown).",
   "no_code_filter": "cares_wave3_two_arm",
-  "published_check": "Table 2 wave 3: 515 CARES, 536 cue cards, 531 control; documented passage rates 0.115, 0.097, 0.085, reproduced from original code assumption 1.",
   "source_arm_counts": {
     "CARES": 781,
     "cue_cards": 603,
@@ -36,20 +35,6 @@
   "treatment_counts_no_code": {
     "0": 530,
     "1": 513
-  },
-  "event_counts_no_code": {
-    "0": 939,
-    "1": 104
-  },
-  "event_counts_by_arm_no_code": {
-    "0": {
-      "n": 530,
-      "events": 45
-    },
-    "1": {
-      "n": 513,
-      "events": 59
-    }
   },
   "missing_by_field_research": {
     "unit_id": 0,

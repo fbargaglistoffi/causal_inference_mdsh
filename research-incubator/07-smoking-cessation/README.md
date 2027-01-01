@@ -37,7 +37,7 @@ A missing test counts as **no documented pass**. It does not establish smoking s
 2. Check baseline balance and test participation by arm. The endpoint includes follow-up participation. Restricting to tested participants can introduce selection bias. Inference about actual abstinence requires assumptions about missing tests.
 3. Wave 3 has one person per original allocation cluster and a narrower target population. Assignment probabilities changed across waves. For the full trial, Table 5, column 1 includes wave and cue-card indicators and clusters standard errors by allocation group. Columns 3–6 also use sampling weights. Use the research file for those models.
 
-For subgroup comparisons, consider baseline smoking intensity or desire to quit and report uncertainty.
+Discuss how baseline smoking intensity or the desire to quit might modify the effect. Subgroup estimation is optional.
 Would the findings transfer to other countries or delivery models?
 
 ## Readings
@@ -53,7 +53,5 @@ Harvard Dataverse V2.3, [CC0 1.0](https://creativecommons.org/publicdomain/zero/
 [Journal replication archive at openICPSR](https://doi.org/10.3886/E113767V1).
 
 The [rebuild script](../scripts/build_trial_projects.py) extracts selected documented variables from `cares1yr_preanalysis.dta` in the [original replication ZIP](https://dataverse.harvard.edu/file.xhtml?persistentId=doi:10.7910/DVN/28273/W0IJ5Z&version=2.3).
-The authors used this file for Tables 1–5. Validation reproduces assignment counts, test missingness and wave-3 Table 2 outcome proportions.
+The authors used this file for Tables 1–5. Validation checks assignment counts, missing tests and outcome coding.
 Participant and cluster identifiers are synthetic. Do not attempt reidentification.
-
-[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

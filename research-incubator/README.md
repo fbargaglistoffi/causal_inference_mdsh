@@ -19,13 +19,13 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | 7. [Behavioral incentives and smoking cessation — CARES](07-smoking-cessation/) | Randomized offer |
 | 8. [Personalized medicine — SUPPORT](08-personalized-medicine/) | Observational cohort |
 
-[Open the Causal Inference app](https://causalapp.streamlit.app/) · [Track calculators](https://fbargaglistoffi.github.io/causal_inference_mdsh/research-incubator.html#tracks) · [Check your results](results.md) · [Reproduce in R](check_results.R)
+[Open the Causal Inference app](https://causalapp.streamlit.app/) · [Track calculators](https://fbargaglistoffi.github.io/causal_inference_mdsh/research-incubator.html#tracks)
 
 ## Working with data
 
 **Homework 2 · Week 6.** Choose your study under **M235 research track**. Use **Balance** to assess baseline balance and overlap, or **Panel design** for Track 4. Include descriptive checks in your team protocol (up to three pages, excluding references) with the causal diagram, assumptions, adjustment plan and one additional baseline variable to consider. Individually, discuss the main threat to identification and how to address it.
 
-**Final project · Week 10.** Estimate the effect after submitting your protocol. Use **Download analysis report** to save the data version, sample sizes, covariates, method, estimate, 95% confidence interval and plots in one PDF. Add it to your private team repository.
+**Final project · Week 10.** Estimate the effect after submitting your protocol. For Camden and CARES, use **Group comparison → Compare groups** to compare randomized offers. For an adjusted model, choose **Adjusted comparison → Estimate**. Use **Download analysis report** to save the data version, sample sizes, covariates, method, estimate, 95% confidence interval and plots in one PDF. Add it to your private team repository.
 
 | File | Use |
 | --- | --- |

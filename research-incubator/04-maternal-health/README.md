@@ -33,7 +33,7 @@ County indicators account for stable differences between places. Birth-year indi
 <details>
 <summary>Optional R programming</summary>
 
-[Download the R example](https://raw.githubusercontent.com/fbargaglistoffi/causal_inference_mdsh/main/research-incubator/04-maternal-health/panel.R) to reproduce both regressions and plot the intervals. Install `sandwich` once if needed. The script reads the panel automatically.
+[Download the R example](https://raw.githubusercontent.com/fbargaglistoffi/causal_inference_mdsh/main/research-incubator/04-maternal-health/panel.R) to plot how many counties fall in each exposure group by year. Identify counties that cross the cutoff during follow-up.
 
 </details>
 
@@ -42,5 +42,3 @@ County indicators account for stable differences between places. Birth-year indi
 - [Bekkar et al. (2020)](https://doi.org/10.1001/jamanetworkopen.2020.8243) review air pollution, heat and birth outcomes in the US.
 - [Birth data](../panels/docs/births.md) use observed CDC WONDER aggregates from Karan Tejpal’s [perinatal-ews](https://github.com/karantejpal12/perinatal-ews/tree/b0210066d1ed2cf91348e919f89a7d50f1f36c74/results/2024) ([MIT notice](UPSTREAM_LICENSE.txt)). The sample favors larger counties. Follow [CDC restrictions](https://wonder.cdc.gov/datause.html). Use these data only for statistical research. Never identify individuals or reconstruct counts from rounded rates.
 - [ACAG GL03](../panels/docs/discoverHTE_inputs.md) supplies annual PM₂.₅. See [panel documentation](../panels/) for heat, Census, gridMET and UW Population Health Institute County Health Rankings & Roadmaps measures and terms.
-
-[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

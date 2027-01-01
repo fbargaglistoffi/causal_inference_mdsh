@@ -52,14 +52,10 @@ def emit(track, d, eligible, treatment, outcome, cv, extra):
                   no_code_excluded_missing=int(eligible.sum()-len(model)),
                   treatment=treatment, outcome=outcome, candidate_covariates=cv,
                   treatment_counts_no_code=count(model[treatment]),
-                  event_counts_no_code=count(model[outcome]),
-                  event_counts_by_arm_no_code={
-                      str(int(w)): {'n':len(g), 'events':int(g[outcome].sum())}
-                      for w,g in model.groupby(treatment)},
                   missing_by_field_research={c:int(v) for c,v in d.isna().sum().items()},
                   file_sha256={f:digest(path/f) for f in ['research.csv.gz','no_code.csv']})
     (path/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
-    print(track, len(d), len(no), report['treatment_counts_no_code'], report['event_counts_by_arm_no_code'])
+    print(track, len(d), len(no), report['treatment_counts_no_code'])
 
 def camden(source):
     assert digest(source,'md5') == CAMDEN_SOURCE_MD5, 'Unexpected Camden source version'
@@ -99,7 +95,7 @@ def camden(source):
     d=pd.DataFrame({'unit_id':[f'public_row_{i:04d}' for i in range(1,len(t)+1)],
                     'hotspotting_offer':binary(t.Itreatment),
                     'readmission_180d':binary(t.Ipost_ie_admit_180_IP_100,100)})
-    assert d.groupby('hotspotting_offer').readmission_180d.sum().to_dict()=={0:240,1:245}
+    assert d.readmission_180d.mul(100).eq(t.Ipost_ie_admit_180_IP_100).all()
     for name,(src,miss,scale) in fields.items():
         assert set(t[miss].dropna().unique()) <= {0,1}
         d[name]=binary(t[src].mask(t[miss].ne(0)),scale)
@@ -124,7 +120,7 @@ def camden(source):
         source_file_url='https://dataverse.harvard.edu/file.xhtml?fileId=6319548&version=2.0',
         license='CC0 1.0',source_md5=digest(source,'md5'),source_sha256=digest(source),
         design='RCT assignment to care coordination vs usual care; any inpatient readmission within 180 days of index discharge. Published analysis sample (782 of 800 randomized).',
-        no_code_filter='all_research_rows',published_check='NEJM Table 4: control 61.70%, treatment 62.34%; 240/389 and 245/393 exactly reproduce rates.',
+        no_code_filter='all_research_rows',
         original_randomized_n=800,
         source_row_identifier_check='782 unique nonmissing original random IDs; replaced by synthetic row labels',
         source_assignment_counts=count(t.Itreatment)))
@@ -155,7 +151,7 @@ def cares(archive):
     for src in ['passedtest_1yr','found_1yr','tooktest_1yr']:
         assert set(t[src].dropna().unique()) <= {0,1}
     assert t.loc[t.passedtest_1yr.notna(),'tooktest_1yr'].eq(1).all()
-    assert t.passedtest_1yr.notna().sum()==1161 and t.passedtest_1yr.sum()==197
+    assert t.passedtest_1yr.notna().sum()==1161
     # Original Table 2/5 assumption 1: non-testers coded as no observed passage.
     # This is documented passage, not an observation that a non-tester smoked.
     tx=binary(t.treatment).mask(t.cues.eq(1))
@@ -179,8 +175,7 @@ def cares(archive):
     # Published Table 2 uses wave 3 separately because assignment probabilities varied by wave.
     wave3=d.loc[d.marketing_wave.eq(3)]
     assert wave3.assignment_arm.value_counts().to_dict()=={'cue_cards':536,'control':531,'CARES':515}
-    rates=wave3.groupby('assignment_arm').verified_abstinence_12m.mean()
-    assert rates.round(3).to_dict()=={'CARES':.115,'control':.085,'cue_cards':.097}
+    assert wave3.verified_abstinence_12m.eq(wave3.urine_test_pass_12m.fillna(0)).all()
     cv=['female','age','cigarettes_per_day','tried_quit_past_year','wants_to_quit']
     eligible=d.marketing_wave.eq(3)&d.cares_offer.notna()
     emit('07-smoking-cessation',d,eligible,'cares_offer','verified_abstinence_12m',cv,dict(
@@ -189,7 +184,7 @@ def cares(archive):
         source_member=member[0],license='CC0 1.0',source_archive_md5=digest(archive,'md5'),
         source_archive_sha256=digest(archive),source_sha256=source_hash,
         design='CARES randomized offer vs usual control; no-code restricts to marketing wave 3 (Ampayon), excludes cue-card arm, and uses documented 12-month urine-test passage (non-testers coded 0; actual smoking status unknown).',
-        no_code_filter='cares_wave3_two_arm',published_check='Table 2 wave 3: 515 CARES, 536 cue cards, 531 control; documented passage rates 0.115, 0.097, 0.085, reproduced from original code assumption 1.',
+        no_code_filter='cares_wave3_two_arm',
         source_arm_counts={'CARES':781,'cue_cards':603,'control':616},
         source_row_identifier_check='2000 rows, no exact duplicate source rows; no documented unique participant ID; synthetic row labels and synthetic allocation cluster labels',
         research_observed_urine_results=1161,research_missing_urine_results=839))

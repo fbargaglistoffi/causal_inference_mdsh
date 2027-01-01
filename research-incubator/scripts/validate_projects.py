@@ -243,7 +243,6 @@ def check(p,app,manifest):
         assert raw.unit_id.is_unique and len(raw)==782
         assert j['no_code_filter']=='all_research_rows'
         assert 'RCT_ID_TV2' not in raw and set(raw[y])=={0,1}
-        assert raw.groupby(tx)[y].sum().to_dict()=={0:240,1:245}
         assert raw.groupby(tx).size().to_dict()=={0:389,1:393}
     elif p.name == '07-smoking-cessation':
         assert raw.unit_id.is_unique and len(raw)==2000
@@ -256,7 +255,7 @@ def check(p,app,manifest):
         assert raw.urine_test_pass_12m.isna().sum()==839
         wave3=raw.loc[raw.marketing_wave.eq(3)]
         assert wave3.allocation_cluster.is_unique
-        assert wave3.groupby('assignment_arm')[y].mean().round(3).to_dict()=={'CARES':.115,'control':.085,'cue_cards':.097}
+        assert wave3.assignment_arm.value_counts().to_dict()=={'cue_cards':536,'control':531,'CARES':515}
         raw=wave3.loc[wave3[tx].notna()]
         assert len(raw)==1046
     else:
@@ -265,8 +264,11 @@ def check(p,app,manifest):
     if 'no_code_eligible_rows' in j:
         assert len(raw)==j['no_code_eligible_rows']
         assert len(raw)-len(expected)==j['no_code_excluded_missing']
-        assert {str(int(k)):int(v) for k,v in no[y].value_counts().items()}==j['event_counts_no_code']
-        assert {str(int(w)):{'n':len(g),'events':int(g[y].sum())} for w,g in no.groupby(tx)}==j['event_counts_by_arm_no_code']
+    if p.name.startswith(('06-', '07-', '08-')):
+        assert set(no[y]) == {0, 1}
+        # Verify outcome coding and row inclusion against the full source sample.
+        pd.testing.assert_series_equal(no[y].reset_index(drop=True), expected[y].reset_index(drop=True), check_dtype=False)
+        assert not {'event_counts_by_arm_no_code', 'event_counts_no_code', 'published_check'}.intersection(j)
 
     pd.testing.assert_frame_equal(no.reset_index(drop=True),expected.reset_index(drop=True),check_dtype=False,check_exact=False,rtol=1e-12,atol=1e-12)
     if app:

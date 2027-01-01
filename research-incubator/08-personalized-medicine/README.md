@@ -11,7 +11,7 @@ Can observational data reliably identify which critically ill patients benefit f
 | File | Patients | Scope |
 | --- | ---: | --- |
 | Research | 5,735 | Selected variables for everyone in the public SUPPORT RHC cohort. The separate SUPPORT2 prognostic dataset has 9,105 rows |
-| No-code | 2,737 | Recorded age ≥65 years. 990 received RHC and 1,747 did not. There were 1,010 observed deaths by 30 days |
+| No-code | 2,737 | Recorded age ≥65 years. 990 received RHC and 1,747 did not |
 
 In the [Causal Inference app](https://causalapp.streamlit.app/), compare `death_30d` by `rhc_day1`.
 The classroom comparison applies to patients aged 65 or older. The research file includes younger adults.
@@ -33,7 +33,7 @@ The classroom comparison applies to patients aged 65 or older. The research file
 
 1. Define the target trial for older adults, all eligible patients or one disease group. Align eligibility, treatment strategies and follow-up start. Could selection or immortal time distort the 30-day comparison?
 2. Map severity, indication, comorbidity and clinical practice on a DAG. The no-code file omits day-1 severity measures because their timing relative to RHC is unclear. Substantial confounding by indication may remain. Assess consistency, unconfoundedness and overlap, especially for rare diagnoses.
-3. Compare crude and adjusted estimates. For a prespecified baseline modifier, report uncertainty. Subgroup estimates cannot reveal individual effects or establish how to treat patients today. If you fit two prediction models, check whether the estimated direction changes across training samples. What evidence would justify a treatment recommendation?
+3. Compare crude and adjusted estimates. Discuss whether the effect might differ by one baseline characteristic. Subgroup estimates are optional and cannot reveal individual effects. What evidence would justify a treatment recommendation?
 
 ## Readings
 
@@ -45,8 +45,6 @@ The classroom comparison applies to patients aged 65 or older. The research file
 
 Credit the SUPPORT Investigators and Connors et al.
 The teaching files use the instructor’s public [Causal Inference app RHC extract](https://github.com/fbargaglistoffi/causal_app/blob/69f6e80d106f5b992652a3ef0cb2f470cd21ddbc/data/rhc.csv) at a verified revision.
-Cohort and event counts match the public source.
+The cohort and outcome coding match the public source.
 The teaching files omit original IDs and dates. The course conversion preserves source values. The original study treated some missing physiological measures as normal.
 For research and education only. Do not attempt reidentification.
-
-[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

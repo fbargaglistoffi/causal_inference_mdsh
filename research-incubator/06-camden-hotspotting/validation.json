@@ -8,7 +8,6 @@
   "source_sha256": "4394aaab6bd8f3688efef29432acc2a001efafb99e4dc0cc912e392dccbe27bd",
   "design": "RCT assignment to care coordination vs usual care; any inpatient readmission within 180 days of index discharge. Published analysis sample (782 of 800 randomized).",
   "no_code_filter": "all_research_rows",
-  "published_check": "NEJM Table 4: control 61.70%, treatment 62.34%; 240/389 and 245/393 exactly reproduce rates.",
   "original_randomized_n": 800,
   "source_row_identifier_check": "782 unique nonmissing original random IDs; replaced by synthetic row labels",
   "source_assignment_counts": {
@@ -37,20 +36,6 @@
   "treatment_counts_no_code": {
     "1": 393,
     "0": 389
-  },
-  "event_counts_no_code": {
-    "1": 485,
-    "0": 297
-  },
-  "event_counts_by_arm_no_code": {
-    "0": {
-      "n": 389,
-      "events": 240
-    },
-    "1": {
-      "n": 393,
-      "events": 245
-    }
   },
   "missing_by_field_research": {
     "unit_id": 0,

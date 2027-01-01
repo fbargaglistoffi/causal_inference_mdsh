@@ -36,5 +36,3 @@ Keep the same adjustment set for both samples. The app accounts for correlation 
 [Dey et al. (2025), *Two-stage interrupted time series analysis with machine learning*](https://doi.org/10.1093/aje/kwaf147) · [Source CSV](sources/data_case_study_11to18.csv) · [Validation](validation.json)
 
 Adapted December 31, 2026 from Tarik Benmarhnia and Yiqun Ma’s [ISEE workshop](https://github.com/benmarhnia-lab/ISEE_ITS_workshop/tree/db2100bd8b10704caffbc651a47f5fa4f84d592b). The [course builder](../scripts/build_air_smoke.py) adds rolling measures, calendar indicators and sample restrictions. The source and adapted data retain the [GNU GPL v3 license](UPSTREAM_LICENSE.txt).
-
-[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)

@@ -16,7 +16,7 @@ By the end of Week 2, form a team of three or four, choose a [research track](re
 
 **Final project · Analysis.** After submitting your protocol, estimate the effect using one method practiced in class.
 
-1. In **Adjusted comparison**, select **Baseline covariates** according to your [plan](assignments.html#symposium). Use **Compare with and without one variable** where appropriate, then click **Estimate**. For Camden and CARES, use **Group comparison** for the randomized offer.
+1. In **Adjusted comparison**, select **Baseline covariates** according to your [plan](assignments.html#symposium). Use **Compare with and without one variable** where appropriate, then click **Estimate**. For Camden and CARES, open **Group comparison** and click **Compare groups** to compare randomized offers.
 2. Interpret the estimate and 95% confidence interval together. Choose **Download analysis report** and save the PDF to your private repository. It records the data version, group sizes, covariates, method, results and plots.
 
 Advanced methods are optional. Use the [track calculators](research-incubator.html#tracks) to check the same classroom model and sample.

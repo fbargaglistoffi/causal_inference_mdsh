@@ -33,5 +33,3 @@ The app clusters regression intervals by state. The last two rows of the calcula
 [Di et al. (2017), *Air Pollution and Mortality in the Medicare Population*](https://doi.org/10.1056/NEJMoa1702747) · [Source notes and use restrictions](sources/) · [Validation](validation.json)
 
 Use these aggregate rates only for health statistical reporting and analysis. Follow [CDC WONDER restrictions](https://wonder.cdc.gov/datause.html).
-
-[Check your estimates](../results.md) · [Reproduce the comparisons in R](../check_results.R)
