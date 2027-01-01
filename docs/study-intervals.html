@@ -53,6 +53,11 @@ footer a:not([hidden]){margin-right:16px;display:inline-block}
 <h2>County and birth-year fixed effects</h2>
 <p>574 counties · 2016–2024 births · 5,166 county-years</p>
 </div>
+<div id="accessDesign" hidden>
+<h2>2016 primary-care physicians per 100,000 residents</h2>
+<p>Fewer than 60 compared with 60 or more</p>
+<label><input type="checkbox" id="includeZero" checked>Include the 168 counties reporting zero physicians</label>
+</div>
 <fieldset id="adjustment"><legend>Adjustment variables</legend>
 <div id="choices"></div></fieldset>
 <p id="note">Use the same variables as in your regression. Choose them before looking at the results.</p>
@@ -80,8 +85,8 @@ footer a:not([hidden]){margin-right:16px;display:inline-block}
 "use strict";
 const $ = id => document.getElementById(id);
 const requested = new URLSearchParams(location.search).get("track");
-const number = ["1", "2", "3", "4"].includes(requested) ? Number(requested) : 1;
-const air = number === 1, heat = number === 3, maternal = number === 4;
+const number = ["1", "2", "3", "4", "5"].includes(requested) ? Number(requested) : 1;
+const air = number === 1, heat = number === 3, maternal = number === 4, access = number === 5;
 const path = "fbargaglistoffi/causal_inference_mdsh";
 const tracks = [
   {
@@ -118,6 +123,13 @@ const tracks = [
     unit: "Difference in preterm birth rates, in percentage points. Sample sizes count county-years.",
     interpret: "Annual county averages can include months before conception. Changes in care, population or other exposures could also affect the comparison.",
     groups: []
+  },
+  {
+    slug: "05-healthcare-access", label: "Healthcare access", title: "Primary care and preventable hospital stays",
+    question: "Group counties by their 2016 supply of primary-care physicians. Was the gap in hospital stays already visible in 2015? How does the 2019 comparison change with adjustment?",
+    unit: "Differences in age-adjusted stays per 100,000 fee-for-service Medicare enrollees. Each county has equal weight.",
+    interpret: "The groups reflect physician supply in 2016. Shortages may have existed earlier, so the 2015 comparison gives context. It cannot show what would happen if a county added physicians.",
+    tx: "primary_care_lt60", counts: [3059], widths: [13], groups: []
   }
 ];
 const study = tracks[number-1], groups = study.groups;
@@ -192,17 +204,17 @@ function fit(data,cols) {
   const den=dot(w,w), b=dot(w,y)/den;
   const score=w.map((x,i)=>x*(y[i]-b*x)/den);
   let variance=0, critical=1.95996398454;
-  if (air) {
+  if (air || access) {
     const by=new Map();
     data.forEach((row,i)=>{
       const state=row[0].slice(7,9);
       by.set(state,(by.get(state)||0)+score[i]);
     });
     const g=by.size;
-    if (g!==49) throw Error("Unexpected geography");
+    if (g!==(access?48:49)) throw Error("Unexpected geography");
     for (const z of by.values()) variance+=z*z;
     variance*=g/(g-1)*(n-1)/(n-k);
-    critical=2.010634757624232;
+    critical=access?2.0117405137297655:2.010634757624232;
   } else {
     const by=new Map();
     data.forEach((row,i)=>{
@@ -231,7 +243,7 @@ function show(a,c,cols) {
 function plotRows(items) {
   const bound=Math.max(...items.flatMap(([,v])=>[Math.abs(v.lo),Math.abs(v.hi)]))*1.1;
   const x=value=>150+145*value/bound;
-  const fmt=z=>(z>0?"+":"")+z.toFixed(2).replace("-","−");
+  const fmt=z=>(z>0?"+":"")+z.toFixed(access?0:2).replace("-","−");
   $("rows").replaceChildren();
   for(const [name,v] of items) {
     const row=document.createElement("div"); row.className="result";
@@ -257,14 +269,17 @@ if (maternal) {
   $("panelFile").href="https://github.com/"+path+"/blob/main/"+folder+"no_code.csv";
   $("panelFile").textContent="Panel CSV · "+panelHash.slice(0,8);
 }
-async function loadPanel() {
-  const response=await fetch("https://raw.githubusercontent.com/"+path+"/main/"+folder+"no_code.csv?v="+panelHash.slice(0,8),
+async function verifiedText(name,sha) {
+  const response=await fetch("https://raw.githubusercontent.com/"+path+"/main/"+folder+name+"?v="+sha.slice(0,8),
                              {signal:AbortSignal.timeout(18000)});
   if (!response.ok) throw Error("Panel unavailable");
   const bytes=await response.arrayBuffer();
   const hash=await crypto.subtle.digest("SHA-256",bytes);
-  if (Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("")!==panelHash) throw Error("Data version");
-  const lines=new TextDecoder().decode(bytes).trim().split(/\r?\n/);
+  if (Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("")!==sha) throw Error("Data version");
+  return new TextDecoder().decode(bytes);
+}
+async function loadPanel() {
+  const lines=(await verifiedText("no_code.csv",panelHash)).trim().split(/\r?\n/);
   const header="unit_id,pm25_mean_gt9,preterm_birth_pct,county_fips,state,year,pm25_lag1_exposure_year,pm25_lag1_ug_m3,preterm_birth_denom";
   if (lines.shift()!==header || lines.length!==5166) throw Error("Panel structure");
   const seen=new Set();
@@ -321,11 +336,59 @@ function showPanel(data) {
   }
   $("overlap").hidden=false;
 }
+const accessHash="b6f098090b7f8c52091588432f10e06a27358af2ee759f11fbf177e784db1578";
+const zerosHash="3c340f7a9cc348d0c122f4eeff5773cc14655009c7b1a32be0b74130137f3390";
+if (access) {
+  $("adjustment").hidden=true;
+  $("reset").hidden=true;
+  $("accessDesign").hidden=false;
+  $("includeZero").checked=true;
+  $("note").textContent="Keep the same counties in every row. Uncheck the box and rerun to see how the sample choice affects the estimates.";
+  $("run").textContent="Compare hospitalization rates";
+  $("resultTitle").textContent="Hospitalization gap · Lower supply minus higher supply";
+  $("method").textContent="The first two rows compare group means. Next, the 2019 regression adjusts for income, poverty, education, age composition, smoking, race and ethnicity, insurance and unemployment. The final two rows add the 2015 stay rate, then state indicators. All intervals allow correlation within the 48 state-level clusters including DC (CR1, 47 degrees of freedom).";
+  $("panelFile").hidden=false;
+  $("panelFile").href="https://github.com/"+path+"/blob/main/"+folder+"no_code.csv";
+  $("panelFile").textContent="Classroom CSV · "+accessHash.slice(0,8);
+}
+async function loadAccess() {
+  const [csv,source]=await Promise.all([
+    verifiedText("no_code.csv",accessHash),
+    verifiedText("sources/physician_zeros_2016.csv",zerosHash)
+  ]);
+  const data=parse(csv,false);
+  const zeros=new Set(source.trim().split(/\r?\n/).slice(1).map(line=>"county_"+line.split(",")[0]));
+  const known=data.filter(r=>zeros.has(r[0]));
+  if (zeros.size!==199 || known.length!==168 || known.some(r=>r[1]!==1)) throw Error("Zero counts");
+  return {data,zeros};
+}
+function accessModels(files,includeZero) {
+  const data=includeZero ? files.data : files.data.filter(r=>!files.zeros.has(r[0]));
+  // Convert the scaled app covariate back to stays per 100,000 for the 2015 comparison.
+  const earlier=data.map(r=>[r[0],r[1],r[12]*100]);
+  const baseline=[3,4,5,6,7,8,9,10,11], withPrior=[...baseline,12];
+  const states=[...new Set(data.map(r=>r[0].slice(7,9)))].sort().slice(1);
+  const within=data.map(r=>[...r,...states.map(s=>Number(s===r[0].slice(7,9)))]);
+  const withState=[...withPrior,...states.map((s,i)=>13+i)];
+  return [
+    ["2015 · Unadjusted",fit(earlier,[])],
+    ["2019 · Unadjusted",fit(data,[])],
+    ["2019 · Nine baseline measures",fit(data,baseline)],
+    ["2019 · Add the 2015 stay rate",fit(data,withPrior)],
+    ["2019 · Also compare within states",fit(within,withState)]
+  ];
+}
 let files;
 $("model").onsubmit=async e=>{
   e.preventDefault();
   $("run").disabled=true; $("results").hidden=true; $("status").textContent="Reading both course files…";
   try {
+    if (access) {
+      $("status").textContent="Reading county rates…";
+      if (!files) files=await loadAccess();
+      plotRows(accessModels(files,$("includeZero").checked));
+      return;
+    }
     if (maternal) {
       $("status").textContent="Loading the county panel…";
       if (!files) files=await loadPanel();

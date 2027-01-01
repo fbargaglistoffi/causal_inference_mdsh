@@ -14,7 +14,7 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | 2. [Wildfire smoke and respiratory health](02-wildfire-smoke/) | Daily time series in San Francisco |
 | 3. [Extreme heat and mortality](03-extreme-heat/) | Daily time series in Chicago |
 | 4. [Air pollution and preterm birth](04-maternal-health/) | County panel, 2016–2024 |
-| 5. [Healthcare access and preventable hospitalizations](05-healthcare-access/) | County study |
+| 5. [Primary care and preventable hospital stays](05-healthcare-access/) | County study with a 2015 baseline |
 | 6. [Targeting healthcare interventions — Camden hotspotting](06-camden-hotspotting/) | Randomized offer |
 | 7. [Behavioral incentives and smoking cessation — CARES](07-smoking-cessation/) | Randomized offer |
 | 8. [Personalized medicine — SUPPORT](08-personalized-medicine/) | Observational cohort |
@@ -28,11 +28,11 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | `check.csv` | Repeat the analysis with an earlier outcome (Track 1), without the Camp Fire period (Track 2) or excluding July 1995 (Track 3). |
 | `validation.json` | File checksums, sample sizes and treatment counts. |
 
-Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. The general app assumes independent observations. The Track 4 calculator clusters by state. Address shared exposures, spillovers and clustering where relevant. The [longitudinal panels](panels/) include repeated observations per county.
+Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. The general app assumes independent observations. The Track 4 and [Track 5](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=5) calculators cluster by state. Address shared exposures, spillovers and clustering where relevant. The [longitudinal panels](panels/) include repeated observations per county.
 
 ## County covariates
 
-Use the variables available in your track. Track 1 also includes earlier mortality, metropolitan status and region. See the daily measures for [San Francisco](02-wildfire-smoke/) and [Chicago](03-extreme-heat/). Percentages run from 0 to 100. See [Census measures](panels/docs/socioeconomic.md), [County Health Rankings](panels/docs/county_health_rankings.md) and [gridMET](panels/docs/weather.md) for definitions and timing.
+Use the variables available in your track. Track 1 also includes earlier mortality, metropolitan status and region. Track 5 includes the 2015 stay rate per 1,000 as a covariate. Its 2019 outcome is per 100,000. See the daily measures for [San Francisco](02-wildfire-smoke/) and [Chicago](03-extreme-heat/). Percentages run from 0 to 100. See [Census measures](panels/docs/socioeconomic.md), [County Health Rankings](panels/docs/county_health_rankings.md) and [gridMET](panels/docs/weather.md) for definitions and timing.
 
 | Variable | Definition |
 | --- | --- |
@@ -57,10 +57,10 @@ Credit UW Population Health Institute County Health Rankings & Roadmaps and foll
 <details>
 <summary>Rebuild and validate the course files</summary>
 
-Use the [study builder](scripts/build_county_projects.py) with the course panels, the source files in Tracks 1–3, pandas and NumPy. To build selected tracks, run
+Use the [study builder](scripts/build_county_projects.py) with the course panels, the source files in Tracks 1–3 and 5, pandas and NumPy. To build selected tracks, run
 
 ```sh
-python3 research-incubator/scripts/build_county_projects.py --tracks 01-air-pollution 02-wildfire-smoke 03-extreme-heat 04-maternal-health
+python3 research-incubator/scripts/build_county_projects.py --tracks 01-air-pollution 02-wildfire-smoke 03-extreme-heat 04-maternal-health 05-healthcare-access
 ```
 
 The [SUPPORT builder](scripts/build_support_project.py) uses the public RHC file. The [trial builder](scripts/build_trial_projects.py) uses CC0 Dataverse downloads. Pass `--camden path/to/analysis_claims.dta` or `--cares path/to/original.zip`.

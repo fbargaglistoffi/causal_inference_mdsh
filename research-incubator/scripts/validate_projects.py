@@ -170,6 +170,48 @@ def check_maternal(p,j,raw):
     assert len(alt)==4851 and alt.state.nunique()==47 and alt.pm25_mean_gt9.sum()==291
     print(f'{p.name}: verified 574 counties across nine birth years, full panel and California exclusion',flush=True)
 
+def check_access(p,j,raw,no):
+    raw=raw.copy()
+    assert raw.county_fips.str.fullmatch(r'\d{5}').all() and raw.county_fips.is_unique
+    assert len(raw)==3108 and len(no)==3059
+    assert raw.isna().sum().to_dict()==j['missing_by_field_research']
+    for col,year in [('year',2019),('exposure_year',2016),('prior_stays_year',2015),
+                     ('baseline_year',2015),('ses_reference_year',2015)]:
+        assert raw[col].eq(year).all()
+    zeros=p/'sources'/'physician_zeros_2016.csv'
+    assert digest(zeros)==j['local_sources_sha256'][zeros.name]
+    for version in [digest(zeros),j['file_sha256']['no_code.csv']]:
+        assert version in (ROOT.parent/'study-intervals.Rhtml').read_text()
+        assert version[:8] in (p/'access.R').read_text()
+    z=pd.read_csv(zeros,dtype={'county_fips':str})
+    assert len(z)==z.county_fips.nunique()==j['documented_zero_research']==199
+    assert z.physicians.eq(0).all() and z.population.gt(0).all() and z.year.eq(2016).all()
+    assert set(z.county_fips)==set(raw.loc[raw.primary_care_per_100k.eq(0),'county_fips'])
+    t=pd.read_csv(ROOT/'panels/data/processed/county_chr_trends.csv.gz',
+                  dtype={'county_fips':str},float_precision='round_trip')
+    def series(year,field):
+        return t[t.year.eq(year)].set_index('county_fips').loc[raw.county_fips,field].to_numpy()
+    x=series(2016,'primary_care_per_100k').copy()
+    known=raw.county_fips.isin(z.county_fips).to_numpy()
+    assert np.isnan(x[known]).all()
+    x[known]=0
+    np.testing.assert_array_equal(raw.primary_care_per_100k,x)
+    np.testing.assert_array_equal(raw.primary_care_lt60,np.where(np.isnan(x),np.nan,x<60))
+    np.testing.assert_array_equal(raw.primary_care_zero_reported,np.where(np.isnan(x),np.nan,x==0))
+    y='preventable_stays_per_100k'
+    np.testing.assert_array_equal(raw[y],series(2019,y))
+    np.testing.assert_array_equal(raw.preventable_stays_2015_per_100k,series(2015,y))
+    assert np.isnan(x).sum()==10 and raw[y].isna().sum()==46
+    assert raw.loc[~np.isnan(x),y].isna().sum()==38
+    raw['unit_id']='county_'+raw.county_fips
+    raw['saipe_median_household_income_kusd']=raw.saipe_median_household_income_usd/1000
+    raw['preventable_stays_2015_per_1000']=raw.preventable_stays_2015_per_100k/100
+    assert no.primary_care_lt60.sum()==2023 and no.unit_id.str[7:9].nunique()==48
+    assert no.preventable_stays_2015_per_1000.eq(0).sum()==9
+    included=no.unit_id.isin(raw.loc[known,'unit_id'])
+    assert included.sum()==j['documented_zero_no_code']==168 and no.loc[included,'primary_care_lt60'].eq(1).all()
+    return raw
+
 def check(p,app,manifest):
     j=json.loads((p/'validation.json').read_text())
     for f,h in j.get('input_sha256',{}).items():
@@ -191,14 +233,8 @@ def check(p,app,manifest):
         raw=check_applications(p,j,raw,no)
     elif p.name=='03-extreme-heat':
         raw=check_heat(p,j,raw,no)
-    elif 'county_fips' in raw:
-        assert raw.county_fips.str.fullmatch(r'\d{5}').all() and raw.county_fips.is_unique
-        raw['unit_id']='county_'+raw.county_fips
-        raw['saipe_median_household_income_kusd']=raw.saipe_median_household_income_usd/1000
-        comparators={'primary_care_lt60':('primary_care_per_100k',lambda s:s<60)}
-        v,cmp=comparators[tx]
-        z=raw[v].notna();assert raw.loc[z,tx].eq(cmp(raw.loc[z,v]).astype(int)).all()
-        assert raw.loc[~z,tx].isna().all()
+    elif p.name=='05-healthcare-access':
+        raw=check_access(p,j,raw,no)
     elif p.name == '08-personalized-medicine':
         assert raw.unit_id.is_unique and no.age.ge(65).all()
         assert 'ptid' not in raw and not any('dte' in c for c in raw.columns)

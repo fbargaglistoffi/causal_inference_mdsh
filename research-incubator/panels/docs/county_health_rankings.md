@@ -46,4 +46,6 @@ The joint coverage report (original source audit) counts rows by panel and outco
 
 ## Preventable hospitalizations
 
-The [annual trends file](../data/processed/county_chr_trends.csv.gz) includes preventable stays for ambulatory care-sensitive conditions per 100,000 fee-for-service Medicare enrollees and primary care provider availability. See the trends documentation for eligibility, definition changes and rounding; never conflate publication year with measurement year.
+The [annual trends file](../data/processed/county_chr_trends.csv.gz) includes preventable stays for ambulatory care-sensitive conditions per 100,000 fee-for-service Medicare enrollees and primary-care physician availability. See the trends documentation for eligibility, definition changes and rounding; use the measurement year for comparisons.
+
+[Track 5](../../05-healthcare-access/) supplements the unchanged panel with [documented 2016 zero counts](../../05-healthcare-access/sources/physician_zeros_2016.csv). A county with zero physicians and a positive population has zero physicians per 100,000 residents even though its residents-per-physician ratio is undefined. Other missing counts remain missing.

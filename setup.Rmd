@@ -12,7 +12,7 @@ By the end of Week 2, complete these steps.
 
 **Weeks 1–4.** Choose a [research track](research-incubator.html#tracks). Identify the unit of analysis and draw your causal diagram in [DAGitty](https://dagitty.net/).
 
-**From Week 5.** For Track 4, open the [panel calculator](study-intervals.html?track=4). For other tracks, download `no_code.csv` using **Download raw file** and open it in the [Causal Inference app](https://causalapp.streamlit.app/). Check the sample, comparison and outcome units. Save the settings and results.
+**From Week 5.** For Track 4, open the [panel calculator](study-intervals.html?track=4). For Track 5, [compare hospitalization rates](study-intervals.html?track=5). For other tracks, download `no_code.csv` using **Download raw file** and open it in the [Causal Inference app](https://causalapp.streamlit.app/). Check the sample, comparison and outcome units. Save the settings and results.
 
 <details class="r-lab" id="r-setup">
 <summary>Optional R programming</summary>

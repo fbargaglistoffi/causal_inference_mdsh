@@ -240,9 +240,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 <tr class="odd">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access">5. Healthcare access</a></td>
-<td align="left">Primary care supply</td>
-<td align="left">Preventable stays</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv" aria-label="Open the Healthcare access and preventable hospital stays CSV on GitHub">CSV</a></td>
+<td align="left">2016 primary-care physicians</td>
+<td align="left">Preventable stays, 2015 and 2019</td>
+<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/05-healthcare-access/no_code.csv" aria-label="Open the healthcare access CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=5">Compare rates</a></td>
 </tr>
 <tr class="even">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/06-camden-hotspotting">6. Camden</a></td>
@@ -264,12 +264,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 </tbody>
 </table>
-<p>Track 4 loads automatically in the panel calculator. For other tracks, select <strong>CSV → Download raw file</strong> for the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>.</p>
+<p>Tracks 4 and 5 load directly in their calculators. To use the <a href="https://causalapp.streamlit.app/">Causal Inference app</a> for any track except Track 4, select <strong>CSV → Download raw file</strong>.</p>
 </div>
 <div id="study-design" class="section level2 unnumbered hasAnchor">
 <h2>Study design<a href="research-incubator.html#study-design" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
-<li><strong>Tracks 1 and 5.</strong> Each row is a county. Check geography and baseline differences.</li>
+<li><strong>Tracks 1 and 5.</strong> Each row is a county. Check whether the outcome gap was already present before the exposure year.</li>
 <li><strong>Tracks 2 and 3.</strong> Each row is a day in San Francisco or Chicago. Use the linked regression intervals to account for correlation between nearby days.</li>
 <li><strong>Track 4.</strong> Compare each county across years, accounting for changes shared across counties.</li>
 <li><strong>Tracks 6–7.</strong> The studies randomized offers. Distinguish assignment from uptake.</li>

@@ -5,7 +5,7 @@
     "national_county_year.csv.gz": "5780db957197b70feea9d83e5f9fe3b9f771ba21190403702eafb111a148daba",
     "county_chr_trends.csv.gz": "958d7be661ac25368ccfb3c4562b9cd6c38ffe5c794fe34ce4f003cbe1b4fbea"
   },
-  "design": "2016 primary care provider density, baseline cutoff 2015 (earlier than exposure), 2019 preventable stays. <60 per 100k is illustrative, not a shortage designation.",
+  "design": "2016 primary-care physicians per 100,000 residents, below 60 versus at least 60. Compare 2019 age-adjusted preventable stays with 2015 rates in the same counties.",
   "treatment": "primary_care_lt60",
   "outcome": "preventable_stays_per_100k",
   "candidate_covariates": [
@@ -17,7 +17,8 @@
     "nh_black_pct",
     "hispanic_pct",
     "uninsured_under65_pct",
-    "unemployment_pct"
+    "unemployment_pct",
+    "preventable_stays_2015_per_1000"
   ],
   "research_candidate_covariates": [
     "saipe_median_household_income_usd",
@@ -28,16 +29,18 @@
     "nh_black_pct",
     "hispanic_pct",
     "uninsured_under65_pct",
-    "unemployment_pct"
+    "unemployment_pct",
+    "preventable_stays_2015_per_100k"
   ],
   "no_code_unit_conversion": {
-    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
+    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000",
+    "preventable_stays_2015_per_1000": "preventable_stays_2015_per_100k / 100"
   },
   "research_rows": 3108,
-  "no_code_rows": 2891,
-  "excluded_in_no_code": 217,
+  "no_code_rows": 3059,
+  "excluded_in_no_code": 49,
   "treatment_counts_no_code": {
-    "1": 1855,
+    "1": 2023,
     "0": 1036
   },
   "missing_by_field_research": {
@@ -45,7 +48,7 @@
     "year": 0,
     "preventable_stays_per_100k": 46,
     "exposure_year": 0,
-    "primary_care_per_100k": 209,
+    "primary_care_per_100k": 10,
     "ses_reference_year": 0,
     "saipe_median_household_income_usd": 0,
     "saipe_poverty_pct_all_ages": 0,
@@ -57,10 +60,21 @@
     "hispanic_pct": 1,
     "nh_black_pct": 1,
     "smoking_pct": 1,
-    "primary_care_lt60": 209
+    "prior_stays_year": 0,
+    "preventable_stays_2015_per_100k": 10,
+    "primary_care_zero_reported": 10,
+    "primary_care_lt60": 10
   },
   "file_sha256": {
-    "research.csv.gz": "d325d5f4fe4eff8a4b66c9e949356b7047c56136f516a6d6a497b3950fad803d",
-    "no_code.csv": "5fe0e5455a50c849d7127e84d74595ef1667e3930d0aaa25a8db4190af425736"
-  }
+    "research.csv.gz": "5952a289d5abb6d673171f92f5109a15a229ac67127ed246ddd427847534941e",
+    "no_code.csv": "b6f098090b7f8c52091588432f10e06a27358af2ee759f11fbf177e784db1578"
+  },
+  "local_sources_sha256": {
+    "physician_zeros_2016.csv": "3c340f7a9cc348d0c122f4eeff5773cc14655009c7b1a32be0b74130137f3390"
+  },
+  "documented_zero_research": 199,
+  "documented_zero_no_code": 168,
+  "prior_outcome": "preventable_stays_2015_per_100k",
+  "cluster": "state FIPS from unit_id",
+  "calculator": "study-intervals.html?track=5"
 }

@@ -1,39 +1,52 @@
-# Healthcare access and preventable hospitalization
+# Primary care and preventable hospital stays
 
-Would increasing primary-care capacity in counties with fewer providers reduce hospital stays for conditions that outpatient care can help manage?
+Would expanding primary care help counties with higher hospitalization rates? First check whether the gap was already visible in 2015.
 
-## Data
+[Compare rates](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=5) · [Classroom CSV](no_code.csv) · [Research data](research.csv.gz) · [File version](validation.json)
 
-[Research CSV](research.csv.gz) · [No-code CSV](no_code.csv) · [Validation and provenance](validation.json)
+## Compare the same counties in both years
 
-The research file covers 3,108 counties in the contiguous US.
-Blank provider or outcome values indicate missing data, never zero.
-The no-code file includes 2,891 counties with complete exposure, outcome and all nine candidate covariates.
+Group **3,059 counties** by the number of primary-care physicians per 100,000 residents in 2016. The cutoff is a classroom choice and carries no official shortage designation.
 
-| Period | Field | Meaning |
-| --- | --- | --- |
-| Through 2015 | `uninsured_under65_pct` | Percentage of residents under 65 without health insurance |
-| Through 2015 | `unemployment_pct` | Percentage of the labor force unemployed |
-| 2016 | `primary_care_per_100k` | Primary-care providers per 100,000 county residents, from the County Health Rankings trend series |
-| 2016 | `primary_care_lt60` | 1 below 60 providers per 100,000 (1,855 counties), 0 at or above 60 (1,036 counties) |
-| 2019 | `preventable_stays_per_100k` | Annual hospital stays for ambulatory-care-sensitive conditions per 100,000 eligible fee-for-service Medicare enrollees |
+| Measure | Definition |
+| --- | --- |
+| Physician supply | Fewer than 60 (2,023 counties) versus at least 60 (1,036 counties) |
+| Hospital stays | Age-adjusted discharges for ambulatory-care-sensitive conditions per 100,000 eligible fee-for-service Medicare enrollees |
+| Timing | Compare 2015 and 2019 rates using the same 2016 groups |
 
-The [Causal Inference app](https://causalapp.streamlit.app/) example pairs `primary_care_lt60` with `preventable_stays_per_100k`.
-The cutoff illustrates a comparison and has no official shortage-area status.
-See the [county dictionary](../README.md#county-covariates) for other baseline measures.
+1. Compare the unadjusted gaps. Physician supply may already have differed in 2015.
+2. For 2019, adjust for nine county characteristics, then add the 2015 stay rate. What changes when you also compare counties within states?
+3. Repeat without the 168 counties reporting zero physicians. How much does their inclusion matter?
 
-## Study design
+The calculator weights counties equally and clusters uncertainty by state. Consider differences in health needs, travel across county lines and appointment availability before drawing conclusions about adding physicians.
 
-- **Intervention.** Define what would change for county residents. More providers may leave appointment availability, travel time and care quality unchanged. Consider whether continuous provider density better fits the decision.
-- **Comparison.** Check overlap in rural areas and in your chosen baseline subgroup. Which counties drop out of the complete records? Consider deprivation, demographics, insurance, baseline health needs and local demand for care. The available variables may leave confounding.
-- **Geography.** Providers serve patients across county lines. Consider spillovers and alternative service areas. The app’s uncertainty estimates may miss spatial dependence. What stronger evidence, such as a natural experiment or randomized intervention, would justify investment?
+<details>
+<summary>Classroom app and units</summary>
 
-## Readings
+In the [Causal Inference app](https://causalapp.streamlit.app/), use linear regression with `primary_care_lt60` and `preventable_stays_per_100k`. The nine [baseline measures](../README.md#county-covariates) cover income, poverty, education, age, smoking, race and ethnicity, insurance and unemployment through 2015.
 
-- [County Health Rankings & Roadmaps: preventable hospital stays](https://www.countyhealthrankings.org/health-data/community-conditions/health-infrastructure/clinical-care/preventable-hospital-stays)
-- [County Health Rankings source definitions](https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation)
+Select all ten covariates to include the earlier stay rate. The app input `preventable_stays_2015_per_1000` uses **per 1,000** for numerical stability. The research file and calculator report both years **per 100,000**. Use the calculator for state-clustered intervals and state indicators.
 
-## Sources and use
+</details>
 
-Retain attribution to the University of Wisconsin Population Health Institute’s [County Health Rankings & Roadmaps](https://www.countyhealthrankings.org/), CMS for Medicare measures and Census SAIPE/ACS.
-See the [terms for educational and nonprofit research use](https://www.countyhealthrankings.org/terms-use) and [upstream methods and periods](../panels/docs/county_health_rankings.md).
+<details>
+<summary>Which counties are included?</summary>
+
+The research file covers 3,108 counties. The [2016 count extract](sources/physician_zeros_2016.csv) identifies 199 counties where the source explicitly records zero physicians and a positive population. Their residents-per-physician ratio is blank. Of these, 168 have all required data.
+
+The classroom file excludes 10 counties without usable counts and populations, 38 more without a 2019 rate, and one more with incomplete baseline measures. Unavailable densities stay blank. The [preparation script](../scripts/prepare_access.py) checks the [2025 trends download](https://www.countyhealthrankings.org/sites/default/files/media/document/chr_trends_csv_2025.csv) before extracting documented zeros.
+
+</details>
+
+<details>
+<summary>Optional R programming</summary>
+
+[Download the R example](https://raw.githubusercontent.com/fbargaglistoffi/causal_inference_mdsh/main/research-incubator/05-healthcare-access/access.R) to reproduce the comparisons and plot 95% intervals. Install `sandwich` once if needed. Set `include_zero` to `FALSE` to repeat the sensitivity check.
+
+</details>
+
+## Sources and reading
+
+- UW Population Health Institute, County Health Rankings & Roadmaps. [Primary care physicians](https://www.countyhealthrankings.org/health-data/community-conditions/health-infrastructure/clinical-care/primary-care-physicians) and [preventable hospital stays](https://www.countyhealthrankings.org/health-data/community-conditions/health-infrastructure/clinical-care/preventable-hospital-stays).
+- [Trends guide, pp. 8 and 10](https://www.countyhealthrankings.org/sites/default/files/media/document/Trends%20documentation%202025.pdf). The count covers practicing nonfederal primary-care MDs and DOs under 75 (HRSA Area Health Resources Files and AMA). Hospital rates come from CMS Mapping Medicare Disparities.
+- [County measures and periods](../panels/docs/county_health_rankings.md) · [Census SAIPE and ACS](../panels/docs/socioeconomic.md) · [Educational and nonprofit research terms](https://www.countyhealthrankings.org/terms-use)
