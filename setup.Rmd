@@ -40,8 +40,6 @@ The graph and matching examples use two extra packages. Install them once.
 install.packages(c("igraph", "MatchIt"))
 ```
 
-The optional [research checks](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/check_results.R) also use `sandwich`. Install it with `install.packages("sandwich")`.
-
 Save `sessionInfo()` with your results to record software versions.
 
 </details>

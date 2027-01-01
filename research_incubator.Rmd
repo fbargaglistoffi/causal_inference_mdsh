@@ -17,16 +17,6 @@ Choose a track and a health decision. Each brief links to the data, definitions 
 | [7. Smoking cessation](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/07-smoking-cessation) | CARES savings offer | Documented pass on the 12-month urine test | [Calculator](study-intervals.html?track=7) · [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/07-smoking-cessation/no_code.csv){aria-label="Open the Smoking cessation incentives CSV on GitHub"} |
 | [8. SUPPORT (age 65+)](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/08-personalized-medicine) | Right-heart catheterization within 24 hours | 30-day mortality | [Calculator](study-intervals.html?track=8) · [CSV](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/08-personalized-medicine/no_code.csv){aria-label="Open the SUPPORT (age 65+) CSV on GitHub"} |
 
-<details id="results-check">
-<summary><strong>Check your results after analysis</strong></summary>
-
-```{r track-checks, echo=FALSE, results='asis'}
-checks <- readLines("research-incubator/results.md", encoding = "UTF-8")
-cat(paste(checks[-c(1, 2)], collapse = "\n"), "\n")
-```
-
-</details>
-
 ## Study design {- #study-design}
 
 - **Tracks 1 and 5.** Each row is a county. Check whether the outcome gap was already present before the exposure year.

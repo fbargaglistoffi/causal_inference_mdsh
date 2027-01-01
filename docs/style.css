@@ -186,16 +186,6 @@
 .book #section-.normal #tracks table td:last-child { white-space: nowrap; }
 .book #section-.normal #the-complete-causal-credibility-checklist li { padding-left: .5em; margin-bottom: 1.2em; }
 .book #section-.normal #the-complete-causal-credibility-checklist li::marker { color: var(--teal); font-weight: 700; }
-/* The reference estimates stay closed until a team chooses to compare. */
-.book #section-.normal #results-check {
-  margin: 1.1em 0; border-block: 1px solid var(--line); padding: 0 .2em;
-}
-.book #section-.normal #results-check > summary {
-  color: var(--teal); cursor: pointer; padding: .85em 0;
-}
-.book #section-.normal #results-check ol { padding-inline-start: 1.7em; }
-.book #section-.normal #results-check li::marker { color: var(--teal); font-weight: 700; }
-.book #section-.normal #results-check[open] { padding-bottom: .6em; }
 /* Module reading lists and project links share the same compact layout. */
 .book #section-.normal .module-links h2 {
   margin: 1.55em 0 .65em;
