@@ -14,7 +14,7 @@ The panel follows 574 counties for nine birth years (2016–2024). Each row repr
 | Outcome | Percentage of births before 37 completed weeks among births with known gestational age |
 | Analysis | Linear regression with county and birth-year fixed effects. Each of the 5,166 county-years has equal weight. |
 
-Use the **panel calculator** above. It loads the full file automatically. Keep all 5,166 rows so that each county contributes nine years.
+Select Track 4 in the [Causal Inference app](https://causalapp.streamlit.app/). The main analysis uses all 5,166 rows so that each county contributes nine years.
 
 County indicators account for stable differences between places. Birth-year indicators account for shifts shared across counties. Report the difference in **percentage points** and its 95% interval, clustered by state. Check how often counties cross the cutoff and how the result changes when California is excluded.
 

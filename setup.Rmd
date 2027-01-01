@@ -12,9 +12,22 @@ By the end of Week 2, complete these steps.
 
 **Weeks 1–4.** Choose a [research track](research-incubator.html#tracks). Identify the unit of analysis and draw your causal diagram in [DAGitty](https://dagitty.net/).
 
-**From Week 5.** Open your [track calculator](research-incubator.html#tracks). It loads the classroom data and shows the comparison in the outcome’s units. Save the model settings, sample size, estimate and 95% interval.
+**After submitting your protocol.** Open the [Causal Inference app](https://causalapp.streamlit.app/). The default **M235 research track** option loads the data for your study.
 
-For other methods, choose **CSV** on the tracks page, select **Download raw file** on GitHub and upload it to the [Causal Inference app](https://causalapp.streamlit.app/). Use the track calculator for intervals on county or daily data. Track 4 uses the panel calculator throughout.
+1. Select your track. Check the groups, outcome and units.
+2. For an adjusted estimate, open **Adjusted comparison**. Select **Baseline covariates** according to your [plan](assignments.html#symposium). Use **Compare with and without one variable** to keep the sample fixed, then click **Estimate**. For Camden and CARES, start with the randomized offer under **Group comparison**.
+3. Read the estimate and 95% confidence interval together. Choose **Download analysis report** and save the PDF to your private repository. It records the data version, group sizes, covariates, method, results and plots.
+
+Advanced methods are optional. Use the [track calculators](research-incubator.html#tracks) to check the same classroom model and sample.
+
+<details class="project-task" id="external-variables">
+<summary><strong>Optional extra credit · Add external variables</strong></summary>
+
+In the sidebar, open **Add external variables** and download the ID template. Upload a CSV containing only `unit_id` and new numeric baseline variables. Include every ID from the selected classroom file exactly once, with no extra rows or missing values.
+
+Use only approved, nonidentifying data. For Tracks 6–8, use only fields from the same study’s public research file. Never identify participants or link personal records. Document the source, timing and linkage in your [final project](assignments.html#symposium).
+
+</details>
 
 <details class="r-lab" id="r-setup">
 <summary>Optional R programming</summary>

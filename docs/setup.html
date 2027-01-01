@@ -207,8 +207,20 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="browser-tools" class="section level2 unnumbered hasAnchor">
 <h2>Study tools<a href="setup.html#browser-tools" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>Weeks 1–4.</strong> Choose a <a href="research-incubator.html#tracks">research track</a>. Identify the unit of analysis and draw your causal diagram in <a href="https://dagitty.net/">DAGitty</a>.</p>
-<p><strong>From Week 5.</strong> Open your <a href="research-incubator.html#tracks">track calculator</a>. It loads the classroom data and shows the comparison in the outcome’s units. Save the model settings, sample size, estimate and 95% interval.</p>
-<p>For other methods, choose <strong>CSV</strong> on the tracks page, select <strong>Download raw file</strong> on GitHub and upload it to the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>. Use the track calculator for intervals on county or daily data. Track 4 uses the panel calculator throughout.</p>
+<p><strong>After submitting your protocol.</strong> Open the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>. The default <strong>M235 research track</strong> option loads the data for your study.</p>
+<ol style="list-style-type: decimal">
+<li>Select your track. Check the groups, outcome and units.</li>
+<li>For an adjusted estimate, open <strong>Adjusted comparison</strong>. Select <strong>Baseline covariates</strong> according to your <a href="assignments.html#symposium">plan</a>. Use <strong>Compare with and without one variable</strong> to keep the sample fixed, then click <strong>Estimate</strong>. For Camden and CARES, start with the randomized offer under <strong>Group comparison</strong>.</li>
+<li>Read the estimate and 95% confidence interval together. Choose <strong>Download analysis report</strong> and save the PDF to your private repository. It records the data version, group sizes, covariates, method, results and plots.</li>
+</ol>
+<p>Advanced methods are optional. Use the <a href="research-incubator.html#tracks">track calculators</a> to check the same classroom model and sample.</p>
+<details class="project-task" id="external-variables">
+<summary>
+<strong>Optional extra credit · Add external variables</strong>
+</summary>
+<p>In the sidebar, open <strong>Add external variables</strong> and download the ID template. Upload a CSV containing only <code>unit_id</code> and new numeric baseline variables. Include every ID from the selected classroom file exactly once, with no extra rows or missing values.</p>
+<p>Use only approved, nonidentifying data. For Tracks 6–8, use only fields from the same study’s public research file. Never identify participants or link personal records. Document the source, timing and linkage in your <a href="assignments.html#symposium">final project</a>.</p>
+</details>
 <details class="r-lab" id="r-setup">
 <summary>
 Optional R programming

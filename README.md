@@ -4,9 +4,14 @@ UCLA BIOSTAT M235 · MDSH · Winter 2027
 
 - [Course website and weekly schedule](https://fbargaglistoffi.github.io/causal_inference_mdsh/)
 - [Causal Research Incubator](research-incubator/) · Eight research tracks and datasets
+- [Causal Inference app](https://causalapp.streamlit.app/) · [Save an analysis report](https://fbargaglistoffi.github.io/causal_inference_mdsh/setup.html#browser-tools)
 - [Classroom results](research-incubator/results.md) · [Optional R checks](research-incubator/check_results.R)
 - [Assignment 1 study pool](research-incubator/peer-review-studies/)
 - [Assignments and grading](https://fbargaglistoffi.github.io/causal_inference_mdsh/assignments.html)
+
+## Final project
+
+Use your causal diagram and the literature to justify your adjustment set. Discuss one additional baseline variable. See the [project requirements](https://fbargaglistoffi.github.io/causal_inference_mdsh/assignments.html#symposium) for observational studies and randomized offers. Adding an external variable is optional extra credit.
 
 ## Updating the website
 

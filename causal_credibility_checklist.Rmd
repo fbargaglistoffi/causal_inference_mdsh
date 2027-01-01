@@ -4,7 +4,7 @@
 2. **[How was treatment assigned?](randomized-controlled-trials.html)** Distinguish assignment from uptake.
 3. **[Is the comparison fair?](randomized-controlled-trials.html)** Check eligibility, time zero, follow-up and overlap.
 4. **[What could confound the result?](observational-studies.html)** Name a common cause of treatment and outcome. Was it measured?
-5. **[What should you adjust for?](introduction-to-causal-diagrams-dags.html)** Use your diagram to justify which paths to close or leave open.
+5. **[What should you adjust for?](introduction-to-causal-diagrams-dags.html)** Use your diagram and the literature to justify which paths to close or leave open. What would [one more baseline variable](assignments.html#symposium) change?
 6. **[Does the method fit the question?](from-identification-to-estimation.html)** Check the target, units and uncertainty.
 7. **[For whom and through which pathways?](effect-modification-and-mediation.html)** Distinguish baseline effect modifiers from mediators. Specify the effect scale.
 8. **[What could change your conclusion?](other-common-pitfalls-and-how-to-identify-them.html)** Consider selection, measurement, missing data, timing and dependence between units.

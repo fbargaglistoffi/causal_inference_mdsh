@@ -25,7 +25,7 @@ The calculator weights counties equally and clusters uncertainty by state. Consi
 
 In the [Causal Inference app](https://causalapp.streamlit.app/), use linear regression with `primary_care_lt60` and `preventable_stays_per_100k`. The nine [baseline measures](../README.md#county-covariates) cover income, poverty, education, age, smoking, race and ethnicity, insurance and unemployment through 2015.
 
-Select all ten covariates to include the earlier stay rate. The app input `preventable_stays_2015_per_1000` uses **per 1,000** for numerical stability. The research file and calculator report both years **per 100,000**. Use the calculator for state-clustered intervals and state indicators.
+Select all ten covariates to include the earlier stay rate. The app input `preventable_stays_2015_per_1000` uses **per 1,000** for numerical stability. The research file and calculator report both years **per 100,000**. The app clusters regression intervals by state. Use the calculator to check the model with state indicators.
 
 </details>
 

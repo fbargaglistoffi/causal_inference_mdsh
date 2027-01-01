@@ -19,18 +19,26 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | 7. [Behavioral incentives and smoking cessation — CARES](07-smoking-cessation/) | Randomized offer |
 | 8. [Personalized medicine — SUPPORT](08-personalized-medicine/) | Observational cohort |
 
-[Open the eight calculators](https://fbargaglistoffi.github.io/causal_inference_mdsh/research-incubator.html#tracks) · [Check your results](results.md) · [Reproduce in R](check_results.R)
+[Open the Causal Inference app](https://causalapp.streamlit.app/) · [Track calculators](https://fbargaglistoffi.github.io/causal_inference_mdsh/research-incubator.html#tracks) · [Check your results](results.md) · [Reproduce in R](check_results.R)
 
 ## Working with data
 
+Choose your study under **M235 research track** in the app. Check the comparison and overlap. Use **Download analysis report** to save the data version, sample sizes, covariates, method, estimate, 95% confidence interval and plots in one PDF. Add it to your private team repository.
+
 | File | Use |
 | --- | --- |
-| `no_code.csv` | Your calculator loads this file. For other methods, select **Download raw file** and upload the CSV to the [Causal Inference app](https://causalapp.streamlit.app/). Use the panel calculator for Track 4. |
+| `no_code.csv` | The app and track calculator load this file automatically. |
 | `research.csv.gz` | Full research sample with additional fields and missing values. Check the track’s eligibility rules before defining your population. |
 | `check.csv` | Repeat the analysis with an earlier outcome (Track 1), without the Camp Fire period (Track 2) or excluding July 1995 (Track 3). |
 | `validation.json` | File checksums, sample sizes and treatment counts. |
 
-Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. For intervals, use the track calculator. It accounts for state clustering on Tracks 1, 4 and 5 and correlation between nearby days on Tracks 2 and 3. The [longitudinal panels](panels/) include repeated observations per county.
+The primary analyses in both tools account for state clustering in Tracks 1, 4 and 5 and correlation between nearby days in Tracks 2 and 3. The [longitudinal panels](panels/) include repeated observations per county.
+
+## Final project
+
+Justify your adjustment set using your diagram and the literature. Identify one additional baseline variable. In observational studies, compare estimates with and without it using the same sample and method if appropriate and available. Otherwise discuss the consequences of omitting it. In Camden and CARES, keep the randomized offer comparison primary and discuss potential gains in precision. Adjustment is optional for these trials.
+
+**Optional extra credit.** Add a baseline variable from beyond the classroom CSV, document its source, timing and linkage, and interpret any change. See the [file format](https://fbargaglistoffi.github.io/causal_inference_mdsh/setup.html#external-variables) and [final project requirements](https://fbargaglistoffi.github.io/causal_inference_mdsh/assignments.html#symposium). Never identify participants or link personal records.
 
 ## County covariates
 

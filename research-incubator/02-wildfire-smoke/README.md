@@ -18,7 +18,7 @@ The 0.5 µg/m³ cutoff defines a classroom comparison. Some same-day exposure ca
 
 **Does one event drive the estimate?** Repeat your analysis with the Camp Fire check. It removes all 19 days whose exposure window includes any part of November 9–20, 2018.
 
-For regression, use the interval tool above with the same adjustment set. Nearby days share smoke exposure. Treating these days as independent can understate uncertainty.
+Keep the same adjustment set for both samples. The app accounts for correlation between nearby days when estimating regression intervals.
 
 <details>
 <summary>Variables and timing</summary>

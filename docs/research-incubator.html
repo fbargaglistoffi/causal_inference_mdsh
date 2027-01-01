@@ -198,6 +198,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>Choose a track and a health decision. Each brief links to the data, definitions and readings.</p>
 <div id="tracks" class="section level2 unnumbered hasAnchor">
 <h2>Research tracks<a href="research-incubator.html#tracks" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="course-actions">
+<a href="https://causalapp.streamlit.app/">Open the analysis app</a><a href="setup.html#browser-tools">Save an analysis report</a><a href="assignments.html#symposium">Project requirements</a>
+</div>
 <table>
 <colgroup>
 <col width="25%" />
@@ -210,7 +213,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <th align="left">Study brief</th>
 <th align="left">Exposure or offer</th>
 <th align="left">Outcome</th>
-<th align="left">Analysis</th>
+<th align="left">Checks and data</th>
 </tr>
 </thead>
 <tbody>
@@ -264,7 +267,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 </tbody>
 </table>
-<p>Each calculator loads the data for that track. For other methods, see <a href="setup.html#browser-tools">Study tools</a>.</p>
 <details id="results-check">
 <summary>
 <strong>Check your results after analysis</strong>
@@ -282,7 +284,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ol>
 <p><strong>How to reproduce the estimates</strong></p>
 <p>Use the default adjustment groups in Tracks 1–3. Track 4 includes county and birth-year indicators. For Track 5, include counties reporting zero physicians and use the row that adds the 2015 stay rate. Tracks 6–7 compare randomized offers without adjustment. Track 8 uses all 15 classroom covariates.</p>
-<p>Intervals account for clustering by state in Tracks 1, 4 and 5 and for serial correlation through 14 calendar days in Tracks 2–3. Tracks 6–8 use robust standard errors (HC1). The separate app uses bootstrap intervals, so its endpoints can differ.</p>
+<p>Intervals account for clustering by state in Tracks 1, 4 and 5 and for serial correlation through 14 calendar days in Tracks 2–3. Tracks 6–8 use robust standard errors (HC1). To cross-check the app and calculator, use the same sample, covariates and method.</p>
 <p><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/check_results.R">Optional R script</a> for all eight tracks. Install the <code>sandwich</code> package once before running it.</p>
 </details>
 </div>
@@ -295,7 +297,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><strong>Tracks 6–7.</strong> The studies randomized offers. Distinguish assignment from uptake.</li>
 <li><strong>Track 8.</strong> Consider why clinicians chose early catheterization and when they measured illness severity.</li>
 </ul>
-<p>Define eligibility, both strategies, time zero, follow-up and the target effect. Use your diagram to choose covariates. Check exclusions and overlap before estimating.</p>
+<p>Define eligibility, both strategies, time zero, follow-up and the target effect. Use your diagram and the literature to choose covariates. Check exclusions and overlap before estimating.</p>
 <p><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator">Data documentation</a> · <a href="setup.html#github">Team repository</a> · <a href="assignments.html">Assignments</a></p>
 </div>
 </div>

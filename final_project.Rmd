@@ -12,13 +12,13 @@ Upload assignments before 8 p.m. on the due date. Late penalties apply.
 
 ## Assignment 1 · Week 5 {- #assignment-1}
 
-**Team protocol · Modules 1–4.** Compare 3–4 studies and identify a gap. Define the population, treatment, comparator, outcome, timing and target effect. Draw a causal diagram and justify your adjustment set and assumptions. Save estimation for Assignment 2.
+**Team protocol · Modules 1–4.** Compare 3–4 studies and identify a gap. Define the population, treatment, comparator, outcome, timing and target effect. Draw a causal diagram. Use it and the literature to justify your adjustment set and assumptions. Propose one additional baseline variable and explain its role. Save estimation for Assignment 2.
 
 **Individual appraisal · 400 words maximum.** Rank two [papers](https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/peer-review-studies) by the end of Week 2. Timothy will confirm your paper. Cite it and describe its question, design, one causal assumption, one threat and one lesson for your team.
 
 ## Assignment 2 · Week 8 {- #assignment-2}
 
-**Team memo · Modules 1–6.** Apply one method practiced in class. Record the file version, sample, comparison and settings. Report the estimate, units and uncertainty. Explain changes to your protocol.
+**Team memo · Modules 1–6.** Apply one method practiced in class. Report the estimate, units and 95% confidence interval. Save the [analysis report](setup.html#browser-tools) or equivalent output with the file version, sample, comparison and settings. Explain changes to your protocol.
 
 **Individual interpretation.** Explain the decision, key assumptions and uncertainty. Describe one baseline effect modifier and one possible pathway. Discuss both conceptually.
 
@@ -33,6 +33,13 @@ Exchange drafts. Identify one strength, one threat and one revision. Reproduce t
 -->
 
 **Team report.** Submit a scientific manuscript or professional decision report (8 pages maximum, excluding references and appendices). Use the [causal checklist](the-complete-causal-credibility-checklist.html) to connect the evidence to a decision. One practiced method and a conceptual discussion of subgroups and mediation are sufficient.
+
+**Adjustment set.** Justify your choices with your causal diagram and the literature. Discuss one additional baseline variable.
+
+- **Observational studies.** If the variable is available and appropriate, compare estimates with and without it using the same method and sample. If you cannot include it, explain how its omission could affect your conclusion. Keep any required calendar or county controls.
+- **Camden and CARES.** Compare groups by randomized offer. Explain how a baseline predictor could improve precision. Adjustment is optional.
+
+**Optional extra credit.** [Add an external baseline variable](setup.html#external-variables) beyond those in the classroom CSV. Cite the source, document the timing and linkage, and explain what changed. You can earn full credit using the course data alone.
 
 **Individual defense.** Each team has 10 minutes to present and about 4 minutes for questions. Every member speaks and answers a question.
 

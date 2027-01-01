@@ -22,6 +22,6 @@ Use these estimates to check your analysis after choosing your comparison and ad
 
 Use the default adjustment groups in Tracks 1–3. Track 4 includes county and birth-year indicators. For Track 5, include counties reporting zero physicians and use the row that adds the 2015 stay rate. Tracks 6–7 compare randomized offers without adjustment. Track 8 uses all 15 classroom covariates.
 
-Intervals account for clustering by state in Tracks 1, 4 and 5 and for serial correlation through 14 calendar days in Tracks 2–3. Tracks 6–8 use robust standard errors (HC1). The separate app uses bootstrap intervals, so its endpoints can differ.
+Intervals account for clustering by state in Tracks 1, 4 and 5 and for serial correlation through 14 calendar days in Tracks 2–3. Tracks 6–8 use robust standard errors (HC1). To cross-check the app and calculator, use the same sample, covariates and method.
 
 [Optional R script](https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/check_results.R) for all eight tracks. Install the `sandwich` package once before running it.
