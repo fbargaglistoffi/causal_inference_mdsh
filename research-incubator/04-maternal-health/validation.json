@@ -5,42 +5,40 @@
     "births_annual_pm25.csv.gz": "7a83e4aba87698ab5590ba89aa6474c12a3fd27573440aa11b5353fff98f929c",
     "climate_extremes_county_year.csv.gz": "9ad117d1c5ca012de4d58c7e032def9db846ef22ea7fd81994d05c306aa9dfe0"
   },
-  "design": "2019 births in 574 named counties; baseline cutoff 2016; no individual gestational exposure. 2018 modeled annual county mean total PM2.5 >9 vs <=9 ug/m3. The cutoff references the current EPA primary annual level. A single modeled year cannot determine attainment.",
+  "design": "2016–2024 birth years. Previous calendar-year county mean PM2.5 >9 vs <=9 ug/m3. Each county-year has equal weight.",
+  "calculator": "study-intervals.html?track=4",
   "treatment": "pm25_mean_gt9",
   "outcome": "preterm_birth_pct",
-  "candidate_covariates": [
-    "saipe_median_household_income_kusd",
-    "saipe_poverty_pct_all_ages",
-    "acs5_bachelors_plus_pct_25plus",
-    "smoking_pct",
-    "nh_black_pct",
-    "hispanic_pct",
-    "female_pct",
-    "baseline_tmax_c",
-    "baseline_specific_humidity_g_kg"
+  "fixed_effects": [
+    "county_fips",
+    "year"
   ],
-  "research_candidate_covariates": [
-    "saipe_median_household_income_usd",
-    "saipe_poverty_pct_all_ages",
-    "acs5_bachelors_plus_pct_25plus",
-    "smoking_pct",
-    "nh_black_pct",
-    "hispanic_pct",
-    "female_pct",
-    "baseline_tmax_c",
-    "baseline_specific_humidity_g_kg"
-  ],
-  "no_code_unit_conversion": {
-    "saipe_median_household_income_kusd": "saipe_median_household_income_usd / 1000"
-  },
-  "research_rows": 574,
-  "no_code_rows": 574,
+  "cluster": "state",
+  "interval": "CR1 with t(G-1)",
+  "sensitivity": "Refit after excluding California, retaining every year.",
+  "research_rows": 5166,
+  "no_code_rows": 5166,
   "excluded_in_no_code": 0,
+  "counties": 574,
+  "clusters": 48,
+  "counties_in_both_groups": 205,
   "treatment_counts_no_code": {
-    "0": 547,
-    "1": 27
+    "0": 4791,
+    "1": 375
+  },
+  "above_9_by_birth_year": {
+    "2016": 81,
+    "2017": 18,
+    "2018": 20,
+    "2019": 27,
+    "2020": 4,
+    "2021": 37,
+    "2022": 33,
+    "2023": 2,
+    "2024": 153
   },
   "missing_by_field_research": {
+    "unit_id": 0,
     "county_fips": 0,
     "year": 0,
     "county_name": 0,
@@ -51,8 +49,8 @@
     "low_birth_weight_denom": 0,
     "gestational_hypertension_pct": 0,
     "gestational_hypertension_denom": 0,
-    "gestational_diabetes_pct": 0,
-    "gestational_diabetes_denom": 0,
+    "gestational_diabetes_pct": 1,
+    "gestational_diabetes_denom": 1,
     "pm25_lag1_exposure_year": 0,
     "pm25_lag1_ug_m3": 0,
     "ses_reference_year": 0,
@@ -67,10 +65,10 @@
     "baseline_weather_year": 0,
     "baseline_tmax_c": 0,
     "baseline_specific_humidity_g_kg": 0,
-    "maternal_reference_year": 0,
-    "prior_prepregnancy_obesity_pct": 0,
-    "prior_prepregnancy_overweight_obesity_pct": 0,
-    "prior_smoking_during_pregnancy_pct": 3,
+    "maternal_reference_year": 1722,
+    "prior_prepregnancy_obesity_pct": 1722,
+    "prior_prepregnancy_overweight_obesity_pct": 1722,
+    "prior_smoking_during_pregnancy_pct": 1757,
     "exposure_year": 0,
     "heat_tmax_rel95_days": 0,
     "heat_tmax_abs95f_days": 0,
@@ -79,7 +77,7 @@
     "heat_rel95_ge15": 0
   },
   "file_sha256": {
-    "research.csv.gz": "4cfe82ba66984b04e03952c3af186a89881235b43936310f8fbccbcdc710ab5e",
-    "no_code.csv": "f183b364fd7185c7933966314fa72d52ef3971bd3f84499ff13a2f3cc8e4ea67"
+    "research.csv.gz": "efbe7f193b68ced37b9cd9e1ea712afe7ad350262aa634fc34fd9bcd9a7b0c50",
+    "no_code.csv": "a8ca02bb80218d14c167406f79c0514818dc098f55842b2b8121d0cf6a2cfdc9"
   }
 }

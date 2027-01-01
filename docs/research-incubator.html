@@ -234,9 +234,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 <tr class="even">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/04-maternal-health">4. Maternal health</a></td>
-<td align="left">2018 total PM₂.₅</td>
-<td align="left">2019 preterm births</td>
-<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv" aria-label="Open the Environmental exposures and maternal health CSV on GitHub">CSV</a></td>
+<td align="left">Prior-year PM₂.₅</td>
+<td align="left">Preterm birth rate, 2016–2024</td>
+<td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/blob/main/research-incubator/04-maternal-health/no_code.csv" aria-label="Open the maternal health panel CSV on GitHub">CSV</a> · <a href="study-intervals.html?track=4">Panel calculator</a></td>
 </tr>
 <tr class="odd">
 <td align="left"><a href="https://github.com/fbargaglistoffi/causal_inference_mdsh/tree/main/research-incubator/05-healthcare-access">5. Healthcare access</a></td>
@@ -264,13 +264,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 </tbody>
 </table>
-<p>For the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>, select <strong>CSV → Download raw file</strong>. Tracks 1–3 include a second CSV for a sensitivity check.</p>
+<p>Track 4 loads automatically in the panel calculator. For other tracks, select <strong>CSV → Download raw file</strong> for the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>.</p>
 </div>
 <div id="study-design" class="section level2 unnumbered hasAnchor">
 <h2>Study design<a href="research-incubator.html#study-design" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
-<li><strong>Tracks 1, 4 and 5.</strong> Each row is a county. Check geography and baseline differences.</li>
+<li><strong>Tracks 1 and 5.</strong> Each row is a county. Check geography and baseline differences.</li>
 <li><strong>Tracks 2 and 3.</strong> Each row is a day in San Francisco or Chicago. Use the linked regression intervals to account for correlation between nearby days.</li>
+<li><strong>Track 4.</strong> Compare each county across years, accounting for changes shared across counties.</li>
 <li><strong>Tracks 6–7.</strong> The studies randomized offers. Distinguish assignment from uptake.</li>
 <li><strong>Track 8.</strong> Treatment was observational. Consider why clinicians chose catheterization.</li>
 </ul>

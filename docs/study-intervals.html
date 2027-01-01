@@ -33,9 +33,15 @@ button:disabled{opacity:.65}
 .result div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 14px}
 .result b{font-variant-numeric:tabular-nums;color:#005752}
 svg{width:100%;display:block;overflow:visible;margin:5px 0}
+#panelDesign{margin-top:22px}
+#panelDesign p{margin:4px 0;color:#006962;font-weight:600}
+#overlap{margin:12px 0}
+table{width:100%;max-width:590px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:4px;text-align:right;border-bottom:1px solid #d7e1e5}
+th{color:#112f4a}
 summary{color:#126290;cursor:pointer;font-weight:600}
 footer{border-top:1px solid #d7e1e5;margin-top:20px;padding-top:14px}
-footer a{margin-right:16px;display:inline-block}
+footer a:not([hidden]){margin-right:16px;display:inline-block}
 </style>
 <header><nav><a href="research-incubator.html">← Research Incubator</a><span>UCLA · BIOSTAT M235</span></nav></header>
 <main>
@@ -43,29 +49,39 @@ footer a{margin-right:16px;display:inline-block}
 <h1 id="title"></h1>
 <p id="question"></p>
 <form id="model">
-<fieldset><legend>Adjustment variables</legend>
+<div id="panelDesign" hidden>
+<h2>County and birth-year fixed effects</h2>
+<p>574 counties · 2016–2024 births · 5,166 county-years</p>
+</div>
+<fieldset id="adjustment"><legend>Adjustment variables</legend>
 <div id="choices"></div></fieldset>
 <p id="note">Use the same variables as in your regression. Choose them before looking at the results.</p>
 <button type="submit" id="run">Calculate 95% intervals</button><button type="button" id="reset">Clear all</button>
 </form>
 <div role="status" id="status"></div>
 <section id="results" hidden>
-<h2>Higher minus lower exposure</h2>
+<h2 id="resultTitle">Higher minus lower exposure</h2>
 <p id="unit"></p>
 <div id="rows"></div>
 <p style="font-size:14px">The dot marks the estimate and the bar shows its 95% interval. The center line marks zero.</p>
 <p id="interpret"></p>
 </section>
+<details id="overlap" hidden>
+<summary>How many counties were above the cutoff each year?</summary>
+<p id="support"></p>
+<table><thead><tr><th>PM₂.₅ year</th><th>Birth year</th><th>Above 9</th><th>At or below 9</th></tr></thead>
+<tbody id="counts"></tbody></table>
+</details>
 <details><summary>How the intervals work</summary><p id="method"></p>
 <p>These are approximate intervals for a linear regression with an intercept. They apply only to this regression. Bias from omitted variables or exposure measurement can remain.</p></details>
-<footer><a id="brief">Study brief and sources</a><span id="other"></span></footer>
+<footer><a id="brief">Study brief and sources</a><a id="panelFile" hidden></a><span id="other"></span></footer>
 </main>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const requested = new URLSearchParams(location.search).get("track");
-const number = ["1", "2", "3"].includes(requested) ? Number(requested) : 1;
-const air = number === 1, heat = number === 3;
+const number = ["1", "2", "3", "4"].includes(requested) ? Number(requested) : 1;
+const air = number === 1, heat = number === 3, maternal = number === 4;
 const path = "fbargaglistoffi/causal_inference_mdsh";
 const tracks = [
   {
@@ -95,6 +111,13 @@ const tracks = [
     interpret: "The second estimate excludes pairs with either day in July 1995. Both use the same heat cutoff (about 27.76 °C). Consecutive hot days can contribute to the same episode.",
     tx: "heat_gt_p95", counts: [2142, 2110], widths: [79, 78],
     groups: [["Dew point",[3]],["Next-day weekday",[4,5,6,7,8,9]],["Month within year",Array.from({length:69},(_,i)=>i+10)]]
+  },
+  {
+    slug: "04-maternal-health", label: "Maternal health", title: "Air pollution and preterm birth",
+    question: "Within a county, how did preterm birth rates differ after years above 9 µg/m³ of PM₂.₅ compared with years at or below that level?",
+    unit: "Difference in preterm birth rates, in percentage points. Sample sizes count county-years.",
+    interpret: "Annual county averages can include months before conception. Changes in care, population or other exposures could also affect the comparison.",
+    groups: []
   }
 ];
 const study = tracks[number-1], groups = study.groups;
@@ -203,6 +226,9 @@ function show(a,c,cols) {
     items.push(["2013–2015 · Common sample",fit(a.filter(r=>ids.has(r[0])),cols)]);
   }
   items.push([study.checkLabel,fit(c,cols)]);
+  plotRows(items);
+}
+function plotRows(items) {
   const bound=Math.max(...items.flatMap(([,v])=>[Math.abs(v.lo),Math.abs(v.hi)]))*1.1;
   const x=value=>150+145*value/bound;
   const fmt=z=>(z>0?"+":"")+z.toFixed(2).replace("-","−");
@@ -217,11 +243,95 @@ function show(a,c,cols) {
   $("status").textContent="";
   $("results").hidden=false;
 }
+// Track 4 is a balanced panel. Use the full file, including the final 166 rows.
+const panelHash = "a8ca02bb80218d14c167406f79c0514818dc098f55842b2b8121d0cf6a2cfdc9";
+if (maternal) {
+  $("adjustment").hidden=true;
+  $("reset").hidden=true;
+  $("panelDesign").hidden=false;
+  $("note").textContent="Each county-year has equal weight. The second analysis repeats the model without California.";
+  $("run").textContent="Run panel regression";
+  $("resultTitle").textContent="Above 9 µg/m³ minus at or below 9 µg/m³";
+  $("method").textContent="The regression uses county and birth-year indicators. Standard errors allow observations in the same state to be correlated over time and across counties. The 95% intervals use the CR1 correction and a t critical value with one fewer degree of freedom than the number of state-level clusters (48 including DC, or 47 without California).";
+  $("panelFile").hidden=false;
+  $("panelFile").href="https://github.com/"+path+"/blob/main/"+folder+"no_code.csv";
+  $("panelFile").textContent="Panel CSV · "+panelHash.slice(0,8);
+}
+async function loadPanel() {
+  const response=await fetch("https://raw.githubusercontent.com/"+path+"/main/"+folder+"no_code.csv?v="+panelHash.slice(0,8),
+                             {signal:AbortSignal.timeout(18000)});
+  if (!response.ok) throw Error("Panel unavailable");
+  const bytes=await response.arrayBuffer();
+  const hash=await crypto.subtle.digest("SHA-256",bytes);
+  if (Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("")!==panelHash) throw Error("Data version");
+  const lines=new TextDecoder().decode(bytes).trim().split(/\r?\n/);
+  const header="unit_id,pm25_mean_gt9,preterm_birth_pct,county_fips,state,year,pm25_lag1_exposure_year,pm25_lag1_ug_m3,preterm_birth_denom";
+  if (lines.shift()!==header || lines.length!==5166) throw Error("Panel structure");
+  const seen=new Set();
+  return lines.map(line=>{
+    const [id,x,y,county,state,year,lag,pm,denom]=line.split(",");
+    if (id!=="county_"+county+"_"+year || seen.has(id) || +lag!==+year-1 ||
+        +year<2016 || +year>2024 || +x!==Number(+pm>9) || !(+denom>0) || !(+y>=0 && +y<=100)) throw Error("County-year");
+    seen.add(id);
+    return {county,state,year:+year,x:+x,y:+y};
+  });
+}
+function panelFit(data) {
+  const counties=new Map(), years=new Map(), total={n:0,x:0,y:0};
+  function add(group,row) { group.n++; group.x+=row.x; group.y+=row.y; }
+  for (const r of data) {
+    if (!counties.has(r.county)) counties.set(r.county,{n:0,x:0,y:0});
+    if (!years.has(r.year)) years.set(r.year,{n:0,x:0,y:0});
+    add(counties.get(r.county),r); add(years.get(r.year),r); add(total,r);
+  }
+  if (years.size!==9 || [...counties.values()].some(c=>c.n!==9)) throw Error("Unbalanced panel");
+  // For a complete rectangle, double demeaning equals fitting both sets of indicators.
+  const within=(r,key)=>{
+    const c=counties.get(r.county), t=years.get(r.year);
+    return r[key]-c[key]/c.n-t[key]/t.n+total[key]/total.n;
+  };
+  const w=data.map(r=>within(r,"x")), y=data.map(r=>within(r,"y"));
+  const den=w.reduce((s,x)=>s+x*x,0);
+  const b=w.reduce((s,x,i)=>s+x*y[i],0)/den;
+  const scores=new Map();
+  data.forEach((r,i)=>{
+    const score=w[i]*(y[i]-b*w[i])/den;
+    scores.set(r.state,(scores.get(r.state)||0)+score);
+  });
+  // Rank counts the intercept, exposure and non-reference county/year indicators.
+  const n=data.length, k=counties.size+years.size, g=scores.size;
+  const critical=({48:2.0117405137297655,47:2.0128955989194286})[g];
+  const variance=[...scores.values()].reduce((s,z)=>s+z*z,0)*g/(g-1)*(n-1)/(n-k);
+  const half=critical*Math.sqrt(variance);
+  if (!Number.isFinite(half)) throw Error("State clusters");
+  const changed=[...counties.values()].filter(c=>c.x>0 && c.x<c.n).length;
+  return {n,b,lo:b-half,hi:b+half,changed,years,counties:counties.size};
+}
+function showPanel(data) {
+  const all=panelFit(data), other=panelFit(data.filter(r=>r.state!=="CA"));
+  plotRows([["All "+all.counties+" counties",all],["Without California · "+other.counties+" counties",other]]);
+  $("support").textContent=all.changed+" of "+all.counties+" counties appear in both exposure groups over the nine years. All counties contribute to the model.";
+  $("counts").replaceChildren();
+  for (const [year,t] of [...all.years].sort(([a],[b])=>a-b)) {
+    const tr=document.createElement("tr");
+    for (const value of [year-1,year,t.x,t.n-t.x]) {
+      const td=document.createElement("td"); td.textContent=value; tr.append(td);
+    }
+    $("counts").append(tr);
+  }
+  $("overlap").hidden=false;
+}
 let files;
 $("model").onsubmit=async e=>{
   e.preventDefault();
   $("run").disabled=true; $("results").hidden=true; $("status").textContent="Reading both course files…";
   try {
+    if (maternal) {
+      $("status").textContent="Loading the county panel…";
+      if (!files) files=await loadPanel();
+      showPanel(files);
+      return;
+    }
     if(!files) files=await Promise.all(["no_code.csv","check.csv"].map(async (name,i)=>{
       const response=await fetch("https://raw.githubusercontent.com/"+path+"/main/"+folder+name+(heat?"?v=chicago1":""),
                                  {signal:AbortSignal.timeout(18000)});

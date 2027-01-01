@@ -123,6 +123,53 @@ def check_heat(p, j, raw, no):
     pd.testing.assert_frame_equal(check, alt.reset_index(drop=True), check_dtype=False, check_exact=True)
     return eligible
 
+def check_maternal(p,j,raw):
+    # The course panel calculator reads every row, including those beyond the
+    # general-purpose app's 5,000-row cap. Validate its separate schema.
+    version = j['file_sha256']['no_code.csv']
+    assert version in (ROOT.parent/'study-intervals.Rhtml').read_text()
+    assert 'no_code.csv?v='+version[:8] in (p/'panel.R').read_text()
+    no = pd.read_csv(p/'no_code.csv', dtype={'county_fips':str}, float_precision='round_trip')
+    keys = ['county_fips','year']
+    assert raw.unit_id.is_unique and not raw.duplicated(keys).any()
+    assert raw.county_fips.str.fullmatch(r'\d{5}').all()
+    assert len(raw)==len(no)==j['research_rows']==j['no_code_rows']==5166
+    assert raw.county_fips.nunique()==j['counties']==574
+    assert raw.state.nunique()==j['clusters']==48 and raw.groupby('county_fips').state.nunique().eq(1).all()
+    assert raw.groupby('year').size().to_dict()=={t:574 for t in range(2016,2025)}
+    assert raw.isna().sum().to_dict()==j['missing_by_field_research']
+    assert not no.isna().any().any() and np.isfinite(no.select_dtypes('number')).all().all()
+    def panel(name):
+        return pd.read_csv(ROOT/'panels/data/processed'/name,dtype={'county_fips':str},
+                           float_precision='round_trip')
+    births = panel('births_annual_pm25.csv.gz').sort_values(keys).reset_index(drop=True)
+    assert births.pm25_lag1_exposure_year.eq(births.year-1).all()
+    assert births.preterm_birth_pct.between(0,100).all() and births.preterm_birth_denom.gt(0).all()
+    cols = list(raw.columns.intersection(births.columns))
+    pd.testing.assert_frame_equal(raw[cols],births[cols],check_exact=True,check_dtype=False)
+    k = ['county_fips','exposure_year']
+    idx = pd.MultiIndex.from_arrays([births.county_fips,births.year-1],names=k)
+    pm = panel('pm25_gl03_county_year.csv.gz').set_index(k).loc[idx,'pm25_gl03_ug_m3']
+    np.testing.assert_array_equal(pm.to_numpy(),raw.pm25_lag1_ug_m3)
+    heat = panel('climate_extremes_county_year.csv.gz').set_index(k).loc[idx]
+    assert raw.exposure_year.eq(raw.year-1).all()
+    for var in ['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days']:
+        np.testing.assert_array_equal(heat[var].to_numpy(),raw[var])
+    np.testing.assert_array_equal(raw.heat_rel95_ge15,raw.heat_tmax_rel95_days.ge(15))
+    np.testing.assert_array_equal(raw.pm25_mean_gt9,pm.gt(9).to_numpy())
+    assert raw.unit_id.eq('county_'+raw.county_fips+'_'+raw.year.astype(str)).all()
+    fields = ['unit_id','pm25_mean_gt9','preterm_birth_pct','county_fips','state','year',
+              'pm25_lag1_exposure_year','pm25_lag1_ug_m3','preterm_birth_denom']
+    pd.testing.assert_frame_equal(no,raw[fields],check_exact=True,check_dtype=False)
+    assert j['treatment_counts_no_code']=={'1':375,'0':4791}
+    above = no.groupby('year').pm25_mean_gt9.sum()
+    assert above.tolist()==[81,18,20,27,4,37,33,2,153]
+    assert {str(k):int(v) for k,v in above.items()}==j['above_9_by_birth_year']
+    assert no.groupby('county_fips').pm25_mean_gt9.nunique().eq(2).sum()==j['counties_in_both_groups']==205
+    alt = no.loc[no.state.ne('CA')]
+    assert len(alt)==4851 and alt.state.nunique()==47 and alt.pm25_mean_gt9.sum()==291
+    print(f'{p.name}: verified 574 counties across nine birth years, full panel and California exclusion',flush=True)
+
 def check(p,app,manifest):
     j=json.loads((p/'validation.json').read_text())
     for f,h in j.get('input_sha256',{}).items():
@@ -130,6 +177,8 @@ def check(p,app,manifest):
     for f,h in j['file_sha256'].items():
         assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h,(p,f)
     raw=pd.read_csv(p/'research.csv.gz',dtype={'county_fips':str},float_precision='round_trip')
+    if p.name=='04-maternal-health':
+        return check_maternal(p,j,raw)
     no=pd.read_csv(p/'no_code.csv',float_precision='round_trip')
     tx,y,cv=j['treatment'],j['outcome'],j['candidate_covariates']
     assert len(raw)==j['research_rows'] and len(no)==j['no_code_rows']
@@ -146,8 +195,7 @@ def check(p,app,manifest):
         assert raw.county_fips.str.fullmatch(r'\d{5}').all() and raw.county_fips.is_unique
         raw['unit_id']='county_'+raw.county_fips
         raw['saipe_median_household_income_kusd']=raw.saipe_median_household_income_usd/1000
-        comparators={'pm25_mean_gt9':('pm25_lag1_ug_m3',lambda s:s>9),
-                     'primary_care_lt60':('primary_care_per_100k',lambda s:s<60)}
+        comparators={'primary_care_lt60':('primary_care_per_100k',lambda s:s<60)}
         v,cmp=comparators[tx]
         z=raw[v].notna();assert raw.loc[z,tx].eq(cmp(raw.loc[z,v]).astype(int)).all()
         assert raw.loc[~z,tx].isna().all()

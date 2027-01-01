@@ -13,7 +13,7 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | 1. [Air pollution and mortality at ages 65+](01-air-pollution/) | County study |
 | 2. [Wildfire smoke and respiratory health](02-wildfire-smoke/) | Daily time series in San Francisco |
 | 3. [Extreme heat and mortality](03-extreme-heat/) | Daily time series in Chicago |
-| 4. [Environmental exposures and maternal health](04-maternal-health/) | County study |
+| 4. [Air pollution and preterm birth](04-maternal-health/) | County panel, 2016–2024 |
 | 5. [Healthcare access and preventable hospitalizations](05-healthcare-access/) | County study |
 | 6. [Targeting healthcare interventions — Camden hotspotting](06-camden-hotspotting/) | Randomized offer |
 | 7. [Behavioral incentives and smoking cessation — CARES](07-smoking-cessation/) | Randomized offer |
@@ -23,12 +23,12 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 
 | File | Use |
 | --- | --- |
-| `no_code.csv` | Complete cases for the [Causal Inference app](https://causalapp.streamlit.app/). Choose **Download raw file**. Columns start with `unit_id`, binary treatment, outcome and candidate adjustment variables. |
+| `no_code.csv` | Track 4 opens directly in the [panel calculator](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=4). For other tracks, choose **Download raw file** for the [Causal Inference app](https://causalapp.streamlit.app/). |
 | `research.csv.gz` | Full research sample with additional fields and missing values. Check the track’s eligibility rules before defining your population. |
 | `check.csv` | Repeat the analysis with an earlier outcome (Track 1), without the Camp Fire period (Track 2) or excluding July 1995 (Track 3). |
 | `validation.json` | File checksums, sample sizes and treatment counts. |
 
-Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. The app assumes independent observations. Address shared exposures, spillovers and clustering where relevant. The [longitudinal panels](panels/) include repeated observations per county.
+Define your comparison, outcome and adjustment set before analysis. Check exclusions and overlap. For trials, distinguish assignment from uptake. The general app assumes independent observations. The Track 4 calculator clusters by state. Address shared exposures, spillovers and clustering where relevant. The [longitudinal panels](panels/) include repeated observations per county.
 
 ## County covariates
 
@@ -60,11 +60,11 @@ Credit UW Population Health Institute County Health Rankings & Roadmaps and foll
 Use the [study builder](scripts/build_county_projects.py) with the course panels, the source files in Tracks 1–3, pandas and NumPy. To build selected tracks, run
 
 ```sh
-python3 research-incubator/scripts/build_county_projects.py --tracks 01-air-pollution 02-wildfire-smoke 03-extreme-heat
+python3 research-incubator/scripts/build_county_projects.py --tracks 01-air-pollution 02-wildfire-smoke 03-extreme-heat 04-maternal-health
 ```
 
 The [SUPPORT builder](scripts/build_support_project.py) uses the public RHC file. The [trial builder](scripts/build_trial_projects.py) uses CC0 Dataverse downloads. Pass `--camden path/to/analysis_claims.dta` or `--cares path/to/original.zip`.
 
-Run `python3 research-incubator/scripts/validate_projects.py` to check SHA-256 hashes, samples and binary coding. Add `--app /path/to/causal_app` for numerical checks of propensity scores and regression (tested with `69f6e80d106f5b992652a3ef0cb2f470cd21ddbc`). These checks do not validate the interface or causal assumptions.
+Run `python3 research-incubator/scripts/validate_projects.py` to check SHA-256 hashes, samples and binary coding. Add `--app /path/to/causal_app` for numerical checks of propensity scores and regression in the general app tracks (tested with `69f6e80d106f5b992652a3ef0cb2f470cd21ddbc`). These checks do not validate the interface or causal assumptions.
 
 </details>

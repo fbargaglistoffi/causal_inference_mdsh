@@ -71,22 +71,62 @@ def publish(source, slug, data, tx, outcome, covars, source_files, design):
     print(slug,len(data),len(model),result['treatment_counts_no_code'],flush=True)
 
 def maternal(source):
-    timing=['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year','baseline_weather_year','maternal_reference_year']
-    covars=SES+['smoking_pct','nh_black_pct','hispanic_pct','female_pct']+WEATHER
-    outcomes=['preterm_birth_pct','preterm_birth_denom','low_birth_weight_pct','low_birth_weight_denom',
-              'gestational_diabetes_pct','gestational_diabetes_denom','gestational_hypertension_pct','gestational_hypertension_denom']
-    extra=['prior_prepregnancy_obesity_pct','prior_prepregnancy_overweight_obesity_pct','prior_smoking_during_pregnancy_pct']
-    d=read(source,BIRTHS,timing+covars+outcomes+extra+['pm25_lag1_ug_m3','county_name','state'],2019)
-    # read() selects source county-year before merging exactly one exposure row.
-    assert len(d)==574 and d.pm25_lag1_exposure_year.eq(2018).all()
-    assert d[['ses_reference_year','baseline_year','baseline_weather_year','maternal_reference_year']].eq(2016).all().all()
-    h=read(source,CLIMATE,['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days'],2018,'exposure_year')
-    d=d.merge(h,on='county_fips',validate='one_to_one',how='left')
-    assert d.heat_tmax_rel95_days.notna().all()
-    d['pm25_mean_gt9']=binary(d.pm25_lag1_ug_m3,lambda v:v>9)
-    d['heat_rel95_ge15']=binary(d.heat_tmax_rel95_days,lambda v:v>=15)
-    publish(source,'04-maternal-health',d,'pm25_mean_gt9','preterm_birth_pct',covars,[BIRTHS,CLIMATE],
-        '2019 births in 574 named counties; baseline cutoff 2016; no individual gestational exposure. 2018 modeled annual county mean total PM2.5 >9 vs <=9 ug/m3. The cutoff references the current EPA primary annual level. A single modeled year cannot determine attainment.')
+    """Retain the balanced birth panel. The general app would sample at 5,000."""
+    dest = ROOT / '04-maternal-health'
+    timing = ['year','pm25_lag1_exposure_year','ses_reference_year','baseline_year',
+              'baseline_weather_year','maternal_reference_year']
+    covars = SES + ['smoking_pct','nh_black_pct','hispanic_pct','female_pct'] + WEATHER
+    outcomes = [v+s for v in ('preterm_birth','low_birth_weight','gestational_diabetes',
+                               'gestational_hypertension') for s in ('_pct','_denom')]
+    prior = ['prior_prepregnancy_obesity_pct','prior_prepregnancy_overweight_obesity_pct',
+             'prior_smoking_during_pregnancy_pct']
+    directory = source/'data/processed'
+    keys = ['county_fips','year']
+    w, y = 'pm25_mean_gt9', 'preterm_birth_pct'
+    cols = ['county_fips','county_name','state','pm25_lag1_ug_m3']+timing+outcomes+covars+prior
+    d = pd.read_csv(directory/BIRTHS, usecols=cols, dtype={'county_fips':str},
+                    float_precision='round_trip').sort_values(keys).reset_index(drop=True)
+    assert d.county_fips.str.fullmatch(r'\d{5}').all()
+    assert not d.duplicated(keys).any() and d.county_fips.nunique()==574
+    assert d.groupby('year').size().to_dict()=={year:574 for year in range(2016,2025)}
+    assert d.pm25_lag1_exposure_year.eq(d.year-1).all()
+    for v in ['baseline_year','ses_reference_year','baseline_weather_year']:
+        assert d[v].eq(d.year-3).all()
+    for field in timing:
+        d[field] = d[field].astype('Int64')
+    # Preserve secondary measures and their original missingness in the research file.
+    heat = ['heat_tmax_rel95_days','heat_tmax_abs95f_days','heat_index_abs100f_days']
+    h = pd.read_csv(directory/CLIMATE, usecols=['county_fips','exposure_year']+heat,
+                    dtype={'county_fips':str}, float_precision='round_trip')
+    d = d.merge(h, left_on=['county_fips','pm25_lag1_exposure_year'],
+                right_on=['county_fips','exposure_year'], how='left', validate='one_to_one')
+    assert d.exposure_year.eq(d.year-1).all()
+    d.insert(0,'unit_id','county_'+d.county_fips+'_'+d.year.astype(str))
+    d[w] = binary(d.pm25_lag1_ug_m3,lambda v:v>9)
+    d['heat_rel95_ge15'] = binary(d.heat_tmax_rel95_days,lambda v:v>=15)
+    classroom = d[['unit_id',w,y,'county_fips','state','year','pm25_lag1_exposure_year',
+                   'pm25_lag1_ug_m3','preterm_birth_denom']]
+    assert not classroom.isna().any().any() and classroom.unit_id.is_unique
+    assert d[w].sum()==375 and d.groupby('county_fips')[w].nunique().eq(2).sum()==205
+    d.to_csv(dest/'research.csv.gz', index=False, compression={'method':'gzip','mtime':0})
+    classroom.to_csv(dest/'no_code.csv', index=False)
+    info = dict(
+        source_repository='course-local panels/data/processed',
+        source_provenance_revision=SOURCE_COMMIT,
+        input_sha256={f:digest(directory/f) for f in [BIRTHS,CLIMATE]},
+        design='2016–2024 birth years. Previous calendar-year county mean PM2.5 >9 vs <=9 ug/m3. Each county-year has equal weight.',
+        calculator='study-intervals.html?track=4', treatment=w, outcome=y,
+        fixed_effects=['county_fips','year'], cluster='state', interval='CR1 with t(G-1)',
+        sensitivity='Refit after excluding California, retaining every year.',
+        research_rows=len(d), no_code_rows=len(classroom), excluded_in_no_code=0,
+        counties=d.county_fips.nunique(), clusters=d.state.nunique(),
+        counties_in_both_groups=int(d.groupby('county_fips')[w].nunique().eq(2).sum()),
+        treatment_counts_no_code={str(k):int(v) for k,v in d[w].value_counts().items()},
+        above_9_by_birth_year={str(k):int(v) for k,v in d.groupby('year')[w].sum().items()},
+        missing_by_field_research={k:int(v) for k,v in d.isna().sum().items()},
+        file_sha256={f:digest(dest/f) for f in ['research.csv.gz','no_code.csv']})
+    (dest/'validation.json').write_text(json.dumps(info,indent=2,ensure_ascii=False)+'\n')
+    print(dest.name,len(d),info['treatment_counts_no_code'],flush=True)
 
 def access(source):
     covars=SES+DEM+['uninsured_under65_pct','unemployment_pct']

@@ -1,51 +1,44 @@
-# Environmental exposures and maternal health
+# Air pollution and preterm birth
 
-Should a maternal-health program prioritize outreach in counties with higher annual PM₂.₅ or more extreme-heat days?
+Within the same county, how did preterm birth rates differ after years with higher PM₂.₅?
 
-## Data
+[Run the panel regression](https://fbargaglistoffi.github.io/causal_inference_mdsh/study-intervals.html?track=4) · [Panel CSV](no_code.csv) · [Research data](research.csv.gz) · [File version](validation.json)
 
-[Research CSV](research.csv.gz) · [No-code CSV](no_code.csv) · [Validation and provenance](validation.json)
+## Compare years within counties
 
-Both files cover 574 named counties. Baseline measures end by 2016.
-The research file links 2018 exposures to 2019 birth outcomes.
-All 574 counties have complete data for the [Causal Inference app](https://causalapp.streamlit.app/) example, `pm25_mean_gt9` and `preterm_birth_pct`.
+The panel follows 574 counties for nine birth years (2016–2024). Each row represents births to residents of one county in one year.
 
-| Field | Meaning |
+| Measure | Definition |
 | --- | --- |
-| `pm25_lag1_ug_m3` | GL03 modeled annual mean total PM₂.₅ in 2018 (µg/m³) |
-| `pm25_mean_gt9` | 1 above 9 µg/m³ (27 counties), 0 at or below 9 µg/m³ (547 counties) |
-| `heat_tmax_rel95_days` | Days above the local CDC 95th percentile for maximum temperature |
-| `heat_rel95_ge15` | At least 15 such days versus fewer than 15 |
-| `heat_tmax_abs95f_days` | Days with maximum temperature above 95°F |
-| `heat_index_abs100f_days` | Days with maximum heat index above 100°F |
-| `preterm_birth_pct` | Births before 37 completed weeks (%) |
-| `low_birth_weight_pct` | Births weighing less than 2,500 g (%) |
-| `gestational_diabetes_pct`, `gestational_hypertension_pct` | Births with each reported condition (%) |
+| Exposure | County mean PM₂.₅ in the previous calendar year, above 9 µg/m³ versus at or below 9 µg/m³ |
+| Outcome | Percentage of births before 37 completed weeks among births with known gestational age |
+| Analysis | Linear regression with county and birth-year fixed effects. Each of the 5,166 county-years has equal weight. |
 
-Each outcome has its own `_denom` counting births with known status.
-The `prior_*` BMI and smoking fields describe a different birth cohort three years earlier.
-`female_pct` is the percentage of county residents who are female. See the [common dictionary](../README.md#county-covariates).
+Use the **panel calculator** above. It loads the full file automatically. The general classroom app would sample 5,000 rows.
 
-The [EPA primary annual PM₂.₅ standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) uses 9.0 µg/m³ averaged over three years.
-One modeled year cannot establish regulatory attainment or a safe exposure level.
+County indicators account for stable differences between places. Birth-year indicators account for shifts shared across counties. Report the difference in **percentage points** and its 95% interval, clustered by state. Check how often counties cross the cutoff and how the result changes when California is excluded.
 
-## Study design
+**Interpretation.** The prior year can include months before conception. County averages cannot establish individual pregnancy exposure. Local changes in care or population may also affect birth outcomes.
 
-- **Timing.** The 2018 exposure can precede conception. Annual county data cannot identify personal exposure by trimester or delivery day, or individual maternal risk.
-- **Population.** The sample favors larger counties. Decide whether to weight counties equally or by births. With only 27 counties above the cutoff, check overlap within your chosen baseline subgroup.
-- **Comparison.** Define the exposure change. Consider deprivation, weather, demographics, access to care and spillovers across counties. For a total effect, avoid adjusting for complications caused by exposure. Continuous exposures and spatial dependence need suitable methods.
+<details>
+<summary>Data and timing</summary>
 
-## Readings
+- `county_fips` and `year` identify the county and birth year. For example, 2015 pollution is paired with 2016 births.
+- `pm25_lag1_ug_m3` is the modeled annual mean. `pm25_mean_gt9` is 1 only above 9. The [EPA annual standard](https://www.epa.gov/criteria-air-pollutants/naaqs-table) uses a three-year average. A single modeled year cannot determine attainment.
+- `preterm_birth_pct` uses the obstetric estimate. `preterm_birth_denom` counts births with known gestational age. The model gives larger and smaller counties the same weight.
+- The research file retains other birth outcomes, their denominators, baseline characteristics and prior-year heat measures. Earlier maternal characteristics refer to a separate cohort three years before the birth year and are available from 2019 onward. Missing secondary fields do not exclude rows from the main analysis.
 
-- Bekkar et al. (2020), [Association of air pollution and heat exposure with preterm birth, low birth weight, and stillbirth in the US: a systematic review](https://doi.org/10.1001/jamanetworkopen.2020.8243).
-- [CDC WONDER Natality](https://wonder.cdc.gov/natality-expanded-current.html) covers definitions, geography and suppression.
+</details>
 
-## Sources and use
+<details>
+<summary>Optional R programming</summary>
 
-Observed CDC WONDER aggregates come from Karan Tejpal’s [pinned perinatal-ews county files](https://github.com/karantejpal12/perinatal-ews/tree/b0210066d1ed2cf91348e919f89a7d50f1f36c74/results/2024) ([MIT notice](UPSTREAM_LICENSE.txt)).
-The course used neither predictions nor a separate birth-certificate query.
-Exposure and baseline sources include ACAG, CDC Environmental Public Health Tracking, Census, County Health Rankings & Roadmaps and gridMET.
-See the [upstream data documentation](../panels/docs/births.md).
+[Download the R example](https://raw.githubusercontent.com/fbargaglistoffi/causal_inference_mdsh/main/research-incubator/04-maternal-health/panel.R) to reproduce both regressions and plot the intervals. Install `sandwich` once if needed. The script reads the panel automatically.
 
-[CDC WONDER restrictions](https://wonder.cdc.gov/datause.html) allow statistical research only.
-Keep suppressed values missing. Never identify individuals or reconstruct small counts from rounded rates.
+</details>
+
+## Reading and sources
+
+- [Bekkar et al. (2020)](https://doi.org/10.1001/jamanetworkopen.2020.8243) review air pollution, heat and birth outcomes in the US.
+- [Birth data](../panels/docs/births.md) use observed CDC WONDER aggregates from Karan Tejpal’s [perinatal-ews](https://github.com/karantejpal12/perinatal-ews/tree/b0210066d1ed2cf91348e919f89a7d50f1f36c74/results/2024) ([MIT notice](UPSTREAM_LICENSE.txt)). The sample favors larger counties. Follow [CDC restrictions](https://wonder.cdc.gov/datause.html). Use these data only for statistical research. Never identify individuals or reconstruct counts from rounded rates.
+- [ACAG GL03](../panels/docs/discoverHTE_inputs.md) supplies annual PM₂.₅. See [panel documentation](../panels/) for heat, Census, gridMET and UW Population Health Institute County Health Rankings & Roadmaps measures and terms.
