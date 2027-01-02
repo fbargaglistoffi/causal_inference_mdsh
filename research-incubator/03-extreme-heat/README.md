@@ -14,7 +14,7 @@ Each row represents one Chicago day in May–September, 1987–2000. Compare the
 | `deaths_next_day` | Nonaccidental deaths across Chicago on the next calendar day |
 | Adjustment variables | Same-day dew point, weekday of the outcome and a separate indicator for each month within each year, with reference categories omitted |
 
-Use **linear regression** with all three adjustment groups. Only 28 of the 70 months contain both types of day, which limits matching. The app accounts for correlation between nearby days when estimating regression intervals.
+Regression uses all days and accounts for correlation over 14 calendar days. Matching, IPW and AIPW use only months with both types of day. Their propensity model conditions on the number of hot days in each month of each year. Matches stay within that month. These three methods cluster standard errors by summer.
 
 **How much does the [July 1995 heat wave](https://doi.org/10.1056/NEJM199607113350203) influence the comparison?** The second file keeps the cutoff fixed and excludes pairs with either day in July 1995. Compare the two estimates and their uncertainty.
 

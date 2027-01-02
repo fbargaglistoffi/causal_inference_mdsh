@@ -18,7 +18,7 @@ The 0.5 µg/m³ cutoff defines a classroom comparison. Some same-day exposure ca
 
 **Does one event drive the estimate?** Repeat your analysis with the Camp Fire check. It removes all 19 days whose exposure window includes any part of November 9–20, 2018.
 
-Keep the same adjustment set for both samples. The app accounts for correlation between nearby days when estimating regression intervals.
+Use the same method and adjustment set for both samples. The app accounts for correlation across 14 calendar days, preserving gaps in the time series.
 
 <details>
 <summary>Variables and timing</summary>

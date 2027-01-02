@@ -12,11 +12,11 @@ Should a public health department prioritize counties with higher long-term PM�
 | 2010–2012 | Mean total PM₂.₅ above 9 µg/m³ (1,334 counties) versus at or below 9 (1,606) |
 | 2013–2015 | Mean annual age-adjusted deaths from all causes per 1,000 residents aged 65+ |
 
-In the [app](https://causalapp.streamlit.app/), choose Track 1 to compare `mortality65_per_1000` by `pm25_mean_gt9`. Each county gets equal weight. Check where both exposure groups are represented.
+In the [app](https://causalapp.streamlit.app/), choose Track 1 to compare `mortality65_per_1000` by `pm25_mean_gt9`. Regression gives each county equal weight. Check where both exposure groups are represented.
 
 **Was there already a gap?** Repeat your analysis with the 2009 check and the same adjustment set. The check uses mortality measured before 2010. Consider earlier pollution and other persistent county differences when interpreting the comparison.
 
-The app clusters regression intervals by state. The last two rows of the calculator compare the same 2,934 counties in both periods.
+The app clusters standard errors by state. The last two rows of the calculator compare the same 2,934 counties in both periods.
 
 <details>
 <summary>Variables and sample</summary>

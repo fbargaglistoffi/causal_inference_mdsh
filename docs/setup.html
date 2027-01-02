@@ -211,10 +211,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>Homework 2 · Study protocol.</strong> Draw your diagram in <a href="https://dagitty.net/">DAGitty</a>. In the <a href="https://causalapp.streamlit.app/">Causal Inference app</a>, choose your <strong>M235 research track</strong>. Use the group sizes and <strong>Balance</strong> tab to describe baseline differences and overlap. For Track 4, use <strong>Panel design</strong> to check how many counties crossed the exposure threshold.</p>
 <p><strong>Final project · Analysis.</strong> After submitting your protocol, estimate the effect using one method practiced in class.</p>
 <ol style="list-style-type: decimal">
-<li>In <strong>Adjusted comparison</strong>, select <strong>Baseline covariates</strong> according to your <a href="assignments.html#symposium">plan</a>. Use <strong>Compare with and without one variable</strong> where appropriate, then click <strong>Estimate</strong>. For Camden and CARES, open <strong>Group comparison</strong> and click <strong>Compare groups</strong> to compare randomized offers.</li>
-<li>Interpret the estimate and 95% confidence interval together. Choose <strong>Download analysis report</strong> and save the PDF to your private repository. It records the data version, group sizes, covariates, method, results and plots.</li>
+<li>Open <strong>Adjusted comparison → Estimator</strong>. Choose regression adjustment, propensity score matching, inverse probability weighting (IPW) or doubly robust estimation (AIPW). Select the <a href="assignments.html#symposium">planned covariates</a> and click <strong>Estimate</strong>. For Camden and CARES, the primary analysis is <strong>Group comparison → Compare groups</strong> by randomized offer.</li>
+<li>For regression, use <strong>Compare with and without one variable</strong>. For other methods, rerun with the variable added or removed. Check whether matching or trimming changed the population before comparing estimates.</li>
+<li>Interpret the estimate and its 95% confidence interval together. Save the PDF from <strong>Download analysis report</strong> to your private repository.</li>
 </ol>
-<p>Advanced methods are optional. Use the <a href="research-incubator.html#tracks">track calculators</a> to check the same classroom model and sample.</p>
+<p>The <a href="research-incubator.html#tracks">track calculators</a> check regressions and randomized offer comparisons only.</p>
 <details class="project-task" id="external-variables">
 <summary>
 <strong>Optional extra credit · Add external variables</strong>

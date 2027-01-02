@@ -16,10 +16,11 @@ By the end of Week 2, form a team of three or four, choose a [research track](re
 
 **Final project · Analysis.** After submitting your protocol, estimate the effect using one method practiced in class.
 
-1. In **Adjusted comparison**, select **Baseline covariates** according to your [plan](assignments.html#symposium). Use **Compare with and without one variable** where appropriate, then click **Estimate**. For Camden and CARES, open **Group comparison** and click **Compare groups** to compare randomized offers.
-2. Interpret the estimate and 95% confidence interval together. Choose **Download analysis report** and save the PDF to your private repository. It records the data version, group sizes, covariates, method, results and plots.
+1. Open **Adjusted comparison → Estimator**. Choose regression adjustment, propensity score matching, inverse probability weighting (IPW) or doubly robust estimation (AIPW). Select the [planned covariates](assignments.html#symposium) and click **Estimate**. For Camden and CARES, the primary analysis is **Group comparison → Compare groups** by randomized offer.
+2. For regression, use **Compare with and without one variable**. For other methods, rerun with the variable added or removed. Check whether matching or trimming changed the population before comparing estimates.
+3. Interpret the estimate and its 95% confidence interval together. Save the PDF from **Download analysis report** to your private repository.
 
-Advanced methods are optional. Use the [track calculators](research-incubator.html#tracks) to check the same classroom model and sample.
+The [track calculators](research-incubator.html#tracks) check regressions and randomized offer comparisons only.
 
 <details class="project-task" id="external-variables">
 <summary><strong>Optional extra credit · Add external variables</strong></summary>

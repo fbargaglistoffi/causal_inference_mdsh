@@ -12,9 +12,9 @@ The panel follows 574 counties for nine birth years (2016–2024). Each row repr
 | --- | --- |
 | Exposure | County mean PM₂.₅ in the previous calendar year, above 9 µg/m³ versus at or below 9 µg/m³ |
 | Outcome | Percentage of births before 37 completed weeks among births with known gestational age |
-| Analysis | Linear regression with county and birth-year fixed effects. Each of the 5,166 county-years has equal weight. |
+| Regression | County and birth-year fixed effects. Each of the 5,166 county-years has equal weight. |
 
-Select Track 4 in the [Causal Inference app](https://causalapp.streamlit.app/). The main analysis uses all 5,166 rows so that each county contributes nine years.
+Select Track 4 in the [Causal Inference app](https://causalapp.streamlit.app/). Regression uses the full panel. Matching, IPW and AIPW use only counties that crossed the cutoff. Their propensity model conditions on the number of high-exposure years in each county. Matches stay within the county.
 
 County indicators account for stable differences between places. Birth-year indicators account for shifts shared across counties. Report the difference in **percentage points** and its 95% interval, clustered by state. Check how often counties cross the cutoff and how the result changes when California is excluded.
 

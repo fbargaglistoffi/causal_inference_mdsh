@@ -25,7 +25,7 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 
 **Homework 2 · Week 6.** Choose your study under **M235 research track**. Use **Balance** to assess baseline balance and overlap, or **Panel design** for Track 4. Include descriptive checks in your team protocol (up to three pages, excluding references) with the causal diagram, assumptions, adjustment plan and one additional baseline variable to consider. Individually, discuss the main threat to identification and how to address it.
 
-**Final project · Week 10.** Estimate the effect after submitting your protocol. For Camden and CARES, use **Group comparison → Compare groups** to compare randomized offers. For an adjusted model, choose **Adjusted comparison → Estimate**. Use **Download analysis report** to save the data version, sample sizes, covariates, method, estimate, 95% confidence interval and plots in one PDF. Add it to your private team repository.
+**Final project · Week 10.** Estimate the effect after submitting your protocol. For Camden and CARES, use **Group comparison → Compare groups** to compare randomized offers. In **Adjusted comparison → Estimator**, choose regression adjustment, propensity score matching, inverse probability weighting (IPW) or doubly robust estimation (AIPW). Select your covariates and click **Estimate**. Use **Download analysis report** to save the data version, sample sizes, covariates, method, estimate, 95% confidence interval and plots in one PDF. Add it to your private team repository.
 
 | File | Use |
 | --- | --- |
@@ -34,7 +34,7 @@ Rank two [individual appraisal papers](peer-review-studies/) by the end of Week 
 | `check.csv` | Repeat the analysis with an earlier outcome (Track 1), without the Camp Fire period (Track 2) or excluding July 1995 (Track 3). |
 | `validation.json` | File checksums, sample sizes and treatment counts. |
 
-The primary analyses in both tools account for state clustering in Tracks 1, 4 and 5 and correlation between nearby days in Tracks 2 and 3. The [longitudinal panels](panels/) include repeated observations per county.
+The app reports a 95% interval when the data support it. Matching intervals hold the matches fixed and account for reused controls. The calculators check regressions and randomized offer comparisons only. The [longitudinal panels](panels/) include repeated observations per county.
 
 ## Final project
 
